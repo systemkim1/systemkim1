@@ -10,6 +10,7 @@ WORKDIR /opt/security-dashboard
 COPY pyproject.toml ./
 COPY app ./app
 COPY scripts ./scripts
+COPY lockfiles ./lockfiles
 COPY security-reports /data/security-reports
 
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
