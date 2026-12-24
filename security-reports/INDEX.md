@@ -1,0 +1,5 @@
+# Security Reports Archive Index
+
+| Timestamp (UTC) | Total | Critical | High | Medium | Low | Report |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `2026-12-24_143511` | 13 | 0 | 2 | 11 | 0 | [SECURITY_REPORT.md](archive/2026-12-24_143511/SECURITY_REPORT.md) |

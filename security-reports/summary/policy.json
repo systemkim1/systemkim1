@@ -1,0 +1,20 @@
+{
+  "overall_passed": true,
+  "checks": [
+    {
+      "policy": "CRITICAL <= 0",
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "policy": "HIGH <= 50",
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "policy": "Leaked Secrets == 0",
+      "actual": 0,
+      "passed": true
+    }
+  ]
+}

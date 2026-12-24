@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2a879-e902-771e-99c2-76bc0be1c4cd",
+  "CreatedAt": "2026-12-24T14:34:51.522469154Z",
+  "ArtifactID": "sha256:d9a301da06b75e844d445c3d9176f9b54ac50f60eca11b96dea99691c30eb9d2",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/systemkim1/systemkim1",
+    "Branch": "main",
+    "Commit": "ea127792fd7d009225b3513b054c550da5fd43d7",
+    "CommitMsg": "Update synopsys-io.yml",
+    "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
+    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+  }
+}
