@@ -3,15 +3,195 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": ".",
-  "documentNamespace": "http://trivy.dev/repository/.-1179c948-9a17-456b-837c-90395b1e108d",
+  "documentNamespace": "http://trivy.dev/repository/.-86c38d7f-a6ca-4929-bff5-dd63a7202f0f",
   "creationInfo": {
     "creators": [
       "Organization: aquasecurity",
       "Tool: trivy-0.77.0"
     ],
-    "created": "2026-12-24T14:34:52Z"
+    "created": "2026-12-24T14:41:14Z"
   },
   "packages": [
+    {
+      "name": "environment.yml",
+      "SPDXID": "SPDXRef-Application-db2ff0222c4aa66",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "primaryPackagePurpose": "APPLICATION",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "Class: lang-pkgs"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "Type: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "pip",
+      "SPDXID": "SPDXRef-Package-dfde0bd3d0bf72f0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/pip"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "pytest",
+      "SPDXID": "SPDXRef-Package-be5ebb5c3b679397",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/pytest"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "python",
+      "SPDXID": "SPDXRef-Package-dc4ebee53bd4ab3b",
+      "versionInfo": "3.12",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/python@3.12"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "pyyaml",
+      "SPDXID": "SPDXRef-Package-23d2f1cd707cf1d3",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/pyyaml"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "SPDXID": "SPDXRef-Package-2354d2848e33d2c1",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/requests"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "semgrep",
+      "SPDXID": "SPDXRef-Package-c4fcc8774d7f97b9",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/semgrep"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-24T14:41:14Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
     {
       "name": ".",
       "SPDXID": "SPDXRef-Repository-741c5ff31ac42f2e",
@@ -23,7 +203,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:34:52Z",
+          "annotationDate": "2026-12-24T14:41:14Z",
           "annotationType": "OTHER",
           "comment": "SchemaVersion: 2"
         }
@@ -32,9 +212,44 @@
   ],
   "relationships": [
     {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-2354d2848e33d2c1",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-23d2f1cd707cf1d3",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-be5ebb5c3b679397",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-c4fcc8774d7f97b9",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-dc4ebee53bd4ab3b",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-dfde0bd3d0bf72f0",
+      "relationshipType": "CONTAINS"
+    },
+    {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relatedSpdxElement": "SPDXRef-Repository-741c5ff31ac42f2e",
       "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-Repository-741c5ff31ac42f2e",
+      "relatedSpdxElement": "SPDXRef-Application-db2ff0222c4aa66",
+      "relationshipType": "CONTAINS"
     }
   ]
 }

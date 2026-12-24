@@ -1,24 +1,24 @@
 {
   "metadata": {
-    "generated_at": "2026-12-24T14:35:11Z",
-    "timestamp_slug": "2026-12-24_143511",
+    "generated_at": "2026-12-24T14:41:42Z",
+    "timestamp_slug": "2026-12-24_144142",
     "repository": "systemkim1/systemkim1",
-    "sha": "ea127792fd7d009225b3513b054c550da5fd43d7",
+    "sha": "079caef4a9ffce3a63db0bc9f3c99eb905de8420",
     "ref": "main",
-    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/51605798687",
-    "raw_findings": 13,
-    "total_findings": 13,
+    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/51606849225",
+    "raw_findings": 12,
+    "total_findings": 12,
     "duplicates_removed": 0,
     "severity_counts": {
       "CRITICAL": 0,
-      "HIGH": 2,
+      "HIGH": 1,
       "MEDIUM": 11,
       "LOW": 0,
       "INFO": 0,
       "UNKNOWN": 0
     },
     "tool_counts": {
-      "semgrep": 13
+      "semgrep": 12
     }
   },
   "findings": [
@@ -31,20 +31,7 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "813",
-      "url": "https://docs.github.com/en/actions/learn-github-actions/security-hardening-for-github-actions#understanding-the-risk-of-script-injections",
-      "description": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable "
-    },
-    {
-      "tool": "semgrep",
-      "id": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
-      "severity": "HIGH",
-      "title": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would",
-      "target": ".github/workflows/synopsys-io.yml",
-      "package": "",
-      "installed_version": "",
-      "fixed_version": "",
-      "line": "840",
+      "line": "909",
       "url": "https://docs.github.com/en/actions/learn-github-actions/security-hardening-for-github-actions#understanding-the-risk-of-script-injections",
       "description": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable "
     },
@@ -109,7 +96,7 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "52",
+      "line": "61",
       "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
       "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
     },
@@ -122,33 +109,7 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "737",
-      "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
-      "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
-    },
-    {
-      "tool": "semgrep",
-      "id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
-      "severity": "MEDIUM",
-      "title": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks —",
-      "target": ".github/workflows/synopsys-io.yml",
-      "package": "",
-      "installed_version": "",
-      "fixed_version": "",
-      "line": "742",
-      "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
-      "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
-    },
-    {
-      "tool": "semgrep",
-      "id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
-      "severity": "MEDIUM",
-      "title": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks —",
-      "target": ".github/workflows/synopsys-io.yml",
-      "package": "",
-      "installed_version": "",
-      "fixed_version": "",
-      "line": "859",
+      "line": "862",
       "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
       "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
     },
@@ -174,7 +135,7 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "875",
+      "line": "941",
       "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
       "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
     },
@@ -187,7 +148,33 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "882",
+      "line": "949",
+      "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "tool": "semgrep",
+      "id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "severity": "MEDIUM",
+      "title": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks —",
+      "target": ".github/workflows/synopsys-io.yml",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "957",
+      "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "tool": "semgrep",
+      "id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "severity": "MEDIUM",
+      "title": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks —",
+      "target": ".github/workflows/synopsys-io.yml",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "964",
       "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
       "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
     }

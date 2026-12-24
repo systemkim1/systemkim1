@@ -1,18 +1,18 @@
 # Critical & High Findings (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-24T14:35:11Z`
+- **Generated (UTC)**: `2026-12-24T14:41:42Z`
 - **Branch / Ref**: `main`
-- **Commit**: `ea127792fd7d009225b3513b054c550da5fd43d7`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/51605798687
-- **Total Findings (deduplicated)**: **2**
+- **Commit**: `079caef4a9ffce3a63db0bc9f3c99eb905de8420`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/51606849225
+- **Total Findings (deduplicated)**: **1**
 
 ## Severity Summary
 
 | Severity | Count |
 | --- | ---: |
 | CRITICAL | 0 |
-| HIGH | 2 |
+| HIGH | 1 |
 | MEDIUM | 0 |
 | LOW | 0 |
 | INFO | 0 |
@@ -22,11 +22,10 @@
 
 | Tool | Count |
 | --- | ---: |
-| semgrep | 2 |
+| semgrep | 1 |
 
 ## Findings (Top 200)
 
 | Severity | Tool | ID | Target | Fix / Action |
 | --- | --- | --- | --- | --- |
-| HIGH | semgrep | `yaml.github-actions.security.run-shell-injection.run-shell-injection` | `.github/workflows/synopsys-io.yml:813` |  |
-| HIGH | semgrep | `yaml.github-actions.security.run-shell-injection.run-shell-injection` | `.github/workflows/synopsys-io.yml:840` |  |
+| HIGH | semgrep | `yaml.github-actions.security.run-shell-injection.run-shell-injection` | `.github/workflows/synopsys-io.yml:909` |  |

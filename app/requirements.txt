@@ -1,0 +1,4 @@
+# Optional packages for extended workflows
+semgrep>=1.0.0
+requests>=2.32.0
+PyYAML>=6.0.2

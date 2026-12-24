@@ -3,17 +3,120 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2a879-e902-771e-99c2-76bc0be1c4cd",
-  "CreatedAt": "2026-12-24T14:34:51.522469154Z",
-  "ArtifactID": "sha256:d9a301da06b75e844d445c3d9176f9b54ac50f60eca11b96dea99691c30eb9d2",
+  "ReportID": "01a2a87f-bb7f-7e36-a059-e4a1444c4c0f",
+  "CreatedAt": "2026-12-24T14:41:13.087932372Z",
+  "ArtifactID": "sha256:4726610db4e83537cbf05b3b2067eaacf0a8b332d44d082e931a4de6ba5a9050",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "ea127792fd7d009225b3513b054c550da5fd43d7",
+    "Commit": "079caef4a9ffce3a63db0bc9f3c99eb905de8420",
     "CommitMsg": "Update synopsys-io.yml",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "GitHub \u003cnoreply@github.com\u003e"
-  }
+  },
+  "Results": [
+    {
+      "Target": "environment.yml",
+      "Class": "lang-pkgs",
+      "Type": "conda-environment",
+      "Packages": [
+        {
+          "Name": "pip",
+          "Identifier": {
+            "PURL": "pkg:conda/pip",
+            "UID": "9752ca5c9ce90881"
+          },
+          "Locations": [
+            {
+              "StartLine": 7,
+              "EndLine": 7
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "pytest",
+          "Identifier": {
+            "PURL": "pkg:conda/pytest",
+            "UID": "6e9570523a7903f"
+          },
+          "Locations": [
+            {
+              "StartLine": 10,
+              "EndLine": 10
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "python",
+          "Identifier": {
+            "PURL": "pkg:conda/python@3.12",
+            "UID": "e710e7407a5a1e29"
+          },
+          "Version": "3.12",
+          "Locations": [
+            {
+              "StartLine": 6,
+              "EndLine": 6
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "pyyaml",
+          "Identifier": {
+            "PURL": "pkg:conda/pyyaml",
+            "UID": "40a9cd82ff00973b"
+          },
+          "Locations": [
+            {
+              "StartLine": 9,
+              "EndLine": 9
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "requests",
+          "Identifier": {
+            "PURL": "pkg:conda/requests",
+            "UID": "aa396619f9eaa530"
+          },
+          "Locations": [
+            {
+              "StartLine": 8,
+              "EndLine": 8
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "semgrep",
+          "Identifier": {
+            "PURL": "pkg:conda/semgrep",
+            "UID": "4ca16ffc32ae62fe"
+          },
+          "Locations": [
+            {
+              "StartLine": 12,
+              "EndLine": 12
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        }
+      ]
+    },
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    }
+  ]
 }

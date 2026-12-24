@@ -17,27 +17,20 @@ def main() -> int:
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--recent-days", type=int, default=7)
     args = parser.parse_args()
-
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc)
     cutoff = (now.date() - dt.timedelta(days=args.recent_days)).isoformat()
-
     try:
         req = urllib.request.Request(KEV_URL, headers={"User-Agent": "security-scan-workflow/1.0"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except Exception as exc:
-        err = {"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(exc)}
-        (out_dir / "cisa_kev_latest.json").write_text(json.dumps(err, indent=2), encoding="utf-8")
+        (out_dir / "cisa_kev_latest.json").write_text(json.dumps({"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(exc)}, indent=2), encoding="utf-8")
         (out_dir / "ADVISORY_SUMMARY.md").write_text(f"# CISA KEV Fetch Failed\n\nError: `{exc}`\n", encoding="utf-8")
-        print(f"[WARN] CISA KEV fetch failed: {exc}")
         return 0
-
     vulns = data.get("vulnerabilities", []) or []
-    recent = [v for v in vulns if (v.get("dateAdded") or "") >= cutoff]
-    recent.sort(key=lambda x: (x.get("dateAdded", ""), x.get("cveID", "")), reverse=True)
-
+    recent = sorted([v for v in vulns if (v.get("dateAdded") or "") >= cutoff], key=lambda x: (x.get("dateAdded", ""), x.get("cveID", "")), reverse=True)
     summary = {
         "fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "catalogVersion": data.get("catalogVersion"),
@@ -47,10 +40,7 @@ def main() -> int:
         "recent_count": len(recent),
         "recent_items": recent[:50],
     }
-    (out_dir / "cisa_kev_latest.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
+    (out_dir / "cisa_kev_latest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [
         "# External Advisory Summary (CISA KEV)",
         "",
@@ -63,10 +53,7 @@ def main() -> int:
         "| --- | --- | --- | --- | --- |",
     ]
     for v in recent[:30]:
-        lines.append(
-            f"| {v.get('dateAdded', '')} | {v.get('dueDate', '')} | `{v.get('cveID', '')}` | "
-            f"{v.get('vendorProject', '')} / {v.get('product', '')} | {str(v.get('vulnerabilityName', ''))[:60]} |"
-        )
+        lines.append(f"| {v.get('dateAdded', '')} | {v.get('dueDate', '')} | `{v.get('cveID', '')}` | {v.get('vendorProject', '')} / {v.get('product', '')} | {str(v.get('vulnerabilityName', ''))[:60]} |")
     if not recent:
         lines.append("| - | - | - | - | No new entries in window |")
     (out_dir / "ADVISORY_SUMMARY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

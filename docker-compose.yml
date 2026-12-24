@@ -1,0 +1,13 @@
+services:
+  security-dashboard:
+    build: .
+    image: security-dashboard:latest
+    container_name: security-dashboard
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - REPORT_DIR=/data/security-reports
+      - PORT=8080
+    volumes:
+      - ./security-reports:/data/security-reports:ro
