@@ -1,77 +1,168 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-name: Synopsys Intelligent Security Scan
+name: Security Scan & Vulnerability Report
 
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'security-reports/**'
   pull_request:
-    # The branches below must be a subset of the branches above
     branches: [ main ]
   schedule:
-    - cron: '17 3 * * 1'
+    - cron: '17 3 * * 1' # 매주 월요일 03:17 UTC (12:17 KST)
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+  security-events: write
+
+env:
+  REPORT_DIR: security-reports
+  RAW_DIR: security-reports/raw
+  SARIF_DIR: security-reports/sarif
+  SUMMARY_DIR: security-reports/summary
+  LATEST_DIR: security-reports/latest
+  ARCHIVE_DIR: security-reports/archive
 
 jobs:
-  analyze:
-    name: Analyze
+  security-scan:
+    name: Full Security Scan & Aggregate
     runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
-      
-    - name: Synopsys Intelligent Security Scan
-      id: prescription
-      uses: synopsys-sig/intelligent-security-scan@48eedfcd42bc342a294dc495ac452797b2d9ff08
-      with:
-        ioServerUrl: ${{secrets.IO_SERVER_URL}}
-        ioServerToken: ${{secrets.IO_SERVER_TOKEN}}
-        workflowServerUrl: ${{secrets.WORKFLOW_SERVER_URL}}
-        additionalWorkflowArgs: --polaris.url=${{secrets.POLARIS_SERVER_URL}} --polaris.token=${{secrets.POLARIS_ACCESS_TOKEN}}
-        stage: "IO"
-    
-    # Please note that the ID in previous step was set to prescription
-    # in order for this logic to work also make sure that POLARIS_ACCESS_TOKEN
-    # is defined in settings
-    - name: Static Analysis with Polaris
-      if: ${{steps.prescription.outputs.sastScan == 'true' }}
-      run: |
-          export POLARIS_SERVER_URL=${{ secrets.POLARIS_SERVER_URL}}
-          export POLARIS_ACCESS_TOKEN=${{ secrets.POLARIS_ACCESS_TOKEN}}
-          wget -q ${{ secrets.POLARIS_SERVER_URL}}/api/tools/polaris_cli-linux64.zip
-          unzip -j polaris_cli-linux64.zip -d /tmp
-          /tmp/polaris analyze -w
-    
-    # Please note that the ID in previous step was set to prescription
-    # in order for this logic to work
-    - name: Software Composition Analysis with Black Duck
-      if: ${{steps.prescription.outputs.scaScan == 'true' }}
-      uses: blackducksoftware/github-action@9ea442b34409737f64743781e9adc71fd8e17d38
-      with:
-         args: '--blackduck.url="${{ secrets.BLACKDUCK_URL}}" --blackduck.api.token="${{ secrets.BLACKDUCK_TOKEN}}" --detect.tools="SIGNATURE_SCAN,DETECTOR"'
-    
-    - name: Synopsys Intelligent Security Scan
-      if: ${{ steps.prescription.outputs.sastScan == 'true' || steps.prescription.outputs.scaScan == 'true' }}
-      uses: synopsys-sig/intelligent-security-scan@48eedfcd42bc342a294dc495ac452797b2d9ff08
-      with:
-        ioServerUrl: ${{secrets.IO_SERVER_URL}}
-        ioServerToken: ${{secrets.IO_SERVER_TOKEN}}
-        workflowServerUrl: ${{secrets.WORKFLOW_SERVER_URL}}
-        additionalWorkflowArgs: --IS_SAST_ENABLED=${{steps.prescription.outputs.sastScan}} --IS_SCA_ENABLED=${{steps.prescription.outputs.scaScan}} 
-                --polaris.project.name={{PROJECT_NAME}} --polaris.url=${{secrets.POLARIS_SERVER_URL}} --polaris.token=${{secrets.POLARIS_ACCESS_TOKEN}} 
-                --blackduck.project.name={{PROJECT_NAME}}:{{PROJECT_VERSION}} --blackduck.url=${{secrets.BLACKDUCK_URL}} --blackduck.api.token=${{secrets.BLACKDUCK_TOKEN}}
-        stage: "WORKFLOW"
-    
-    - name: Upload SARIF file
-      if: ${{steps.prescription.outputs.sastScan == 'true' }}
-      uses: github/codeql-action/upload-sarif@v2
-      with:
-        # Path to SARIF file relative to the root of the repository
-        sarif_file: workflowengine-results.sarif.json
+      - name: 1. Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 2. Create report directories
+        run: |
+          mkdir -p "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR"
+          touch "$RAW_DIR/.gitkeep" "$SARIF_DIR/.gitkeep" "$SUMMARY_DIR/.gitkeep" "$LATEST_DIR/.gitkeep" "$ARCHIVE_DIR/.gitkeep"
+
+      - name: 3. Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 4. Install Trivy
+        uses: aquasecurity/setup-trivy@v0.2.2
+        with:
+          cache: true
+
+      - name: 5. Trivy Scan (Vulnerabilities, Secrets, Misconfig) - JSON
+        continue-on-error: true
+        run: |
+          trivy fs \
+            --scanners vuln,secret,misconfig \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+            --format json \
+            --output "$RAW_DIR/trivy.json" \
+            .
+
+      - name: 6. Trivy Scan - SARIF
+        continue-on-error: true
+        run: |
+          trivy fs \
+            --scanners vuln,secret,misconfig \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+            --format sarif \
+            --output "$SARIF_DIR/trivy.sarif" \
+            .
+
+      - name: 7. Run Semgrep SAST Scan
+        continue-on-error: true
+        run: |
+          python -m pip install --quiet semgrep
+          semgrep scan \
+            --config auto \
+            --json \
+            --output "$RAW_DIR/semgrep.json" \
+            --exclude "$REPORT_DIR" \
+            . || true
+          semgrep scan \
+            --config auto \
+            --sarif \
+            --output "$SARIF_DIR/semgrep.sarif" \
+            --exclude "$REPORT_DIR" \
+            . || true
+
+      - name: 8. Run Gitleaks Secret Scan
+        continue-on-error: true
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/latest/download/gitleaks_8.24.2_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz || true
+          if [ -s /tmp/gitleaks.tar.gz ]; then
+            tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks 2>/dev/null || true
+          fi
+          if command -v /tmp/gitleaks >/dev/null 2>&1 || [ -x /tmp/gitleaks ]; then
+            /tmp/gitleaks detect \
+              --source . \
+              --no-banner \
+              --redact \
+              --report-format json \
+              --report-path "$RAW_DIR/gitleaks.json" || true
+            /tmp/gitleaks detect \
+              --source . \
+              --no-banner \
+              --redact \
+              --report-format sarif \
+              --report-path "$SARIF_DIR/gitleaks.sarif" || true
+          else
+            echo '{"note":"gitleaks binary unavailable"}' > "$RAW_DIR/gitleaks-error.json"
+          fi
+
+      - name: 9. Aggregate all vulnerability data into files & directories
+        run: |
+          python scripts/aggregate_security_reports.py \
+            --raw-dir "$RAW_DIR" \
+            --sarif-dir "$SARIF_DIR" \
+            --summary-dir "$SUMMARY_DIR" \
+            --latest-dir "$LATEST_DIR" \
+            --archive-dir "$ARCHIVE_DIR" \
+            --repo "${{ github.repository }}" \
+            --sha "${{ github.sha }}" \
+            --ref "${{ github.ref_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: 10. Append summary to GitHub Actions Step Summary
+        run: |
+          if [ -f "$SUMMARY_DIR/SECURITY_REPORT.md" ]; then
+            cat "$SUMMARY_DIR/SECURITY_REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 11. Upload Trivy SARIF to GitHub Security tab
+        if: always() && hashFiles('security-reports/sarif/trivy.sarif') != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: security-reports/sarif/trivy.sarif
+          category: trivy
+
+      - name: 12. Upload Semgrep SARIF to GitHub Security tab
+        if: always() && hashFiles('security-reports/sarif/semgrep.sarif') != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: security-reports/sarif/semgrep.sarif
+          category: semgrep
+
+      - name: 13. Upload full security-reports artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports-${{ github.run_number }}
+          path: security-reports/
+          retention-days: 90
+
+      - name: 14. Commit & push generated reports and directories to repository
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$REPORT_DIR"
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "chore(security): update vulnerability reports [skip ci]"
+            git push
+          fi
