@@ -1,10 +1,11 @@
-name: Security Scan & Vulnerability Report (All-in-One)
+name: Security Scan, App, Conda & Container Suite (All-in-One)
 
 on:
   push:
     branches: [ main ]
     paths-ignore:
       - 'security-reports/**'
+      - 'dist/**'
   pull_request:
     branches: [ main ]
   schedule:
@@ -21,6 +22,11 @@ on:
         required: false
         type: string
         default: '50'
+      build_container:
+        description: 'Python 패키지 및 Docker 컨테이너 빌드·스모크 테스트 수행 여부'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   actions: read
@@ -41,10 +47,13 @@ env:
   SBOM_DIR: security-reports/sbom
   ADVISORY_DIR: security-reports/advisories
   SCRIPT_DIR: scripts
+  APP_DIR: app
+  CONDA_DIR: conda
+  IMAGE_NAME: security-dashboard:latest
 
 jobs:
   security-scan:
-    name: Full Security Scan, Scripts & Reports
+    name: Security Scan, App, Conda & Container
     runs-on: ubuntu-latest
 
     steps:
@@ -53,14 +62,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 2. Create report & script directories
+      - name: 2. Create all project & report directories
         run: |
-          mkdir -p "$SCRIPT_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR"
+          mkdir -p "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR"
           for d in "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR"; do
             touch "$d/.gitkeep"
           done
 
-      - name: 3. Auto-generate all helper scripts (self-contained)
+      - name: 3. Auto-generate security & automation scripts
         run: |
           cat <<'PYEOF' > "$SCRIPT_DIR/aggregate_security_reports.py"
           #!/usr/bin/env python3
@@ -94,12 +103,7 @@ jobs:
               if not raw:
                   return "UNKNOWN"
               val = str(raw).strip().upper()
-              mapping = {
-                  "ERROR": "HIGH",
-                  "WARNING": "MEDIUM",
-                  "NOTE": "LOW",
-                  "INFORMATIONAL": "INFO",
-              }
+              mapping = {"ERROR": "HIGH", "WARNING": "MEDIUM", "NOTE": "LOW", "INFORMATIONAL": "INFO"}
               val = mapping.get(val, val)
               return val if val in SEVERITY_ORDER else "UNKNOWN"
 
@@ -111,53 +115,47 @@ jobs:
               for result in data.get("Results", []) or []:
                   target = result.get("Target", "")
                   for v in result.get("Vulnerabilities", []) or []:
-                      findings.append(
-                          {
-                              "tool": "trivy-vuln",
-                              "id": v.get("VulnerabilityID", ""),
-                              "severity": norm_severity(v.get("Severity")),
-                              "title": v.get("Title") or v.get("VulnerabilityID", ""),
-                              "target": target,
-                              "package": v.get("PkgName", ""),
-                              "installed_version": v.get("InstalledVersion", ""),
-                              "fixed_version": v.get("FixedVersion", ""),
-                              "line": "",
-                              "url": v.get("PrimaryURL", ""),
-                              "description": (v.get("Description") or "").replace("\n", " ")[:400],
-                          }
-                      )
+                      findings.append({
+                          "tool": "trivy-vuln",
+                          "id": v.get("VulnerabilityID", ""),
+                          "severity": norm_severity(v.get("Severity")),
+                          "title": v.get("Title") or v.get("VulnerabilityID", ""),
+                          "target": target,
+                          "package": v.get("PkgName", ""),
+                          "installed_version": v.get("InstalledVersion", ""),
+                          "fixed_version": v.get("FixedVersion", ""),
+                          "line": "",
+                          "url": v.get("PrimaryURL", ""),
+                          "description": (v.get("Description") or "").replace("\n", " ")[:400],
+                      })
                   for s in result.get("Secrets", []) or []:
-                      findings.append(
-                          {
-                              "tool": "trivy-secret",
-                              "id": s.get("RuleID", ""),
-                              "severity": norm_severity(s.get("Severity")),
-                              "title": s.get("Title", "Secret detected"),
-                              "target": target,
-                              "package": "",
-                              "installed_version": "",
-                              "fixed_version": "Rotate & remove secret",
-                              "line": str(s.get("StartLine", "")),
-                              "url": "",
-                              "description": s.get("Category", ""),
-                          }
-                      )
+                      findings.append({
+                          "tool": "trivy-secret",
+                          "id": s.get("RuleID", ""),
+                          "severity": norm_severity(s.get("Severity")),
+                          "title": s.get("Title", "Secret detected"),
+                          "target": target,
+                          "package": "",
+                          "installed_version": "",
+                          "fixed_version": "Rotate & remove secret",
+                          "line": str(s.get("StartLine", "")),
+                          "url": "",
+                          "description": s.get("Category", ""),
+                      })
                   for m in result.get("Misconfigurations", []) or []:
-                      findings.append(
-                          {
-                              "tool": "trivy-misconfig",
-                              "id": m.get("ID", ""),
-                              "severity": norm_severity(m.get("Severity")),
-                              "title": m.get("Title", ""),
-                              "target": target,
-                              "package": "",
-                              "installed_version": "",
-                              "fixed_version": m.get("Resolution", ""),
-                              "line": str((m.get("CauseMetadata") or {}).get("StartLine", "")),
-                              "url": m.get("PrimaryURL", ""),
-                              "description": (m.get("Description") or "").replace("\n", " ")[:400],
-                          }
-                      )
+                      findings.append({
+                          "tool": "trivy-misconfig",
+                          "id": m.get("ID", ""),
+                          "severity": norm_severity(m.get("Severity")),
+                          "title": m.get("Title", ""),
+                          "target": target,
+                          "package": "",
+                          "installed_version": "",
+                          "fixed_version": m.get("Resolution", ""),
+                          "line": str((m.get("CauseMetadata") or {}).get("StartLine", "")),
+                          "url": m.get("PrimaryURL", ""),
+                          "description": (m.get("Description") or "").replace("\n", " ")[:400],
+                      })
               return findings
 
 
@@ -169,21 +167,19 @@ jobs:
                   extra = r.get("extra") or {}
                   meta = extra.get("metadata") or {}
                   refs = meta.get("references") or []
-                  findings.append(
-                      {
-                          "tool": "semgrep",
-                          "id": r.get("check_id", ""),
-                          "severity": norm_severity(extra.get("severity")),
-                          "title": (extra.get("message") or "")[:160],
-                          "target": r.get("path", ""),
-                          "package": "",
-                          "installed_version": "",
-                          "fixed_version": meta.get("fix", "") or "",
-                          "line": str((r.get("start") or {}).get("line", "")),
-                          "url": refs[0] if isinstance(refs, list) and refs else "",
-                          "description": (extra.get("message") or "").replace("\n", " ")[:400],
-                      }
-                  )
+                  findings.append({
+                      "tool": "semgrep",
+                      "id": r.get("check_id", ""),
+                      "severity": norm_severity(extra.get("severity")),
+                      "title": (extra.get("message") or "")[:160],
+                      "target": r.get("path", ""),
+                      "package": "",
+                      "installed_version": "",
+                      "fixed_version": meta.get("fix", "") or "",
+                      "line": str((r.get("start") or {}).get("line", "")),
+                      "url": refs[0] if isinstance(refs, list) and refs else "",
+                      "description": (extra.get("message") or "").replace("\n", " ")[:400],
+                  })
               return findings
 
 
@@ -192,21 +188,19 @@ jobs:
               if not isinstance(data, list):
                   return findings
               for g in data:
-                  findings.append(
-                      {
-                          "tool": "gitleaks",
-                          "id": g.get("RuleID", ""),
-                          "severity": "HIGH",
-                          "title": g.get("Description", "Secret leaked"),
-                          "target": g.get("File", ""),
-                          "package": "",
-                          "installed_version": "",
-                          "fixed_version": "Rotate & revoke credential",
-                          "line": str(g.get("StartLine", "")),
-                          "url": "",
-                          "description": f"commit={str(g.get('Commit', ''))[:12]}",
-                      }
-                  )
+                  findings.append({
+                      "tool": "gitleaks",
+                      "id": g.get("RuleID", ""),
+                      "severity": "HIGH",
+                      "title": g.get("Description", "Secret leaked"),
+                      "target": g.get("File", ""),
+                      "package": "",
+                      "installed_version": "",
+                      "fixed_version": "Rotate & revoke credential",
+                      "line": str(g.get("StartLine", "")),
+                      "url": "",
+                      "description": f"commit={str(g.get('Commit', ''))[:12]}",
+                  })
               return findings
 
 
@@ -214,13 +208,7 @@ jobs:
               seen: set[tuple[str, str, str, str, str]] = set()
               unique: list[dict[str, Any]] = []
               for f in items:
-                  key = (
-                      f.get("tool", ""),
-                      f.get("id", ""),
-                      f.get("target", ""),
-                      str(f.get("line", "")),
-                      f.get("package", ""),
-                  )
+                  key = (f.get("tool", ""), f.get("id", ""), f.get("target", ""), str(f.get("line", "")), f.get("package", ""))
                   if key in seen:
                       continue
                   seen.add(key)
@@ -254,27 +242,21 @@ jobs:
               ]
               for sev in SEVERITY_ORDER:
                   lines.append(f"| {sev} | {sev_counts.get(sev, 0)} |")
-
               lines.extend(["", "## Tool Summary", "", "| Tool | Count |", "| --- | ---: |"])
               if tool_counts:
                   for tool, cnt in sorted(tool_counts.items()):
                       lines.append(f"| {tool} | {cnt} |")
               else:
                   lines.append("| (none) | 0 |")
-
               lines.extend(["", f"## Findings (Top {max_rows})", ""])
               if findings:
-                  lines.append("| Severity | Tool | ID | Target | Fix / Action |")
-                  lines.append("| --- | --- | --- | --- | --- |")
+                  lines.extend(["| Severity | Tool | ID | Target | Fix / Action |", "| --- | --- | --- | --- | --- |"])
                   for f in findings[:max_rows]:
                       target_disp = f["target"] + (f":{f['line']}" if f.get("line") else "")
                       fix_disp = (f.get("fixed_version") or "").replace("|", "/")[:80]
-                      lines.append(
-                          f"| {f['severity']} | {f['tool']} | `{f['id']}` | `{target_disp}` | {fix_disp} |"
-                      )
+                      lines.append(f"| {f['severity']} | {f['tool']} | `{f['id']}` | `{target_disp}` | {fix_disp} |")
                   if len(findings) > max_rows:
-                      lines.append("")
-                      lines.append(f"> Showing {max_rows} of {len(findings)} findings. See `all-vulnerabilities.csv` or `all-vulnerabilities.json`.")
+                      lines.extend(["", f"> Showing {max_rows} of {len(findings)} findings. See `all-vulnerabilities.csv` or `all-vulnerabilities.json`."])
               else:
                   lines.append("No vulnerabilities, secrets, or misconfigurations were reported.")
               return "\n".join(lines) + "\n"
@@ -301,24 +283,14 @@ jobs:
               (report_root / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-          def write_outputs(
-              raw_count: int,
-              findings: list[dict[str, Any]],
-              report_root: Path,
-              summary_dir: Path,
-              latest_dir: Path,
-              archive_dir: Path,
-              meta: dict[str, Any],
-          ) -> dict[str, Any]:
+          def write_outputs(raw_count: int, findings: list[dict[str, Any]], report_root: Path, summary_dir: Path, latest_dir: Path, archive_dir: Path, meta: dict[str, Any]) -> dict[str, Any]:
               summary_dir.mkdir(parents=True, exist_ok=True)
               latest_dir.mkdir(parents=True, exist_ok=True)
               archive_dir.mkdir(parents=True, exist_ok=True)
-
               findings.sort(key=sort_key)
               sev_counts = Counter(f["severity"] for f in findings)
               tool_counts = Counter(f["tool"] for f in findings)
               crit_high = [f for f in findings if f["severity"] in ("CRITICAL", "HIGH")]
-
               full_meta = {
                   **meta,
                   "raw_findings": raw_count,
@@ -327,73 +299,35 @@ jobs:
                   "severity_counts": {k: sev_counts.get(k, 0) for k in SEVERITY_ORDER},
                   "tool_counts": dict(sorted(tool_counts.items())),
               }
-
               json_path = summary_dir / "all-vulnerabilities.json"
-              json_path.write_text(
-                  json.dumps({"metadata": full_meta, "findings": findings}, ensure_ascii=False, indent=2),
-                  encoding="utf-8",
-              )
-
+              json_path.write_text(json.dumps({"metadata": full_meta, "findings": findings}, ensure_ascii=False, indent=2), encoding="utf-8")
               meta_path = summary_dir / "metadata.json"
               meta_path.write_text(json.dumps(full_meta, ensure_ascii=False, indent=2), encoding="utf-8")
-
-              crit = sev_counts.get("CRITICAL", 0)
-              high = sev_counts.get("HIGH", 0)
-              badge_color = "red" if crit > 0 else ("orange" if high > 0 else "brightgreen")
+              crit, high = sev_counts.get("CRITICAL", 0), sev_counts.get("HIGH", 0)
               badge_path = summary_dir / "badge.json"
-              badge_path.write_text(
-                  json.dumps(
-                      {
-                          "schemaVersion": 1,
-                          "label": "security",
-                          "message": f"C:{crit} H:{high} Total:{len(findings)}",
-                          "color": badge_color,
-                      },
-                      ensure_ascii=False,
-                      indent=2,
-                  ),
-                  encoding="utf-8",
-              )
-
+              badge_path.write_text(json.dumps({
+                  "schemaVersion": 1,
+                  "label": "security",
+                  "message": f"C:{crit} H:{high} Total:{len(findings)}",
+                  "color": "red" if crit > 0 else ("orange" if high > 0 else "brightgreen"),
+              }, ensure_ascii=False, indent=2), encoding="utf-8")
               csv_path = summary_dir / "all-vulnerabilities.csv"
-              fieldnames = [
-                  "tool",
-                  "severity",
-                  "id",
-                  "title",
-                  "target",
-                  "line",
-                  "package",
-                  "installed_version",
-                  "fixed_version",
-                  "url",
-                  "description",
-              ]
+              fieldnames = ["tool", "severity", "id", "title", "target", "line", "package", "installed_version", "fixed_version", "url", "description"]
               with csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
                   writer = csv.DictWriter(fh, fieldnames=fieldnames)
                   writer.writeheader()
                   for row in findings:
                       writer.writerow({k: row.get(k, "") for k in fieldnames})
-
               md_path = summary_dir / "SECURITY_REPORT.md"
-              md_path.write_text(
-                  render_markdown(f"Security Scan Report ({meta['repository']})", findings, full_meta, max_rows=100),
-                  encoding="utf-8",
-              )
-
+              md_path.write_text(render_markdown(f"Security Scan Report ({meta['repository']})", findings, full_meta, max_rows=100), encoding="utf-8")
               ch_path = summary_dir / "CRITICAL_HIGH_ONLY.md"
-              ch_path.write_text(
-                  render_markdown(f"Critical & High Findings ({meta['repository']})", crit_high, full_meta, max_rows=200),
-                  encoding="utf-8",
-              )
-
+              ch_path.write_text(render_markdown(f"Critical & High Findings ({meta['repository']})", crit_high, full_meta, max_rows=200), encoding="utf-8")
               stamp = meta["timestamp_slug"]
               snap_dir = archive_dir / stamp
               snap_dir.mkdir(parents=True, exist_ok=True)
               for src in (json_path, meta_path, badge_path, csv_path, md_path, ch_path):
                   shutil.copy2(src, latest_dir / src.name)
                   shutil.copy2(src, snap_dir / src.name)
-
               update_index(report_root, archive_dir)
               return full_meta
 
@@ -412,16 +346,13 @@ jobs:
               parser.add_argument("--run-url", default="")
               parser.add_argument("--fail-on-critical", action="store_true")
               args = parser.parse_args()
-
               raw_dir = Path(args.raw_dir)
               combined: list[dict[str, Any]] = []
               combined.extend(parse_trivy(load_json(raw_dir / "trivy.json")))
               combined.extend(parse_semgrep(load_json(raw_dir / "semgrep.json")))
               combined.extend(parse_gitleaks(load_json(raw_dir / "gitleaks.json")))
-
               raw_count = len(combined)
               deduped = deduplicate(combined)
-
               now = dt.datetime.now(dt.timezone.utc)
               meta = {
                   "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -431,19 +362,9 @@ jobs:
                   "ref": args.ref,
                   "run_url": args.run_url,
               }
-
-              full_meta = write_outputs(
-                  raw_count=raw_count,
-                  findings=deduped,
-                  report_root=Path(args.report_root),
-                  summary_dir=Path(args.summary_dir),
-                  latest_dir=Path(args.latest_dir),
-                  archive_dir=Path(args.archive_dir),
-                  meta=meta,
-              )
+              full_meta = write_outputs(raw_count, deduped, Path(args.report_root), Path(args.summary_dir), Path(args.latest_dir), Path(args.archive_dir), meta)
               print(f"[OK] Aggregated {full_meta['total_findings']} unique findings (raw={raw_count}, dup={full_meta['duplicates_removed']})")
               if args.fail_on_critical and full_meta["severity_counts"].get("CRITICAL", 0) > 0:
-                  print("[FAIL] Critical vulnerabilities detected and fail_on_critical=true")
                   return 1
               return 0
 
@@ -472,27 +393,20 @@ jobs:
               parser.add_argument("--out-dir", required=True)
               parser.add_argument("--recent-days", type=int, default=7)
               args = parser.parse_args()
-
               out_dir = Path(args.out_dir)
               out_dir.mkdir(parents=True, exist_ok=True)
               now = dt.datetime.now(dt.timezone.utc)
               cutoff = (now.date() - dt.timedelta(days=args.recent_days)).isoformat()
-
               try:
                   req = urllib.request.Request(KEV_URL, headers={"User-Agent": "security-scan-workflow/1.0"})
                   with urllib.request.urlopen(req, timeout=20) as resp:
                       data = json.loads(resp.read().decode("utf-8"))
               except Exception as exc:
-                  err = {"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(exc)}
-                  (out_dir / "cisa_kev_latest.json").write_text(json.dumps(err, indent=2), encoding="utf-8")
+                  (out_dir / "cisa_kev_latest.json").write_text(json.dumps({"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(exc)}, indent=2), encoding="utf-8")
                   (out_dir / "ADVISORY_SUMMARY.md").write_text(f"# CISA KEV Fetch Failed\n\nError: `{exc}`\n", encoding="utf-8")
-                  print(f"[WARN] CISA KEV fetch failed: {exc}")
                   return 0
-
               vulns = data.get("vulnerabilities", []) or []
-              recent = [v for v in vulns if (v.get("dateAdded") or "") >= cutoff]
-              recent.sort(key=lambda x: (x.get("dateAdded", ""), x.get("cveID", "")), reverse=True)
-
+              recent = sorted([v for v in vulns if (v.get("dateAdded") or "") >= cutoff], key=lambda x: (x.get("dateAdded", ""), x.get("cveID", "")), reverse=True)
               summary = {
                   "fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
                   "catalogVersion": data.get("catalogVersion"),
@@ -502,10 +416,7 @@ jobs:
                   "recent_count": len(recent),
                   "recent_items": recent[:50],
               }
-              (out_dir / "cisa_kev_latest.json").write_text(
-                  json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
-              )
-
+              (out_dir / "cisa_kev_latest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
               lines = [
                   "# External Advisory Summary (CISA KEV)",
                   "",
@@ -518,10 +429,7 @@ jobs:
                   "| --- | --- | --- | --- | --- |",
               ]
               for v in recent[:30]:
-                  lines.append(
-                      f"| {v.get('dateAdded', '')} | {v.get('dueDate', '')} | `{v.get('cveID', '')}` | "
-                      f"{v.get('vendorProject', '')} / {v.get('product', '')} | {str(v.get('vulnerabilityName', ''))[:60]} |"
-                  )
+                  lines.append(f"| {v.get('dateAdded', '')} | {v.get('dueDate', '')} | `{v.get('cveID', '')}` | {v.get('vendorProject', '')} / {v.get('product', '')} | {str(v.get('vulnerabilityName', ''))[:60]} |")
               if not recent:
                   lines.append("| - | - | - | - | No new entries in window |")
               (out_dir / "ADVISORY_SUMMARY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -546,13 +454,7 @@ jobs:
 
 
           def key_of(f: dict[str, Any]) -> tuple[str, str, str, str, str]:
-              return (
-                  str(f.get("tool", "")),
-                  str(f.get("id", "")),
-                  str(f.get("target", "")),
-                  str(f.get("line", "")),
-                  str(f.get("package", "")),
-              )
+              return (str(f.get("tool", "")), str(f.get("id", "")), str(f.get("target", "")), str(f.get("line", "")), str(f.get("package", "")))
 
 
           def load_findings(snap_dir: Path) -> list[dict[str, Any]]:
@@ -568,63 +470,24 @@ jobs:
               parser.add_argument("--archive-dir", required=True)
               parser.add_argument("--summary-dir", required=True)
               args = parser.parse_args()
-
-              archive_dir = Path(args.archive_dir)
-              summary_dir = Path(args.summary_dir)
+              archive_dir, summary_dir = Path(args.archive_dir), Path(args.summary_dir)
               summary_dir.mkdir(parents=True, exist_ok=True)
-
               snaps = sorted([p for p in archive_dir.iterdir() if p.is_dir() and (p / "all-vulnerabilities.json").is_file()])
               if len(snaps) < 2:
                   payload = {"previous": None, "current": snaps[-1].name if snaps else None, "new_count": 0, "resolved_count": 0, "new": [], "resolved": []}
                   (summary_dir / "diff.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-                  (summary_dir / "DIFF_REPORT.md").write_text("# Snapshot Diff Report\n\nBaseline run established (need at least 2 snapshots to compare).\n", encoding="utf-8")
-                  print("[OK] Diff baseline established (only 1 snapshot)")
+                  (summary_dir / "DIFF_REPORT.md").write_text("# Snapshot Diff Report\n\nBaseline run established (need at least 2 snapshots).\n", encoding="utf-8")
                   return 0
-
               prev_dir, curr_dir = snaps[-2], snaps[-1]
               prev_map = {key_of(f): f for f in load_findings(prev_dir)}
               curr_map = {key_of(f): f for f in load_findings(curr_dir)}
-
               new_items = [curr_map[k] for k in sorted(set(curr_map) - set(prev_map))]
               resolved_items = [prev_map[k] for k in sorted(set(prev_map) - set(curr_map))]
-
-              payload = {
-                  "previous": prev_dir.name,
-                  "current": curr_dir.name,
-                  "new_count": len(new_items),
-                  "resolved_count": len(resolved_items),
-                  "new": new_items[:100],
-                  "resolved": resolved_items[:100],
-              }
+              payload = {"previous": prev_dir.name, "current": curr_dir.name, "new_count": len(new_items), "resolved_count": len(resolved_items), "new": new_items[:100], "resolved": resolved_items[:100]}
               (summary_dir / "diff.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-              lines = [
-                  "# Snapshot Diff Report",
-                  "",
-                  f"- **Previous Snapshot**: `{prev_dir.name}`",
-                  f"- **Current Snapshot**: `{curr_dir.name}`",
-                  f"- **New Findings**: **{len(new_items)}**",
-                  f"- **Resolved Findings**: **{len(resolved_items)}**",
-                  "",
-                  "## Newly Added (Top 30)",
-                  "",
-              ]
-              if new_items:
-                  lines.extend(["| Severity | Tool | ID | Target |", "| --- | --- | --- | --- |"])
-                  for f in new_items[:30]:
-                      lines.append(f"| {f.get('severity')} | {f.get('tool')} | `{f.get('id')}` | `{f.get('target')}` |")
-              else:
-                  lines.append("No new findings.")
-              lines.extend(["", "## Resolved (Top 30)", ""])
-              if resolved_items:
-                  lines.extend(["| Severity | Tool | ID | Target |", "| --- | --- | --- | --- |"])
-                  for f in resolved_items[:30]:
-                      lines.append(f"| {f.get('severity')} | {f.get('tool')} | `{f.get('id')}` | `{f.get('target')}` |")
-              else:
-                  lines.append("No resolved findings.")
-
+              lines = ["# Snapshot Diff Report", "", f"- **Previous**: `{prev_dir.name}`", f"- **Current**: `{curr_dir.name}`", f"- **New**: **{len(new_items)}**", f"- **Resolved**: **{len(resolved_items)}**", ""]
               (summary_dir / "DIFF_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-              print(f"[OK] Diff complete: +{len(new_items)} new, -{len(resolved_items)} resolved")
+              print(f"[OK] Diff: +{len(new_items)} new, -{len(resolved_items)} resolved")
               return 0
 
 
@@ -634,7 +497,7 @@ jobs:
 
           cat <<'PYEOF' > "$SCRIPT_DIR/check_secrets_policy.py"
           #!/usr/bin/env python3
-          """Evaluate security policy thresholds from metadata.json & findings."""
+          """Evaluate security policy thresholds from all-vulnerabilities.json."""
 
           from __future__ import annotations
 
@@ -649,39 +512,24 @@ jobs:
               parser.add_argument("--max-critical", type=int, default=0)
               parser.add_argument("--max-high", type=int, default=50)
               args = parser.parse_args()
-
               summary_dir = Path(args.summary_dir)
               data = json.loads((summary_dir / "all-vulnerabilities.json").read_text(encoding="utf-8"))
-              meta = data.get("metadata") or {}
-              sc = meta.get("severity_counts") or {}
+              sc = (data.get("metadata") or {}).get("severity_counts") or {}
               findings = data.get("findings") or []
-
-              crit = int(sc.get("CRITICAL", 0))
-              high = int(sc.get("HIGH", 0))
+              crit, high = int(sc.get("CRITICAL", 0)), int(sc.get("HIGH", 0))
               secrets = sum(1 for f in findings if f.get("tool") in ("gitleaks", "trivy-secret"))
-
               checks = [
                   {"policy": f"CRITICAL <= {args.max_critical}", "actual": crit, "passed": crit <= args.max_critical},
                   {"policy": f"HIGH <= {args.max_high}", "actual": high, "passed": high <= args.max_high},
                   {"policy": "Leaked Secrets == 0", "actual": secrets, "passed": secrets == 0},
               ]
               overall = all(c["passed"] for c in checks)
-
-              result = {"overall_passed": overall, "checks": checks}
-              (summary_dir / "policy.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-
-              lines = [
-                  "# Security Policy Gate Check",
-                  "",
-                  f"- **Overall Status**: **{'PASS' if overall else 'WARN / REVIEW NEEDED'}**",
-                  "",
-                  "| Policy | Actual | Status |",
-                  "| --- | ---: | --- |",
-              ]
+              (summary_dir / "policy.json").write_text(json.dumps({"overall_passed": overall, "checks": checks}, ensure_ascii=False, indent=2), encoding="utf-8")
+              lines = ["# Security Policy Gate Check", "", f"- **Overall**: **{'PASS' if overall else 'WARN / REVIEW NEEDED'}**", "", "| Policy | Actual | Status |", "| --- | ---: | --- |"]
               for c in checks:
                   lines.append(f"| `{c['policy']}` | {c['actual']} | {'PASS' if c['passed'] else 'FAIL'} |")
               (summary_dir / "POLICY_CHECK.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-              print(f"[OK] Policy check: overall={'PASS' if overall else 'WARN'} (C={crit}, H={high}, Secrets={secrets})")
+              print(f"[OK] Policy check: {'PASS' if overall else 'WARN'} (C={crit}, H={high}, Secrets={secrets})")
               return 0
 
 
@@ -692,78 +540,339 @@ jobs:
           cat <<'SHEOF' > "$SCRIPT_DIR/run_local_scan.sh"
           #!/usr/bin/env bash
           set -euo pipefail
-
           REPORT_DIR="${REPORT_DIR:-security-reports}"
           mkdir -p "$REPORT_DIR"/{raw,sarif,summary,latest,archive,sbom,advisories}
-
           if command -v trivy >/dev/null 2>&1; then
             trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
             trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
             trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$REPORT_DIR/sbom/sbom-cyclonedx.json" . || true
-          else
-            echo "[INFO] trivy not installed; skipping local trivy scan."
           fi
-
-          if command -v semgrep >/dev/null 2>&1; then
-            semgrep scan --config auto --json --output "$REPORT_DIR/raw/semgrep.json" --exclude "$REPORT_DIR" . || true
-          else
-            echo "[INFO] semgrep not installed; skipping local semgrep scan."
-          fi
-
-          if command -v gitleaks >/dev/null 2>&1; then
-            gitleaks detect --source . --no-banner --redact --report-format json --report-path "$REPORT_DIR/raw/gitleaks.json" || true
-          else
-            echo "[INFO] gitleaks not installed; skipping local gitleaks scan."
-          fi
-
-          python3 scripts/aggregate_security_reports.py \
-            --report-root "$REPORT_DIR" \
-            --raw-dir "$REPORT_DIR/raw" \
-            --sarif-dir "$REPORT_DIR/sarif" \
-            --summary-dir "$REPORT_DIR/summary" \
-            --latest-dir "$REPORT_DIR/latest" \
-            --archive-dir "$REPORT_DIR/archive" \
-            --repo "local" --sha "HEAD" --ref "$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo local)"
-
+          command -v semgrep >/dev/null 2>&1 && semgrep scan --config auto --json --output "$REPORT_DIR/raw/semgrep.json" --exclude "$REPORT_DIR" . || true
+          command -v gitleaks >/dev/null 2>&1 && gitleaks detect --source . --no-banner --redact --report-format json --report-path "$REPORT_DIR/raw/gitleaks.json" || true
+          python3 scripts/aggregate_security_reports.py --report-root "$REPORT_DIR" --raw-dir "$REPORT_DIR/raw" --sarif-dir "$REPORT_DIR/sarif" --summary-dir "$REPORT_DIR/summary" --latest-dir "$REPORT_DIR/latest" --archive-dir "$REPORT_DIR/archive" --repo "local" --sha "HEAD" --ref "local"
           python3 scripts/fetch_external_advisories.py --out-dir "$REPORT_DIR/advisories"
           python3 scripts/compare_snapshots.py --archive-dir "$REPORT_DIR/archive" --summary-dir "$REPORT_DIR/summary"
           python3 scripts/check_secrets_policy.py --summary-dir "$REPORT_DIR/summary"
-          echo "[DONE] Reports generated under $REPORT_DIR/"
+          echo "[DONE] Local scan & reports updated under $REPORT_DIR/"
           SHEOF
 
-          chmod +x "$SCRIPT_DIR"/*.py "$SCRIPT_DIR/run_local_scan.sh"
+      - name: 4. Auto-generate Application, Conda Server, Upgrade & Container files
+        run: |
+          touch "$APP_DIR/__init__.py"
 
-      - name: 4. Set up Python
+          cat <<'PYEOF' > "$APP_DIR/server.py"
+          #!/usr/bin/env python3
+          """Zero-dependency Security Dashboard & JSON API Server."""
+
+          from __future__ import annotations
+
+          import html
+          import json
+          import os
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+
+          REPORT_DIR = Path(os.environ.get("REPORT_DIR", "security-reports"))
+          PORT = int(os.environ.get("PORT", "8080"))
+
+
+          def read_json(path: Path, default: dict) -> dict:
+              if not path.is_file():
+                  return default
+              try:
+                  return json.loads(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  return {"error": str(exc)}
+
+
+          def render_dashboard() -> bytes:
+              meta = read_json(REPORT_DIR / "summary/metadata.json", {})
+              policy = read_json(REPORT_DIR / "summary/policy.json", {"overall_passed": True, "checks": []})
+              diff = read_json(REPORT_DIR / "summary/diff.json", {"new_count": 0, "resolved_count": 0})
+              adv = read_json(REPORT_DIR / "advisories/cisa_kev_latest.json", {})
+              sc = meta.get("severity_counts") or {}
+              rows = "".join(
+                  f"<tr><td>{html.escape(k)}</td><td style='text-align:right;font-weight:bold'>{int(sc.get(k, 0))}</td></tr>"
+                  for k in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO", "UNKNOWN")
+              )
+              body = f"""<!doctype html>
+          <html lang="ko">
+          <head>
+            <meta charset="utf-8">
+            <title>Security Dashboard</title>
+            <style>
+              body {{ font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }}
+              .card {{ background: #1e293b; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }}
+              table {{ width: 100%; border-collapse: collapse; }}
+              th, td {{ padding: 0.5rem; border-bottom: 1px solid #334155; text-align: left; }}
+              a {{ color: #38bdf8; }}
+            </style>
+          </head>
+          <body>
+            <h1>Security Scan Dashboard</h1>
+            <div class="card">
+              <p><strong>Repository:</strong> {html.escape(str(meta.get("repository", "N/A")))} |
+                 <strong>Updated:</strong> {html.escape(str(meta.get("generated_at", "N/A")))} |
+                 <strong>Policy:</strong> {"PASS" if policy.get("overall_passed") else "WARN"}</p>
+              <p><strong>Diff:</strong> +{int(diff.get("new_count", 0))} new / -{int(diff.get("resolved_count", 0))} resolved |
+                 <strong>CISA KEV:</strong> {html.escape(str(adv.get("catalogVersion", "N/A")))} ({html.escape(str(adv.get("count", 0)))} total)</p>
+            </div>
+            <div class="card">
+              <h2>Severity Summary (Total: {int(meta.get("total_findings", 0))})</h2>
+              <table><thead><tr><th>Severity</th><th style="text-align:right">Count</th></tr></thead><tbody>{rows}</tbody></table>
+            </div>
+            <div class="card">
+              <h2>JSON API Endpoints</h2>
+              <ul>
+                <li><a href="/api/health">/api/health</a></li>
+                <li><a href="/api/summary">/api/summary</a></li>
+                <li><a href="/api/findings">/api/findings</a></li>
+                <li><a href="/api/diff">/api/diff</a></li>
+                <li><a href="/api/policy">/api/policy</a></li>
+                <li><a href="/api/advisories">/api/advisories</a></li>
+                <li><a href="/api/badge">/api/badge</a></li>
+              </ul>
+            </div>
+          </body>
+          </html>"""
+              return body.encode("utf-8")
+
+
+          class Handler(BaseHTTPRequestHandler):
+              def _send_json(self, payload: dict, status: int = 200) -> None:
+                  raw = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+                  self.send_response(status)
+                  self.send_header("Content-Type", "application/json; charset=utf-8")
+                  self.send_header("Content-Length", str(len(raw)))
+                  self.end_headers()
+                  self.wfile.write(raw)
+
+              def do_GET(self) -> None:
+                  routes = {
+                      "/api/health": lambda: {"status": "ok", "report_dir": str(REPORT_DIR)},
+                      "/api/summary": lambda: read_json(REPORT_DIR / "summary/metadata.json", {}),
+                      "/api/findings": lambda: read_json(REPORT_DIR / "summary/all-vulnerabilities.json", {"findings": []}),
+                      "/api/diff": lambda: read_json(REPORT_DIR / "summary/diff.json", {}),
+                      "/api/policy": lambda: read_json(REPORT_DIR / "summary/policy.json", {}),
+                      "/api/advisories": lambda: read_json(REPORT_DIR / "advisories/cisa_kev_latest.json", {}),
+                      "/api/badge": lambda: read_json(REPORT_DIR / "summary/badge.json", {}),
+                  }
+                  if self.path == "/" or self.path.startswith("/?"):
+                      raw = render_dashboard()
+                      self.send_response(200)
+                      self.send_header("Content-Type", "text/html; charset=utf-8")
+                      self.send_header("Content-Length", str(len(raw)))
+                      self.end_headers()
+                      self.wfile.write(raw)
+                      return
+                  if self.path in routes:
+                      self._send_json(routes[self.path]())
+                      return
+                  self._send_json({"error": "not_found", "path": self.path}, status=404)
+
+              def log_message(self, fmt: str, *args) -> None:
+                  print(f"[HTTP] {self.address_string()} - {fmt % args}")
+
+
+          def main() -> int:
+              server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+              print(f"[OK] Security Dashboard listening on http://0.0.0.0:{PORT}")
+              try:
+                  server.serve_forever()
+              except KeyboardInterrupt:
+                  pass
+              finally:
+                  server.server_close()
+              return 0
+
+
+          if __name__ == "__main__":
+              raise SystemExit(main())
+          PYEOF
+
+          cat <<'EOF' > "$APP_DIR/requirements.txt"
+          # Optional packages for extended workflows
+          semgrep>=1.0.0
+          requests>=2.32.0
+          PyYAML>=6.0.2
+          EOF
+
+          cat <<'EOF' > "environment.yml"
+          name: security-dashboard
+          channels:
+            - conda-forge
+            - defaults
+          dependencies:
+            - python=3.12
+            - pip
+            - requests
+            - pyyaml
+            - pytest
+            - pip:
+                - semgrep
+          EOF
+
+          cat <<'EOF' > "pyproject.toml"
+          [build-system]
+          requires = ["setuptools>=68", "wheel"]
+          build-backend = "setuptools.build_meta"
+
+          [project]
+          name = "security-dashboard-suite"
+          version = "1.0.0"
+          description = "Self-contained Security Scan, Advisory Aggregator & Dashboard Server"
+          requires-python = ">=3.10"
+
+          [project.scripts]
+          security-dashboard = "app.server:main"
+
+          [tool.setuptools.packages.find]
+          include = ["app*"]
+          EOF
+
+          cat <<'EOF' > ".dockerignore"
+          .git
+          .github
+          dist
+          build
+          *.egg-info
+          __pycache__
+          *.pyc
+          .venv
+          EOF
+
+          cat <<'EOF' > "Dockerfile"
+          FROM python:3.12-slim
+
+          ENV PYTHONDONTWRITEBYTECODE=1 \
+              PYTHONUNBUFFERED=1 \
+              REPORT_DIR=/data/security-reports \
+              PORT=8080
+
+          WORKDIR /opt/security-dashboard
+
+          COPY pyproject.toml ./
+          COPY app ./app
+          COPY scripts ./scripts
+          COPY security-reports /data/security-reports
+
+          RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+              && pip install --no-cache-dir . \
+              && useradd --create-home --shell /usr/sbin/nologin appuser \
+              && chown -R appuser:appuser /opt/security-dashboard /data
+
+          USER appuser
+          EXPOSE 8080
+
+          HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+            CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)" || exit 1
+
+          CMD ["python", "-m", "app.server"]
+          EOF
+
+          cat <<'EOF' > "docker-compose.yml"
+          services:
+            security-dashboard:
+              build: .
+              image: security-dashboard:latest
+              container_name: security-dashboard
+              restart: unless-stopped
+              ports:
+                - "8080:8080"
+              environment:
+                - REPORT_DIR=/data/security-reports
+                - PORT=8080
+              volumes:
+                - ./security-reports:/data/security-reports:ro
+          EOF
+
+          cat <<'SHEOF' > "$SCRIPT_DIR/setup_conda_server.sh"
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          ENV_NAME="${CONDA_ENV_NAME:-security-dashboard}"
+          CONDA_ROOT="${CONDA_ROOT:-$HOME/miniconda3}"
+
+          if ! command -v conda >/dev/null 2>&1; then
+            echo "[INFO] Conda not found. Downloading Miniconda..."
+            INSTALLER="/tmp/Miniconda3-latest-Linux-x86_64.sh"
+            curl -sSL "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh" -o "$INSTALLER"
+            bash "$INSTALLER" -b -p "$CONDA_ROOT"
+            rm -f "$INSTALLER"
+            export PATH="$CONDA_ROOT/bin:$PATH"
+          fi
+
+          if conda env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
+            echo "[INFO] Updating existing conda env: $ENV_NAME"
+            conda env update -n "$ENV_NAME" -f environment.yml --prune
+          else
+            echo "[INFO] Creating conda env: $ENV_NAME"
+            conda env create -f environment.yml
+          fi
+
+          conda run -n "$ENV_NAME" python -m pip install --upgrade pip setuptools wheel
+          conda run -n "$ENV_NAME" python -m pip install --no-build-isolation -e .
+          echo "[OK] Conda server environment '$ENV_NAME' ready."
+          echo "     Run server: conda run -n $ENV_NAME python -m app.server"
+          SHEOF
+
+          cat <<'SHEOF' > "$SCRIPT_DIR/upgrade_all.sh"
+          #!/usr/bin/env bash
+          set -euo pipefail
+          echo "[1/4] Upgrading Python build tooling..."
+          python3 -m pip install --upgrade pip setuptools wheel build
+          echo "[2/4] Updating Conda environment if present..."
+          if command -v conda >/dev/null 2>&1 && [ -f environment.yml ]; then
+            conda env update -f environment.yml --prune || true
+          fi
+          echo "[3/4] Refreshing security tools & advisories..."
+          python3 -m pip install --upgrade semgrep requests PyYAML || true
+          python3 scripts/fetch_external_advisories.py --out-dir security-reports/advisories || true
+          echo "[4/4] Rebuilding Python package..."
+          python3 -m build --no-isolation || true
+          echo "[DONE] Upgrade complete."
+          SHEOF
+
+          cat <<'SHEOF' > "$SCRIPT_DIR/build_package_and_container.sh"
+          #!/usr/bin/env bash
+          set -euo pipefail
+          IMAGE_NAME="${IMAGE_NAME:-security-dashboard:latest}"
+          echo "[1/3] Building Python package (.whl / .tar.gz)..."
+          python3 -m pip install --quiet --upgrade build setuptools wheel
+          python3 -m build
+          if command -v docker >/dev/null 2>&1; then
+            echo "[2/3] Building Docker image: $IMAGE_NAME"
+            docker build -t "$IMAGE_NAME" .
+            echo "[3/3] Running container smoke test..."
+            docker rm -f sd-smoke >/dev/null 2>&1 || true
+            docker run -d --name sd-smoke -p 18080:8080 "$IMAGE_NAME"
+            sleep 3
+            curl -fsS http://127.0.0.1:18080/api/health
+            echo ""
+            docker rm -f sd-smoke >/dev/null 2>&1 || true
+            echo "[OK] Container smoke test PASSED."
+          else
+            echo "[INFO] Docker not available on this host; skipped image build."
+          fi
+          SHEOF
+
+          chmod +x "$APP_DIR/server.py" "$SCRIPT_DIR"/*.py "$SCRIPT_DIR"/*.sh
+
+      - name: 5. Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
-      - name: 5. Install Trivy
+      - name: 6. Install Trivy
         uses: aquasecurity/setup-trivy@v0.3.1
         with:
           cache: true
 
-      - name: 6. Trivy Scan (Vulnerabilities, Secrets, Misconfig) - JSON
+      - name: 7. Trivy Scan (Vulnerabilities, Secrets, Misconfig) - JSON & SARIF
         continue-on-error: true
         run: |
-          trivy fs \
-            --scanners vuln,secret,misconfig \
-            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-            --skip-dirs "$REPORT_DIR" \
-            --format json \
-            --output "$RAW_DIR/trivy.json" \
-            .
-
-      - name: 7. Trivy Scan - SARIF
-        continue-on-error: true
-        run: |
-          trivy fs \
-            --scanners vuln,secret,misconfig \
-            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-            --skip-dirs "$REPORT_DIR" \
-            --format sarif \
-            --output "$SARIF_DIR/trivy.sarif" \
-            .
+          trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" .
+          trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
 
       - name: 8. Trivy SBOM Generation (CycloneDX & SPDX)
         continue-on-error: true
@@ -775,20 +884,8 @@ jobs:
         continue-on-error: true
         run: |
           python -m pip install --quiet semgrep
-          semgrep scan \
-            --config auto \
-            --json \
-            --output "$RAW_DIR/semgrep.json" \
-            --exclude "$REPORT_DIR" \
-            --exclude "$SCRIPT_DIR" \
-            . || true
-          semgrep scan \
-            --config auto \
-            --sarif \
-            --output "$SARIF_DIR/semgrep.sarif" \
-            --exclude "$REPORT_DIR" \
-            --exclude "$SCRIPT_DIR" \
-            . || true
+          semgrep scan --config auto --json --output "$RAW_DIR/semgrep.json" --exclude "$REPORT_DIR" --exclude "$SCRIPT_DIR" . || true
+          semgrep scan --config auto --sarif --output "$SARIF_DIR/semgrep.sarif" --exclude "$REPORT_DIR" --exclude "$SCRIPT_DIR" . || true
 
       - name: 10. Run Gitleaks Secret Scan
         continue-on-error: true
@@ -806,44 +903,29 @@ jobs:
 
       - name: 11. Fetch CISA KEV external advisories
         continue-on-error: true
-        run: |
-          python "$SCRIPT_DIR/fetch_external_advisories.py" --out-dir "$ADVISORY_DIR" --recent-days 7
+        run: python "$SCRIPT_DIR/fetch_external_advisories.py" --out-dir "$ADVISORY_DIR" --recent-days 7
 
-      - name: 12. Aggregate all vulnerability data into files & directories
+      - name: 12. Aggregate vulnerability data, diff & policy gate
         run: |
           FAIL_FLAG=""
           if [ "${{ inputs.fail_on_critical }}" = "true" ]; then
             FAIL_FLAG="--fail-on-critical"
           fi
           python "$SCRIPT_DIR/aggregate_security_reports.py" \
-            --report-root "$REPORT_DIR" \
-            --raw-dir "$RAW_DIR" \
-            --sarif-dir "$SARIF_DIR" \
-            --summary-dir "$SUMMARY_DIR" \
-            --latest-dir "$LATEST_DIR" \
-            --archive-dir "$ARCHIVE_DIR" \
-            --repo "${{ github.repository }}" \
-            --sha "${{ github.sha }}" \
-            --ref "${{ github.ref_name }}" \
+            --report-root "$REPORT_DIR" --raw-dir "$RAW_DIR" --sarif-dir "$SARIF_DIR" \
+            --summary-dir "$SUMMARY_DIR" --latest-dir "$LATEST_DIR" --archive-dir "$ARCHIVE_DIR" \
+            --repo "${{ github.repository }}" --sha "${{ github.sha }}" --ref "${{ github.ref_name }}" \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             $FAIL_FLAG
+          python "$SCRIPT_DIR/compare_snapshots.py" --archive-dir "$ARCHIVE_DIR" --summary-dir "$SUMMARY_DIR"
+          python "$SCRIPT_DIR/check_secrets_policy.py" --summary-dir "$SUMMARY_DIR" --max-critical 0 --max-high "${{ inputs.max_high || '50' }}"
 
-      - name: 13. Compare snapshots (new vs resolved findings)
+      - name: 13. Build Python package & Docker container + smoke test
+        if: ${{ inputs.build_container != false }}
         continue-on-error: true
-        run: |
-          python "$SCRIPT_DIR/compare_snapshots.py" \
-            --archive-dir "$ARCHIVE_DIR" \
-            --summary-dir "$SUMMARY_DIR"
+        run: bash "$SCRIPT_DIR/build_package_and_container.sh"
 
-      - name: 14. Evaluate security policy gate
-        continue-on-error: true
-        run: |
-          python "$SCRIPT_DIR/check_secrets_policy.py" \
-            --summary-dir "$SUMMARY_DIR" \
-            --max-critical 0 \
-            --max-high "${{ inputs.max_high || '50' }}"
-
-      - name: 15. Append full summaries to GitHub Actions Step Summary
+      - name: 14. Append full summaries to GitHub Actions Step Summary
         if: always()
         run: |
           for f in "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md"; do
@@ -853,7 +935,7 @@ jobs:
             fi
           done
 
-      - name: 16. Upload Trivy SARIF to GitHub Security tab
+      - name: 15. Upload Trivy SARIF
         if: always() && hashFiles('security-reports/sarif/trivy.sarif') != ''
         continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4
@@ -861,7 +943,7 @@ jobs:
           sarif_file: security-reports/sarif/trivy.sarif
           category: trivy
 
-      - name: 17. Upload Semgrep SARIF to GitHub Security tab
+      - name: 16. Upload Semgrep SARIF
         if: always() && hashFiles('security-reports/sarif/semgrep.sarif') != ''
         continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4
@@ -869,7 +951,7 @@ jobs:
           sarif_file: security-reports/sarif/semgrep.sarif
           category: semgrep
 
-      - name: 18. Upload Gitleaks SARIF to GitHub Security tab
+      - name: 17. Upload Gitleaks SARIF
         if: always() && hashFiles('security-reports/sarif/gitleaks.sarif') != ''
         continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4
@@ -877,23 +959,25 @@ jobs:
           sarif_file: security-reports/sarif/gitleaks.sarif
           category: gitleaks
 
-      - name: 19. Upload full security-reports artifact
+      - name: 18. Upload full artifacts (reports + built Python package)
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: security-reports-${{ github.run_number }}
-          path: security-reports/
+          name: security-suite-${{ github.run_number }}
+          path: |
+            security-reports/
+            dist/
           retention-days: 90
 
-      - name: 20. Commit & push generated scripts, reports & directories to repository
+      - name: 19. Commit & push all generated files, scripts, app & reports to repository
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$REPORT_DIR" "$SCRIPT_DIR"
+          git add "$REPORT_DIR" "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" environment.yml pyproject.toml Dockerfile docker-compose.yml .dockerignore
           if git diff --cached --quiet; then
-            echo "No script or report changes to commit."
+            echo "No changes to commit."
           else
-            git commit -m "chore(security): update scripts, vulnerability reports, SBOM & advisories [skip ci]"
+            git commit -m "chore(security): update app, conda, container configs, scripts & reports [skip ci]"
             git push
           fi
