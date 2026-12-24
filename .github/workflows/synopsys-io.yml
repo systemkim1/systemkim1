@@ -973,6 +973,32 @@ jobs:
           '
           SHEOF
 
+          cat <<'SHEOF' > "$SCRIPT_DIR/lock_github_actions.sh"
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          if ! command -v gh >/dev/null 2>&1; then
+            echo "[WARN] GitHub CLI (gh) is not installed; skipping gh actions-lock."
+            exit 0
+          fi
+
+          if ! gh extension list 2>/dev/null | grep -q 'gh-actions-lock'; then
+            echo "[INFO] Installing github/gh-actions-lock extension..."
+            gh extension install github/gh-actions-lock || {
+              echo "[WARN] Could not install github/gh-actions-lock."
+              exit 0
+            }
+          fi
+
+          echo "[INFO] Running gh actions-lock to generate/update .github/workflows/actions.lock..."
+          if gh actions-lock; then
+            echo "[OK] .github/workflows/actions.lock updated."
+            gh actions-lock --verify-local || true
+          else
+            echo "[WARN] gh actions-lock exited non-zero (check GH_TOKEN auth / permissions)."
+          fi
+          SHEOF
+
           chmod +x "$APP_DIR/server.py" "$SCRIPT_DIR"/*.py "$SCRIPT_DIR"/*.sh
 
       - name: 5. Set up Python
@@ -1047,6 +1073,13 @@ jobs:
         if: always()
         run: bash "$SCRIPT_DIR/generate_lockfiles.sh"
 
+      - name: 13b. Lock GitHub Actions workflow dependencies (gh actions-lock)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$SCRIPT_DIR/lock_github_actions.sh"
+
       - name: 14. Build Python package & Docker container + smoke test (no skip)
         if: always()
         continue-on-error: true
@@ -1104,8 +1137,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$REPORT_DIR" "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$LOCKFILE_DIR" environment.yml pyproject.toml Dockerfile docker-compose.yml .dockerignore
           if git diff --cached --quiet; then
-            echo "No changes to commit."
+            echo "No main artifact changes to commit."
           else
             git commit -m "chore(security): update lockfiles, app, conda, container, scripts & reports [skip ci]"
             git push
+          fi
+          if [ -f .github/workflows/actions.lock ]; then
+            git add .github/workflows/
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(ci): update .github/workflows/actions.lock [skip ci]" || true
+              git push || echo "[NOTE] Pushing .github/workflows/actions.lock requires running 'gh actions-lock' locally or using a PAT with workflow scope."
+            fi
           fi
