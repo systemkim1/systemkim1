@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-24T14:53:46Z",
+  "total_checks": 18,
+  "ok_count": 18,
+  "issue_count": 0,
+  "checks": [
+    {
+      "feature": "Trivy JSON",
+      "file": "security-reports/raw/trivy.json",
+      "status": "OK",
+      "detail": "3031 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Trivy SARIF",
+      "file": "security-reports/sarif/trivy.sarif",
+      "status": "OK",
+      "detail": "623 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "SBOM CycloneDX",
+      "file": "security-reports/sbom/sbom-cyclonedx.json",
+      "status": "OK",
+      "detail": "3726 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "SBOM SPDX",
+      "file": "security-reports/sbom/sbom-spdx.json",
+      "status": "OK",
+      "detail": "7778 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Semgrep JSON",
+      "file": "security-reports/raw/semgrep.json",
+      "status": "OK",
+      "detail": "25005 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Semgrep SARIF",
+      "file": "security-reports/sarif/semgrep.sarif",
+      "status": "OK",
+      "detail": "2128761 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Gitleaks JSON",
+      "file": "security-reports/raw/gitleaks.json",
+      "status": "OK",
+      "detail": "3 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Gitleaks SARIF",
+      "file": "security-reports/sarif/gitleaks.sarif",
+      "status": "OK",
+      "detail": "48983 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "CISA KEV",
+      "file": "security-reports/advisories/cisa_kev_latest.json",
+      "status": "OK",
+      "detail": "32348 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Aggregator JSON",
+      "file": "security-reports/summary/all-vulnerabilities.json",
+      "status": "OK",
+      "detail": "12961 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Snapshot Diff",
+      "file": "security-reports/summary/diff.json",
+      "status": "OK",
+      "detail": "16639 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Policy Gate",
+      "file": "security-reports/summary/policy.json",
+      "status": "OK",
+      "detail": "307 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Python Lockfile",
+      "file": "lockfiles/requirements.lock.txt",
+      "status": "OK",
+      "detail": "1515 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Conda Lockfile",
+      "file": "lockfiles/conda-lock.yml",
+      "status": "OK",
+      "detail": "2328 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "SHA-256 Checksums",
+      "file": "lockfiles/checksums.sha256",
+      "status": "OK",
+      "detail": "3334 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Manifest JSON",
+      "file": "lockfiles/manifest.json",
+      "status": "OK",
+      "detail": "7683 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "Workflow Migration",
+      "file": "security-reports/migrations/migration-report.json",
+      "status": "OK",
+      "detail": "1544 bytes",
+      "guide": ""
+    },
+    {
+      "feature": "GitHub Actions Lockfile",
+      "file": ".github/workflows/actions.lock",
+      "status": "OK",
+      "detail": "2468 bytes",
+      "guide": ""
+    }
+  ]
+}

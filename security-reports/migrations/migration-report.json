@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-24T14:53:23Z",
+  "workflows_scanned": 3,
+  "workflows_modified": 2,
+  "workflows_with_warnings": 1,
+  "backup_dir": "security-reports/migrations/backups/2026-12-24_145323",
+  "records": [
+    {
+      "file": ".github/workflows/python-app.yml",
+      "modified": true,
+      "dry_run": false,
+      "changes": [
+        {
+          "from": [
+            "actions/checkout@v3"
+          ],
+          "to": "actions/checkout@v7",
+          "reason": "Upgrade checkout action to v7"
+        },
+        {
+          "from": [
+            "actions/setup-python@v3"
+          ],
+          "to": "actions/setup-python@v7",
+          "reason": "Upgrade setup-python action to v7"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "file": ".github/workflows/python-package-conda.yml",
+      "modified": true,
+      "dry_run": false,
+      "changes": [
+        {
+          "from": [
+            "actions/checkout@v3"
+          ],
+          "to": "actions/checkout@v7",
+          "reason": "Upgrade checkout action to v7"
+        },
+        {
+          "from": [
+            "actions/setup-python@v3"
+          ],
+          "to": "actions/setup-python@v7",
+          "reason": "Upgrade setup-python action to v7"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "file": ".github/workflows/synopsys-io.yml",
+      "modified": false,
+      "dry_run": false,
+      "changes": [],
+      "warnings": [
+        "Unreplaced template placeholder detected ({{PROJECT_NAME}} / {{PROJECT_VERSION}})."
+      ]
+    }
+  ]
+}

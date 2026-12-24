@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0df00ada-43b7-4f7c-889b-32d77f7213b9",
+  "serialNumber": "urn:uuid:55107c34-38e3-4ae0-9eb8-bb8a90a69e50",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T14:48:25+00:00",
+    "timestamp": "2026-12-24T14:52:46+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "42b4333f-406b-431e-bd6f-32dad3ee4354",
+      "bom-ref": "9d37dce7-3659-4487-b1ef-3abc1b50f76c",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "e6be90fb-a499-4e2d-9068-0f0615136af2",
+      "bom-ref": "1f6861d0-59c1-4740-90ab-d20ba935ad66",
       "type": "application",
       "name": "environment.yml",
       "properties": [
@@ -123,13 +123,7 @@
   ],
   "dependencies": [
     {
-      "ref": "42b4333f-406b-431e-bd6f-32dad3ee4354",
-      "dependsOn": [
-        "e6be90fb-a499-4e2d-9068-0f0615136af2"
-      ]
-    },
-    {
-      "ref": "e6be90fb-a499-4e2d-9068-0f0615136af2",
+      "ref": "1f6861d0-59c1-4740-90ab-d20ba935ad66",
       "dependsOn": [
         "pkg:conda/pip",
         "pkg:conda/pytest",
@@ -137,6 +131,12 @@
         "pkg:conda/pyyaml",
         "pkg:conda/requests",
         "pkg:conda/semgrep"
+      ]
+    },
+    {
+      "ref": "9d37dce7-3659-4487-b1ef-3abc1b50f76c",
+      "dependsOn": [
+        "1f6861d0-59c1-4740-90ab-d20ba935ad66"
       ]
     },
     {
