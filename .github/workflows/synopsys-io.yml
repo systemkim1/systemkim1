@@ -46,6 +46,8 @@ env:
   ARCHIVE_DIR: security-reports/archive
   SBOM_DIR: security-reports/sbom
   ADVISORY_DIR: security-reports/advisories
+  MIGRATION_DIR: security-reports/migrations
+  LOG_DIR: security-reports/logs
   SCRIPT_DIR: scripts
   APP_DIR: app
   CONDA_DIR: conda
@@ -65,8 +67,8 @@ jobs:
 
       - name: 2. Create all project, lockfile & report directories
         run: |
-          mkdir -p "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR"
-          for d in "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR"; do
+          mkdir -p "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR/backups" "$LOG_DIR"
+          for d in "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR" "$LOG_DIR"; do
             touch "$d/.gitkeep"
           done
 
@@ -999,6 +1001,216 @@ jobs:
           fi
           SHEOF
 
+          cat <<'PYEOF' > "$SCRIPT_DIR/migrate_workflows.py"
+          #!/usr/bin/env python3
+          """Scan and migrate all workflow YAML files in .github/workflows/ with backups."""
+
+          from __future__ import annotations
+
+          import argparse
+          import datetime as dt
+          import json
+          import re
+          import shutil
+          from pathlib import Path
+
+          RULES: list[tuple[str, str, str]] = [
+              (r"actions/checkout@v[1-6]\b", "actions/checkout@v7", "Upgrade checkout action to v7"),
+              (r"actions/setup-python@v[1-6]\b", "actions/setup-python@v7", "Upgrade setup-python action to v7"),
+              (r"aquasecurity/setup-trivy@v0\.2\.\d+", "aquasecurity/setup-trivy@v0.3.1", "Fix missing/old setup-trivy tag to v0.3.1"),
+              (r"github/codeql-action/upload-sarif@v[1-3]\b", "github/codeql-action/upload-sarif@v4", "Upgrade upload-sarif action to v4"),
+              (r"actions/upload-artifact@v[1-6]\b", "actions/upload-artifact@v7", "Upgrade upload-artifact action to v7"),
+          ]
+
+          DEPRECATED_PATTERNS: list[tuple[str, str]] = [
+              (r"synopsys-sig/intelligent-security-scan@[0-9a-fA-F]+", "Deprecated 2021 Synopsys action (HTTP 409 Azure Blob). Replace with security-scan.yml suite."),
+              (r"\{\{PROJECT_NAME\}\}|\{\{PROJECT_VERSION\}\}", "Unreplaced template placeholder detected ({{PROJECT_NAME}} / {{PROJECT_VERSION}})."),
+          ]
+
+
+          def main() -> int:
+              parser = argparse.ArgumentParser()
+              parser.add_argument("--workflows-dir", default=".github/workflows")
+              parser.add_argument("--out-dir", default="security-reports/migrations")
+              parser.add_argument("--dry-run", action="store_true")
+              args = parser.parse_args()
+
+              wf_dir = Path(args.workflows_dir)
+              out_dir = Path(args.out_dir)
+              out_dir.mkdir(parents=True, exist_ok=True)
+              ts = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d_%H%M%S")
+              backup_dir = out_dir / "backups" / ts
+
+              files = sorted([p for p in wf_dir.iterdir() if p.is_file() and p.suffix in (".yml", ".yaml")]) if wf_dir.is_dir() else []
+              records: list[dict] = []
+
+              for path in files:
+                  original = path.read_text(encoding="utf-8", errors="replace")
+                  updated = original
+                  changes: list[dict] = []
+                  warnings: list[str] = []
+
+                  for pattern, replacement, reason in RULES:
+                      matches = re.findall(pattern, updated)
+                      if matches:
+                          updated = re.sub(pattern, replacement, updated)
+                          changes.append({"from": sorted(set(matches)), "to": replacement, "reason": reason})
+
+                  for pattern, note in DEPRECATED_PATTERNS:
+                      if re.search(pattern, updated):
+                          warnings.append(note)
+
+                  modified = updated != original
+                  if modified and not args.dry_run:
+                      backup_dir.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(path, backup_dir / path.name)
+                      path.write_text(updated, encoding="utf-8")
+
+                  records.append({
+                      "file": str(path),
+                      "modified": modified,
+                      "dry_run": args.dry_run,
+                      "changes": changes,
+                      "warnings": warnings,
+                  })
+
+              payload = {
+                  "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "workflows_scanned": len(files),
+                  "workflows_modified": sum(1 for r in records if r["modified"]),
+                  "workflows_with_warnings": sum(1 for r in records if r["warnings"]),
+                  "backup_dir": str(backup_dir) if any(r["modified"] for r in records) and not args.dry_run else None,
+                  "records": records,
+              }
+              (out_dir / "migration-report.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+              lines = [
+                  "# Workflow Batch Migration Report",
+                  "",
+                  f"- **Generated (UTC)**: `{payload['generated_at']}`",
+                  f"- **Scanned**: **{payload['workflows_scanned']}** | **Modified**: **{payload['workflows_modified']}** | **Warnings**: **{payload['workflows_with_warnings']}**",
+                  f"- **Backup Dir**: `{payload['backup_dir'] or 'none'}`",
+                  "",
+                  "| File | Status | Changes | Warnings |",
+                  "| --- | --- | ---: | ---: |",
+              ]
+              for r in records:
+                  status = "MODIFIED" if r["modified"] else ("WARN" if r["warnings"] else "OK")
+                  lines.append(f"| `{r['file']}` | {status} | {len(r['changes'])} | {len(r['warnings'])} |")
+              for r in records:
+                  if r["changes"] or r["warnings"]:
+                      lines.extend(["", f"### `{r['file']}`"])
+                      for c in r["changes"]:
+                          lines.append(f"- Updated `{', '.join(c['from'])}` → `{c['to']}` ({c['reason']})")
+                      for w in r["warnings"]:
+                          lines.append(f"- **Warning**: {w}")
+
+              (out_dir / "MIGRATION_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+              print(f"[OK] Workflow migration scan complete: {len(files)} files, {payload['workflows_modified']} modified, {payload['workflows_with_warnings']} warnings")
+              return 0
+
+
+          if __name__ == "__main__":
+              raise SystemExit(main())
+          PYEOF
+
+          cat <<'PYEOF' > "$SCRIPT_DIR/error_reporter.py"
+          #!/usr/bin/env python3
+          """Inspect all feature outputs and write structured per-feature error diagnostics."""
+
+          from __future__ import annotations
+
+          import argparse
+          import datetime as dt
+          import json
+          from pathlib import Path
+
+
+          def check_json(path: Path, feature: str, guide: str) -> dict:
+              if not path.is_file():
+                  return {"feature": feature, "file": str(path), "status": "MISSING", "detail": "File was not created.", "guide": guide}
+              if path.stat().st_size == 0:
+                  return {"feature": feature, "file": str(path), "status": "EMPTY", "detail": "File is 0 bytes.", "guide": guide}
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  return {"feature": feature, "file": str(path), "status": "INVALID_JSON", "detail": str(exc), "guide": guide}
+              if isinstance(data, dict) and data.get("error"):
+                  return {"feature": feature, "file": str(path), "status": "ERROR", "detail": str(data.get("error")), "guide": guide}
+              return {"feature": feature, "file": str(path), "status": "OK", "detail": f"{path.stat().st_size} bytes", "guide": ""}
+
+
+          def check_exists(path: Path, feature: str, guide: str) -> dict:
+              if not path.is_file() or path.stat().st_size == 0:
+                  return {"feature": feature, "file": str(path), "status": "MISSING", "detail": "Missing or empty.", "guide": guide}
+              return {"feature": feature, "file": str(path), "status": "OK", "detail": f"{path.stat().st_size} bytes", "guide": ""}
+
+
+          def main() -> int:
+              parser = argparse.ArgumentParser()
+              parser.add_argument("--report-dir", default="security-reports")
+              parser.add_argument("--lockfile-dir", default="lockfiles")
+              parser.add_argument("--out-dir", default="security-reports/logs")
+              args = parser.parse_args()
+
+              rep = Path(args.report_dir)
+              lck = Path(args.lockfile_dir)
+              out = Path(args.out_dir)
+              out.mkdir(parents=True, exist_ok=True)
+
+              checks = [
+                  check_json(rep / "raw/trivy.json", "Trivy JSON", "Check setup-trivy version (@v0.3.1) and network access."),
+                  check_json(rep / "sarif/trivy.sarif", "Trivy SARIF", "Check Trivy scan log in GitHub Actions."),
+                  check_json(rep / "sbom/sbom-cyclonedx.json", "SBOM CycloneDX", "Verify trivy fs --format cyclonedx support."),
+                  check_json(rep / "sbom/sbom-spdx.json", "SBOM SPDX", "Verify trivy fs --format spdx-json support."),
+                  check_json(rep / "raw/semgrep.json", "Semgrep JSON", "Check pip install semgrep and rule download network."),
+                  check_json(rep / "sarif/semgrep.sarif", "Semgrep SARIF", "Verify semgrep --sarif output."),
+                  check_json(rep / "raw/gitleaks.json", "Gitleaks JSON", "Check gitleaks v8.30.1 tarball download."),
+                  check_json(rep / "sarif/gitleaks.sarif", "Gitleaks SARIF", "Verify gitleaks --report-format sarif."),
+                  check_json(rep / "advisories/cisa_kev_latest.json", "CISA KEV", "Check outbound HTTPS to www.cisa.gov."),
+                  check_json(rep / "summary/all-vulnerabilities.json", "Aggregator JSON", "Check scripts/aggregate_security_reports.py logs."),
+                  check_json(rep / "summary/diff.json", "Snapshot Diff", "Check scripts/compare_snapshots.py logs."),
+                  check_json(rep / "summary/policy.json", "Policy Gate", "Check scripts/check_secrets_policy.py logs."),
+                  check_exists(lck / "requirements.lock.txt", "Python Lockfile", "Check pip freeze step."),
+                  check_exists(lck / "conda-lock.yml", "Conda Lockfile", "Check generate_lockfiles.sh."),
+                  check_exists(lck / "checksums.sha256", "SHA-256 Checksums", "Check sha256sum availability."),
+                  check_json(lck / "manifest.json", "Manifest JSON", "Check generate_lockfiles.sh."),
+                  check_json(rep / "migrations/migration-report.json", "Workflow Migration", "Check scripts/migrate_workflows.py logs."),
+                  check_exists(Path(".github/workflows/actions.lock"), "GitHub Actions Lockfile", "Run 'gh extension install github/gh-actions-lock && gh actions-lock' locally once if GITHUB_TOKEN cannot push .github/workflows/."),
+              ]
+
+              ok_cnt = sum(1 for c in checks if c["status"] == "OK")
+              err_cnt = len(checks) - ok_cnt
+              payload = {
+                  "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "total_checks": len(checks),
+                  "ok_count": ok_cnt,
+                  "issue_count": err_cnt,
+                  "checks": checks,
+              }
+              (out / "errors.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+              lines = [
+                  "# Per-Feature Health & Error Diagnostics",
+                  "",
+                  f"- **Generated (UTC)**: `{payload['generated_at']}`",
+                  f"- **OK**: **{ok_cnt}** / {len(checks)} | **Issues**: **{err_cnt}**",
+                  "",
+                  "| Feature | Status | Detail | Guide |",
+                  "| --- | --- | --- | --- |",
+              ]
+              for c in checks:
+                  lines.append(f"| {c['feature']} | `{c['status']}` | {c['detail']} | {c['guide'] or '-'} |")
+
+              (out / "ERROR_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+              print(f"[OK] Error diagnostics written: {ok_cnt}/{len(checks)} OK, {err_cnt} issues")
+              return 0
+
+
+          if __name__ == "__main__":
+              raise SystemExit(main())
+          PYEOF
+
           chmod +x "$APP_DIR/server.py" "$SCRIPT_DIR"/*.py "$SCRIPT_DIR"/*.sh
 
       - name: 5. Set up Python
@@ -1080,15 +1292,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash "$SCRIPT_DIR/lock_github_actions.sh"
 
+      - name: 13c. Batch-migrate all workflow files in .github/workflows/ (with backup)
+        if: always()
+        continue-on-error: true
+        run: python "$SCRIPT_DIR/migrate_workflows.py" --workflows-dir .github/workflows --out-dir "$MIGRATION_DIR"
+
       - name: 14. Build Python package & Docker container + smoke test (no skip)
         if: always()
         continue-on-error: true
         run: bash "$SCRIPT_DIR/build_package_and_container.sh"
 
+      - name: 14b. Per-feature error diagnosis & remediation report
+        if: always()
+        run: python "$SCRIPT_DIR/error_reporter.py" --report-dir "$REPORT_DIR" --lockfile-dir "$LOCKFILE_DIR" --out-dir "$LOG_DIR"
+
       - name: 15. Append full summaries to GitHub Actions Step Summary
         if: always()
         run: |
-          for f in "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md"; do
+          for f in "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
             if [ -f "$f" ]; then
               cat "$f" >> "$GITHUB_STEP_SUMMARY"
               echo "" >> "$GITHUB_STEP_SUMMARY"
