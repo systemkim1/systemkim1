@@ -1,9 +1,9 @@
 # External Advisory Summary (CISA KEV)
 
-- **Fetched (UTC)**: `2026-12-24T14:53:14Z`
+- **Fetched (UTC)**: `2026-12-25T03:19:32Z`
 - **Catalog Version**: `2026.12.23`
 - **Total KEV Entries**: **1867**
-- **Added since `2026-12-17`**: **19**
+- **Added since `2026-12-18`**: **16**
 
 | Date Added | Due Date | CVE | Vendor / Product | Name |
 | --- | --- | --- | --- | --- |
@@ -23,6 +23,3 @@
 | 2026-12-18 | 2026-12-21 | `CVE-2026-146868` | Mitel / MiCollab and MiVoice | Mitel MiCollab and MiVoice Unrestricted Upload of File with  |
 | 2026-12-18 | 2026-12-21 | `CVE-2026-146859` | Mitel / MiCollab | Mitel MiCollab OS Command Injection Vulnerability |
 | 2026-12-18 | 2026-12-21 | `CVE-2026-146857` | Mitel / MiCollab | Mitel MiCollab SQL Injection Vulnerability |
-| 2026-12-17 | 2026-12-20 | `CVE-2026-154269` | Drupal / Core | Drupal Core Missing Authorization Vulnerability |
-| 2026-12-17 | 2026-12-20 | `CVE-2026-151754` | Barracuda Networks / Email Security Gateway (ESG) | Barracuda Email Security Gateway OS Command Injection Vulner |
-| 2026-12-17 | 2026-12-20 | `CVE-2026-133146` | Ping Identity / PingAM | Ping Identity PingAM Incomplete List of Disallowed Inputs Vu |

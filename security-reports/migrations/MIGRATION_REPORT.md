@@ -1,8 +1,8 @@
 # Workflow Batch Migration Report
 
-- **Generated (UTC)**: `2026-12-24T14:53:23Z`
+- **Generated (UTC)**: `2026-12-25T03:19:39Z`
 - **Scanned**: **3** | **Modified**: **2** | **Warnings**: **1**
-- **Backup Dir**: `security-reports/migrations/backups/2026-12-24_145323`
+- **Backup Dir**: `security-reports/migrations/backups/2026-12-25_031939`
 
 | File | Status | Changes | Warnings |
 | --- | --- | ---: | ---: |

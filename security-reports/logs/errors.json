@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:53:46Z",
+  "generated_at": "2026-12-25T03:20:07Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "3031 bytes",
+      "detail": "3029 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "25005 bytes",
+      "detail": "25084 bytes",
       "guide": ""
     },
     {
@@ -64,7 +64,7 @@
       "feature": "CISA KEV",
       "file": "security-reports/advisories/cisa_kev_latest.json",
       "status": "OK",
-      "detail": "32348 bytes",
+      "detail": "26989 bytes",
       "guide": ""
     },
     {
@@ -78,7 +78,7 @@
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "16639 bytes",
+      "detail": "143 bytes",
       "guide": ""
     },
     {
@@ -92,14 +92,14 @@
       "feature": "Python Lockfile",
       "file": "lockfiles/requirements.lock.txt",
       "status": "OK",
-      "detail": "1515 bytes",
+      "detail": "1516 bytes",
       "guide": ""
     },
     {
       "feature": "Conda Lockfile",
       "file": "lockfiles/conda-lock.yml",
       "status": "OK",
-      "detail": "2328 bytes",
+      "detail": "2329 bytes",
       "guide": ""
     },
     {
@@ -113,7 +113,7 @@
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "7683 bytes",
+      "detail": "7681 bytes",
       "guide": ""
     },
     {

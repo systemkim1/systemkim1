@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T14:53:23Z",
+  "generated_at": "2026-12-25T03:19:39Z",
   "workflows_scanned": 3,
   "workflows_modified": 2,
   "workflows_with_warnings": 1,
-  "backup_dir": "security-reports/migrations/backups/2026-12-24_145323",
+  "backup_dir": "security-reports/migrations/backups/2026-12-25_031939",
   "records": [
     {
       "file": ".github/workflows/python-app.yml",

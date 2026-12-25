@@ -1,5 +1,5 @@
 version: 1
-generated_at: "2026-12-24T14:53:15Z"
+generated_at: "2026-12-25T03:19:32Z"
 python_version: "3.12.16"
 metadata:
   sources:
@@ -63,7 +63,7 @@ package_pins:
   - "referencing==0.37.0"
   - "requests==2.34.2"
   - "rich==15.0.0"
-  - "rpds-py==2026.9.1"
+  - "rpds-py==2026.12.2"
   - "ruamel.yaml==0.19.1"
   - "semantic-version==2.10.0"
   - "semgrep==1.190.0"

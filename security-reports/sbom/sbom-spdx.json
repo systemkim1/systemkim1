@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": ".",
-  "documentNamespace": "http://trivy.dev/repository/.-4fd0a413-0159-4a0b-b0e4-8a316cff12b2",
+  "documentNamespace": "http://trivy.dev/repository/.-dc0adce2-fc4d-45f6-9401-90467b8d7f3c",
   "creationInfo": {
     "creators": [
       "Organization: aquasecurity",
       "Tool: trivy-0.77.0"
     ],
-    "created": "2026-12-24T14:52:46Z"
+    "created": "2026-12-25T03:19:07Z"
   },
   "packages": [
     {
@@ -23,13 +23,13 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "Class: lang-pkgs"
         },
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "Type: conda-environment"
         }
@@ -55,7 +55,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -81,7 +81,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -108,7 +108,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -134,7 +134,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -160,7 +160,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -186,7 +186,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -203,7 +203,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-24T14:52:46Z",
+          "annotationDate": "2026-12-25T03:19:07Z",
           "annotationType": "OTHER",
           "comment": "SchemaVersion: 2"
         }
