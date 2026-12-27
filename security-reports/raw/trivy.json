@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b72a-3fa9-7821-9547-89668fd69887",
-  "CreatedAt": "2026-12-27T11:02:09.065533901Z",
-  "ArtifactID": "sha256:b57a20686563f1e84c8810c3e95b6c4a97af86244a9f2edc9b852717b70316be",
+  "ReportID": "01a2b730-5702-7643-b74f-1afa8c1ef2e7",
+  "CreatedAt": "2026-12-27T11:08:48.258412343Z",
+  "ArtifactID": "sha256:2505e545944f7da5a0c2782d4a6157ea0e06725aaee74fb294f28eb0bdfb73d4",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "36cc30050eb3be7a0a436c72938d287cd6c95ea3",
-    "CommitMsg": "Render article text with DOM nodes, link the profile and deploy Pages using Node 24",
+    "Commit": "e46c4b6515b3219a96e86bb09ab9814ec746427e",
+    "CommitMsg": "ci: generate a real uv lock, validate before Trivy and reject failed scans",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
@@ -106,6 +106,24 @@
             }
           ],
           "AnalyzedBy": "conda-environment"
+        }
+      ]
+    },
+    {
+      "Target": "lockfiles/uv.lock",
+      "Class": "lang-pkgs",
+      "Type": "uv",
+      "Packages": [
+        {
+          "ID": "security-dashboard-suite@1.0.0",
+          "Name": "security-dashboard-suite",
+          "Identifier": {
+            "PURL": "pkg:pypi/security-dashboard-suite@1.0.0",
+            "UID": "b7ee2249e2400a5f"
+          },
+          "Version": "1.0.0",
+          "Relationship": "root",
+          "AnalyzedBy": "uv"
         }
       ]
     },

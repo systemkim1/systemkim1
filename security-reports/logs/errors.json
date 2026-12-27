@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:03:14Z",
+  "generated_at": "2026-12-27T11:09:39Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "3123 bytes",
+      "detail": "3589 bytes",
       "guide": ""
     },
     {
@@ -22,21 +22,21 @@
       "feature": "SBOM CycloneDX",
       "file": "security-reports/sbom/sbom-cyclonedx.json",
       "status": "OK",
-      "detail": "3726 bytes",
+      "detail": "4825 bytes",
       "guide": ""
     },
     {
       "feature": "SBOM SPDX",
       "file": "security-reports/sbom/sbom-spdx.json",
       "status": "OK",
-      "detail": "7778 bytes",
+      "detail": "9906 bytes",
       "guide": ""
     },
     {
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "2184 bytes",
+      "detail": "2191 bytes",
       "guide": ""
     },
     {
@@ -78,7 +78,7 @@
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "631 bytes",
+      "detail": "143 bytes",
       "guide": ""
     },
     {
@@ -92,14 +92,14 @@
       "feature": "Python Lockfile",
       "file": "lockfiles/requirements.lock.txt",
       "status": "OK",
-      "detail": "1516 bytes",
+      "detail": "1528 bytes",
       "guide": ""
     },
     {
       "feature": "Conda Lockfile",
       "file": "lockfiles/conda-lock.yml",
       "status": "OK",
-      "detail": "2329 bytes",
+      "detail": "2347 bytes",
       "guide": ""
     },
     {
@@ -113,7 +113,7 @@
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "7831 bytes",
+      "detail": "7830 bytes",
       "guide": ""
     },
     {

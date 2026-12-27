@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": ".",
-  "documentNamespace": "http://trivy.dev/repository/.-f808bf4e-6264-48be-a711-636f8f806796",
+  "documentNamespace": "http://trivy.dev/repository/.-7d0a730f-86a2-4097-b3c4-1c276d47df8d",
   "creationInfo": {
     "creators": [
       "Organization: aquasecurity",
       "Tool: trivy-0.77.0"
     ],
-    "created": "2026-12-27T11:02:10Z"
+    "created": "2026-12-27T11:08:49Z"
   },
   "packages": [
     {
@@ -23,15 +23,38 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "Class: lang-pkgs"
         },
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "Type: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "lockfiles/uv.lock",
+      "SPDXID": "SPDXRef-Application-42f0a9c7059e183c",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "primaryPackagePurpose": "APPLICATION",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-27T11:08:49Z",
+          "annotationType": "OTHER",
+          "comment": "Class: lang-pkgs"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-27T11:08:49Z",
+          "annotationType": "OTHER",
+          "comment": "Type: uv"
         }
       ]
     },
@@ -55,7 +78,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -81,7 +104,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -108,7 +131,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -134,7 +157,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -160,9 +183,42 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "security-dashboard-suite",
+      "SPDXID": "SPDXRef-Package-8edfaff7814210df",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: lockfiles/uv.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/security-dashboard-suite@1.0.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-27T11:08:49Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: security-dashboard-suite@1.0.0"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-27T11:08:49Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: uv"
         }
       ]
     },
@@ -186,7 +242,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -203,7 +259,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T11:02:10Z",
+          "annotationDate": "2026-12-27T11:08:49Z",
           "annotationType": "OTHER",
           "comment": "SchemaVersion: 2"
         }
@@ -211,6 +267,11 @@
     }
   ],
   "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Application-42f0a9c7059e183c",
+      "relatedSpdxElement": "SPDXRef-Package-8edfaff7814210df",
+      "relationshipType": "CONTAINS"
+    },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
       "relatedSpdxElement": "SPDXRef-Package-2354d2848e33d2c1",
@@ -245,6 +306,11 @@
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relatedSpdxElement": "SPDXRef-Repository-741c5ff31ac42f2e",
       "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-Repository-741c5ff31ac42f2e",
+      "relatedSpdxElement": "SPDXRef-Application-42f0a9c7059e183c",
+      "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Repository-741c5ff31ac42f2e",

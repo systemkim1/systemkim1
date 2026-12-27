@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:a8b1497e-8a84-4830-8ff8-2a2b41ec7080",
+  "serialNumber": "urn:uuid:b26db63a-ecff-4d7d-9e7d-6870d58e48df",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T11:02:10+00:00",
+    "timestamp": "2026-12-27T11:08:49+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "2ee5814f-8e11-49b1-8fad-6546efcb9a0a",
+      "bom-ref": "6ec3ca90-cc7d-4989-971f-60adab13e680",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,22 @@
   },
   "components": [
     {
-      "bom-ref": "598aa128-3f82-41ce-bf4e-616318111ef9",
+      "bom-ref": "bc599c66-4758-437a-8bfb-68cf3d484e01",
+      "type": "application",
+      "name": "lockfiles/uv.lock",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "uv"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e8d256bf-e38c-4bb8-a894-6a09ea5287b1",
       "type": "application",
       "name": "environment.yml",
       "properties": [
@@ -119,17 +134,41 @@
           "value": "conda-environment"
         }
       ]
+    },
+    {
+      "bom-ref": "pkg:pypi/security-dashboard-suite@1.0.0",
+      "type": "library",
+      "name": "security-dashboard-suite",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/security-dashboard-suite@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "security-dashboard-suite@1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "uv"
+        }
+      ]
     }
   ],
   "dependencies": [
     {
-      "ref": "2ee5814f-8e11-49b1-8fad-6546efcb9a0a",
+      "ref": "6ec3ca90-cc7d-4989-971f-60adab13e680",
       "dependsOn": [
-        "598aa128-3f82-41ce-bf4e-616318111ef9"
+        "bc599c66-4758-437a-8bfb-68cf3d484e01",
+        "e8d256bf-e38c-4bb8-a894-6a09ea5287b1"
       ]
     },
     {
-      "ref": "598aa128-3f82-41ce-bf4e-616318111ef9",
+      "ref": "bc599c66-4758-437a-8bfb-68cf3d484e01",
+      "dependsOn": [
+        "pkg:pypi/security-dashboard-suite@1.0.0"
+      ]
+    },
+    {
+      "ref": "e8d256bf-e38c-4bb8-a894-6a09ea5287b1",
       "dependsOn": [
         "pkg:conda/pip",
         "pkg:conda/pytest",
@@ -161,6 +200,10 @@
     },
     {
       "ref": "pkg:conda/semgrep",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/security-dashboard-suite@1.0.0",
       "dependsOn": []
     }
   ],

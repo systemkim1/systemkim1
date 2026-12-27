@@ -1,5 +1,5 @@
 version: 1
-generated_at: "2026-12-27T11:02:45Z"
+generated_at: "2026-12-27T11:09:12Z"
 python_version: "3.12.16"
 metadata:
   sources:
@@ -74,6 +74,7 @@ package_pins:
   - "typing-inspection==0.4.5"
   - "typing_extensions==4.16.0"
   - "urllib3==2.8.1"
+  - "uv==0.13.15"
   - "uvicorn==0.58.0"
   - "wcmatch==8.5.2"
   - "wrapt==2.5.2"
