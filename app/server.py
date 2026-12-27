@@ -122,6 +122,9 @@ def main() -> int:
     import sys
     sys.addaudithook(dashboard_policy)
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    if os.environ.get("DASHBOARD_SECCOMP") == "1":
+        from app.runtime_guard import restrict_server
+        restrict_server()
     print(f"[OK] Security Dashboard listening on http://0.0.0.0:{PORT}")
     try:
         server.serve_forever()

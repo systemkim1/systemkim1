@@ -105,6 +105,9 @@ def main():
                    python_checked=len(seen), conda_records=len(packages),
                    native_submitted=len(components), generic_review=review,
                    native_cpe=len(components)-len(review), findings=len(issues))
+    from review_matches import review as review_all
+    summary["dispositions"] = review_all(out, issues, packages)
+    print("Upstream match review:", summary["dispositions"])
     dump(out / "summary.json", summary)
     dump(out / "findings.json", issues)
     lines = ["# 설치 패키지 검사", "", "대상 커밋 `" + summary["commit"] + "`", "",
@@ -112,6 +115,7 @@ def main():
              f"- Conda 설치 기록 {len(packages)}개 (Python 배포 패키지와 일부 중복)",
              f"- Grype 제출 {len(components)}개 중 CPE 매핑 {summary['native_cpe']}개",
              f"- 도구 탐지 {len(issues)}건 (중복 제거 전)", "",
+             "[환경별 개별 검토표](review.md) · [판정 데이터](review.json)", "",
              "## CPE 매핑 한계와 보완 검증", "", "[설치 환경 검사 근거](component-checks.json) · [37건 검토표](../../docs/security-review.md)\n\n상위 프로젝트 버전 매칭은 Conda 빌드별 패치를 반영하지 않을 수 있습니다.",
              "아래 항목은 일반 패키지 식별자로 제출했으며 신뢰할 만한 CPE 매핑이 없습니다.", "",
              ", ".join(review) or "없음", "", "[설치 목록](inventory.json) · [탐지 내역](findings.json)"]

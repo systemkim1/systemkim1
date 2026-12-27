@@ -3,6 +3,9 @@ services:
     build: .
     image: security-dashboard:latest
     container_name: security-dashboard
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
     ports:
       - "8080:8080"

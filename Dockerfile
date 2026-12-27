@@ -13,12 +13,16 @@ COPY scripts ./scripts
 COPY lockfiles ./lockfiles
 COPY security-reports /data/security-reports
 
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+RUN apt-get update && apt-get install -y --no-install-recommends libseccomp2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir --upgrade pip setuptools wheel \
     && pip install --no-cache-dir . \
     && useradd --create-home --shell /usr/sbin/nologin appuser \
-    && chown -R appuser:appuser /opt/security-dashboard /data
+    && chmod 600 /usr/local/lib/python*/lib-dynload/_sqlite3*.so
 
+ENV DASHBOARD_SECCOMP=1
 USER appuser
+RUN python -c "from app.runtime_guard import restrict_server; restrict_server()"
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \

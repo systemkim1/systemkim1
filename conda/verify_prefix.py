@@ -1,5 +1,6 @@
 """Validate the Linux prefix, including packages without upstream CPEs."""
 import json
+import os
 import platform
 from pathlib import Path
 import sqlite3
@@ -55,9 +56,16 @@ def verify(py, packages, output):
     tools = {key: (prefix / "bin" / key).exists() for key in ("login", "mount", "readelf")}
     linker = next(iter(sorted((prefix / "bin").glob("*-ld"))), prefix / "bin/ld")
     formats = subprocess.check_output([str(linker), "-V"], text=True, stderr=subprocess.STDOUT) if linker.is_file() else None
+    targets = []
+    if formats:
+        help_text = subprocess.check_output([str(linker), "--help"], text=True,
+                                            env=dict(os.environ, LC_ALL="C"))
+        for line in help_text.splitlines():
+            if "supported targets:" in line:
+                targets.extend(line.split("supported targets:", 1)[1].split())
     with sqlite3.connect(":memory:") as db:
         fts = db.execute("select sqlite_compileoption_used('ENABLE_FTS5')").fetchone()[0]
     evidence = dict(architecture=platform.machine(), python=runtime, review=review, tools=tools,
-                    ld_emulations=formats, sqlite=sqlite3.sqlite_version, fts5=bool(fts))
+                    ld_targets=targets, ld_emulations=formats, sqlite=sqlite3.sqlite_version, fts5=bool(fts))
     (output / "component-checks.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print("Reviewed compatibility packages and components:", json.dumps(evidence))

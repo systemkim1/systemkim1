@@ -67,7 +67,7 @@ jobs:
           mkdir -p "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR/backups" "$LOG_DIR"
           # Never reuse a previous run's scanner inputs or SARIF on failure.
           rm -f "$RAW_DIR"/{trivy,semgrep,gitleaks}.json "$SARIF_DIR"/{trivy,semgrep,gitleaks}.sarif
-          rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks}.json "$REPORT_DIR/installed/README.md"
+          rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks,review}.json "$REPORT_DIR/installed/review.md" "$REPORT_DIR/installed/README.md"
           rm -f "$SUMMARY_DIR"/{metadata,all-vulnerabilities,policy}.json "$ADVISORY_DIR/cisa_kev_latest.json"
           rm -f "$SBOM_DIR"/{sbom-cyclonedx,sbom-spdx}.json
           for d in "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR" "$LOG_DIR"; do
@@ -561,8 +561,9 @@ jobs:
             REPORT_DIR="$REPORT_DIR" python conda/scan_installed.py
           fi
           if command -v trivy >/dev/null 2>&1; then
-            trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
-            trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
+            REPORT_DIR="$REPORT_DIR" bash scripts/check_conda_manifest.sh
+            trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
+            trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
             trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$REPORT_DIR/sbom/sbom-cyclonedx.json" . || true
           fi
           REPORT_DIR="$REPORT_DIR" bash scripts/scan_semgrep.sh
@@ -703,6 +704,9 @@ jobs:
               import sys
               sys.addaudithook(dashboard_policy)
               server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+              if os.environ.get("DASHBOARD_SECCOMP") == "1":
+                  from app.runtime_guard import restrict_server
+                  restrict_server()
               print(f"[OK] Security Dashboard listening on http://0.0.0.0:{PORT}")
               try:
                   server.serve_forever()
@@ -770,12 +774,16 @@ jobs:
           COPY lockfiles ./lockfiles
           COPY security-reports /data/security-reports
 
-          RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+          RUN apt-get update && apt-get install -y --no-install-recommends libseccomp2 \
+              && rm -rf /var/lib/apt/lists/* \
+              && pip install --no-cache-dir --upgrade pip setuptools wheel \
               && pip install --no-cache-dir . \
               && useradd --create-home --shell /usr/sbin/nologin appuser \
-              && chown -R appuser:appuser /opt/security-dashboard /data
+              && chmod 600 /usr/local/lib/python*/lib-dynload/_sqlite3*.so
 
+          ENV DASHBOARD_SECCOMP=1
           USER appuser
+          RUN python -c "from app.runtime_guard import restrict_server; restrict_server()"
           EXPOSE 8080
 
           HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
@@ -790,6 +798,9 @@ jobs:
               build: .
               image: security-dashboard:latest
               container_name: security-dashboard
+              read_only: true
+              cap_drop: [ALL]
+              security_opt: ["no-new-privileges:true"]
               restart: unless-stopped
               ports:
                 - "8080:8080"
@@ -858,7 +869,26 @@ jobs:
             docker build -t "$IMAGE_NAME" .
             echo "[3/3] Running container smoke test..."
             docker rm -f sd-smoke >/dev/null 2>&1 || true
-            docker run -d --name sd-smoke -p 18080:8080 "$IMAGE_NAME"
+            guards=(--read-only --cap-drop=ALL --security-opt=no-new-privileges)
+            docker run --rm -i "${guards[@]}" "$IMAGE_NAME" python - <<'PY'
+          import os, socket, errno
+          from app.runtime_guard import restrict_server
+          assert os.getuid() != 0
+          try:
+              import _sqlite3
+          except ImportError:
+              pass
+          else:
+              raise RuntimeError("Unexpected SQLite access")
+          restrict_server()
+          with socket.socket() as sock:
+              assert sock.connect_ex(("127.0.0.1", 1)) == errno.EPERM
+          try:
+              os.execv("/bin/false", ["false"])
+          except PermissionError:
+              print("Runtime guard verified: SQLite, connect, exec")
+          PY
+            docker run -d "${guards[@]}" --name sd-smoke -p 127.0.0.1:18080:8080 "$IMAGE_NAME"
             sleep 3
             curl -fsS http://127.0.0.1:18080/api/health
             echo ""
@@ -1234,13 +1264,17 @@ jobs:
         with:
           cache: true
 
+      - name: Check Conda manifest secrets and configuration independently
+        if: ${{ !cancelled() }}
+        run: bash scripts/check_conda_manifest.sh
+
       - name: 7. Trivy Scan (Vulnerabilities, Secrets, Misconfig) - JSON & SARIF
         if: ${{ !cancelled() }}
         id: trivy_scan
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/trivy-scan.log"
-          trivy fs --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" . 2>&1 | tee "$log"
+          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" . 2>&1 | tee "$log"
           if grep -Eiq 'failed to (parse|decode) uv lock' "$log"; then
             echo "::error::Trivy could not parse a uv lockfile"
             exit 1
@@ -1253,7 +1287,7 @@ jobs:
               if result.get("Type") == "uv":
                   print("Trivy uv target:", result["Target"], "packages:", len(result.get("Packages", [])))
           PY
-          trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
+          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
 
       - name: 8. Trivy SBOM Generation (CycloneDX & SPDX)
         if: ${{ !cancelled() }}
@@ -1345,7 +1379,7 @@ jobs:
       - name: 15. Append full summaries to GitHub Actions Step Summary
         if: ${{ !cancelled() }}
         run: |
-          for f in "$REPORT_DIR/installed/README.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
+          for f in "$REPORT_DIR/installed/README.md" "$REPORT_DIR/installed/review.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
             if [ -f "$f" ]; then
               cat "$f" >> "$GITHUB_STEP_SUMMARY"
               echo "" >> "$GITHUB_STEP_SUMMARY"
