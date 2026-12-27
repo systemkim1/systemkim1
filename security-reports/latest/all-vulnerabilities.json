@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "generated_at": "2026-12-27T11:19:18Z",
-    "timestamp_slug": "2026-12-27_111918",
+    "generated_at": "2026-12-27T11:24:56Z",
+    "timestamp_slug": "2026-12-27_112456",
     "repository": "systemkim1/systemkim1",
-    "sha": "7d0932d27915fcee43f6b65dfa4f914c5ba1f3f6",
+    "sha": "d0ac749b5944965c832126dec94fddfa80240de8",
     "ref": "main",
-    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52100366268",
+    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52100964107",
     "raw_findings": 37,
     "total_findings": 37,
     "duplicates_removed": 0,
@@ -14,6 +14,7 @@
       "HIGH": 7,
       "MEDIUM": 26,
       "LOW": 2,
+      "NEGLIGIBLE": 2,
       "INFO": 0,
       "UNKNOWN": 0
     },

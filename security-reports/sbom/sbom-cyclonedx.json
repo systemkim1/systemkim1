@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:56e6a07b-b957-447d-aabb-5cd4eed78219",
+  "serialNumber": "urn:uuid:c9e34e94-3079-4d5c-956a-78f65bdca328",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T11:17:15+00:00",
+    "timestamp": "2026-12-27T11:22:31+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "d2ef926e-410f-4e0e-80f9-7b16b44d1483",
+      "bom-ref": "3125c263-367f-4b0b-ac21-4cd997d68a3b",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "5e985c95-a359-4b34-9e1e-83cc6b8d45c1",
+      "bom-ref": "1251978d-be6c-4551-83e2-0c6c8400d258",
       "type": "application",
       "name": "environment.yml",
       "properties": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "bom-ref": "6a0d38bd-68b4-4eee-851f-09454b74801a",
+      "bom-ref": "f6e78233-c11b-47e3-97a2-33143948f06c",
       "type": "application",
       "name": "lockfiles/uv.lock",
       "properties": [
@@ -199,7 +199,7 @@
   ],
   "dependencies": [
     {
-      "ref": "5e985c95-a359-4b34-9e1e-83cc6b8d45c1",
+      "ref": "1251978d-be6c-4551-83e2-0c6c8400d258",
       "dependsOn": [
         "pkg:conda/flake8@7.5.0",
         "pkg:conda/pip@26.3.1",
@@ -213,16 +213,16 @@
       ]
     },
     {
-      "ref": "6a0d38bd-68b4-4eee-851f-09454b74801a",
+      "ref": "3125c263-367f-4b0b-ac21-4cd997d68a3b",
       "dependsOn": [
-        "pkg:pypi/security-dashboard-suite@1.0.0"
+        "1251978d-be6c-4551-83e2-0c6c8400d258",
+        "f6e78233-c11b-47e3-97a2-33143948f06c"
       ]
     },
     {
-      "ref": "d2ef926e-410f-4e0e-80f9-7b16b44d1483",
+      "ref": "f6e78233-c11b-47e3-97a2-33143948f06c",
       "dependsOn": [
-        "5e985c95-a359-4b34-9e1e-83cc6b8d45c1",
-        "6a0d38bd-68b4-4eee-851f-09454b74801a"
+        "pkg:pypi/security-dashboard-suite@1.0.0"
       ]
     },
     {

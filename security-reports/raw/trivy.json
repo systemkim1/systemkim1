@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b738-0d38-736a-a224-367a7694286a",
-  "CreatedAt": "2026-12-27T11:17:13.656226161Z",
-  "ArtifactID": "sha256:c2bc9e492e4ae7fd17f1ec31ceced24b6889b94bdba3a019940144a375211169",
+  "ReportID": "01a2b73c-e34c-7da6-a765-ff1855433cf6",
+  "CreatedAt": "2026-12-27T11:22:30.604895849Z",
+  "ArtifactID": "sha256:9b7c6702a442142c04b66be14747b1c14828ea7e4fda354479a29dddb77ea0d2",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "7d0932d27915fcee43f6b65dfa4f914c5ba1f3f6",
-    "CommitMsg": "Pin the Conda project, audit installed distributions with Trivy and native components with Grype",
+    "Commit": "d0ac749b5944965c832126dec94fddfa80240de8",
+    "CommitMsg": "Report all Grype severity levels, identify installed versions and test summary rendering",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
