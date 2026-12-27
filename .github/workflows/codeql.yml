@@ -65,4 +65,13 @@ jobs:
                       label = f"- {rule} ({n})"
                       print(label)
                       print(label, file=stream)
+              # Only publish source coordinates. Never copy SARIF messages or snippets.
+              for run in runs:
+                  for result in run.get("results", []):
+                      for location in result.get("locations", []):
+                          pos = location.get("physicalLocation", {})
+                          src = pos.get("artifactLocation", {}).get("uri", "")
+                          row = pos.get("region", {}).get("startLine", 0)
+                          if re.fullmatch(r"[A-Za-z0-9_./-]+", src) and isinstance(row, int):
+                              print(f"CodeQL location {src}:{row}")
           PY
