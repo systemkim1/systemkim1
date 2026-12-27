@@ -1,0 +1,61 @@
+name: CodeQL Advanced
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '28 20 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  packages: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, python, javascript-typescript]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          category: "/language:${{ matrix.language }}"
+          output: ${{ runner.temp }}/codeql-results
+          upload: always
+          wait-for-processing: true
+      - name: Summarize the generated SARIF
+        env:
+          LANGUAGE_ID: ${{ matrix.language }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          files = list((Path(os.environ["RUNNER_TEMP"]) / "codeql-results").rglob("*.sarif"))
+          runs = [run for path in files for run in json.loads(path.read_text())["runs"]]
+          if not runs:
+              raise SystemExit("Missing CodeQL output")
+          count = sum(len(run.get("results", [])) for run in runs)
+          line = f"CodeQL {os.environ['LANGUAGE_ID']} | SARIF results = {count}"
+          print(line)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+              print(line, file=stream)
+          PY
