@@ -7,6 +7,8 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "Asia/Seoul"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
   - package-ecosystem: "pip"
     directories: ["/", "/app"]
@@ -18,6 +20,8 @@ updates:
       day: "monday"
       time: "09:10"
       timezone: "Asia/Seoul"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
   - package-ecosystem: "conda"
     directory: "/"
@@ -26,6 +30,8 @@ updates:
       day: "monday"
       time: "09:20"
       timezone: "Asia/Seoul"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
   - package-ecosystem: "docker"
     directory: "/"
@@ -34,4 +40,6 @@ updates:
       day: "monday"
       time: "09:30"
       timezone: "Asia/Seoul"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
