@@ -1268,6 +1268,7 @@ jobs:
 
       - name: 12. Aggregate vulnerability data, diff & policy gate
         env:
+          MAX_HIGH: ${{ inputs.max_high || '50' }}
           FAIL_ON_CRITICAL: ${{ inputs.fail_on_critical }}
         run: |
           FAIL_FLAG=""
@@ -1281,7 +1282,7 @@ jobs:
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             $FAIL_FLAG
           python "$SCRIPT_DIR/compare_snapshots.py" --archive-dir "$ARCHIVE_DIR" --summary-dir "$SUMMARY_DIR"
-          python "$SCRIPT_DIR/check_secrets_policy.py" --summary-dir "$SUMMARY_DIR" --max-critical 0 --max-high "${{ inputs.max_high || '50' }}"
+          python "$SCRIPT_DIR/check_secrets_policy.py" --summary-dir "$SUMMARY_DIR" --max-critical 0 --max-high "$MAX_HIGH"
 
       - name: 13. Generate all lockfiles, checksums & manifest (no skip)
         if: always()
