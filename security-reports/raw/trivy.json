@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b794-71ca-749c-8da1-d83a50c26a16",
-  "CreatedAt": "2026-12-27T12:58:08.714303786Z",
-  "ArtifactID": "sha256:59a0a3bd1b885fecb2a38c46468627dfda65651d72becca7278bd6868214775c",
+  "ReportID": "01a2b79a-5bf2-7541-bdd6-4ebb4f04b620",
+  "CreatedAt": "2026-12-27T13:04:36.33834572Z",
+  "ArtifactID": "sha256:2ef64812c23e99412320c44156b53c6530bb938e30ffa2c7f40b3ba26179dd81",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "8b218527ede8f0a6651168c591a566d4f50742ee",
-    "CommitMsg": "security: isolate dashboard runtime, separate Conda scanning and review native matches against installed evidence",
+    "Commit": "e32dc64d71b181b45445e24c060fd88f8254d2ec",
+    "CommitMsg": "ci: add advanced CodeQL scanning, Dependabot update PRs and fast-forward source upgrades",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
