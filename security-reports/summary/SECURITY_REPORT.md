@@ -1,11 +1,11 @@
 # Security Scan Report (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-27T13:10:16Z`
+- **Generated (UTC)**: `2026-12-27T13:14:32Z`
 - **Branch / Ref**: `main`
-- **Commit**: `1b70fd638507163cccad0789138ea66776ead0fe`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52113200815
-- **Total Findings (deduplicated)**: **27**
+- **Commit**: `41ecfd6ce54467f2fa4d81f6ec74067f4d538c3c`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52113685418
+- **Total Findings (deduplicated)**: **23**
 
 ## Severity Summary
 
@@ -13,7 +13,7 @@
 | --- | ---: |
 | CRITICAL | 0 |
 | HIGH | 6 |
-| MEDIUM | 18 |
+| MEDIUM | 14 |
 | LOW | 2 |
 | NEGLIGIBLE | 1 |
 | INFO | 0 |
@@ -24,7 +24,6 @@
 | Tool | Count |
 | --- | ---: |
 | grype-upstream | 23 |
-| semgrep | 4 |
 
 ## Findings (Top 100)
 
@@ -50,10 +49,6 @@
 | MEDIUM | grype-upstream | `CVE-2026-4647` | `Conda / native / ld_impl_linux-64@2.46.1` |  |
 | MEDIUM | grype-upstream | `CVE-2026-6844` | `Conda / native / ld_impl_linux-64@2.46.1` |  |
 | MEDIUM | grype-upstream | `CVE-2026-6845` | `Conda / native / ld_impl_linux-64@2.46.1` |  |
-| MEDIUM | semgrep | `package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown` | `.github/dependabot.yml:3` |  |
-| MEDIUM | semgrep | `package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown` | `.github/dependabot.yml:11` |  |
-| MEDIUM | semgrep | `package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown` | `.github/dependabot.yml:22` |  |
-| MEDIUM | semgrep | `package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown` | `.github/dependabot.yml:30` |  |
 | LOW | grype-upstream | `CVE-2026-103995` | `Conda / native / python@3.15.3` | 3.16.0 |
 | LOW | grype-upstream | `CVE-2026-16052` | `Conda / native / python@3.15.3` | 3.16.0 |
 | NEGLIGIBLE | grype-upstream | `CVE-2026-19552` | `Conda / native / python@3.15.3` | 3.16.0a2 |

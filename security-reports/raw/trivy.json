@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b79e-5042-7222-b206-db65a0d239c1",
-  "CreatedAt": "2026-12-27T13:08:55.490140804Z",
-  "ArtifactID": "sha256:788d76051fd3edcbb2b88ed1de850019c2af8e3859235250ba32e039a371dfd2",
+  "ReportID": "01a2b7a1-9d1b-7349-90ea-0993b31e3aed",
+  "CreatedAt": "2026-12-27T13:12:31.771216429Z",
+  "ArtifactID": "sha256:7f0aade4078ee245ca00a7684beb5a766ddbedb75e6612c5a0f04532b7653416",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "1b70fd638507163cccad0789138ea66776ead0fe",
-    "CommitMsg": "ci: review CodeQL rule counts and guard verified dependency sources against unsafe update proposals",
+    "Commit": "41ecfd6ce54467f2fa4d81f6ec74067f4d538c3c",
+    "CommitMsg": "ci: set a seven-day cooldown for routine Dependabot version proposals",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
