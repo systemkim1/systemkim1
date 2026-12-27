@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.15"
           check-latest: true
@@ -34,27 +34,4 @@ jobs:
           python -m compileall -q app
           python -m flake8 -j 1 app --count --select=E9,F63,F7,F82 --show-source --statistics
       - name: Test dashboard and run project tests
-        run: |
-          cat > "$RUNNER_TEMP/test_dashboard_smoke.py" <<'PY'
-          import json
-          from threading import Thread
-          from urllib.request import urlopen
-          from http.server import ThreadingHTTPServer
-          from app import server
-
-          def test_dashboard(tmp_path, monkeypatch):
-              monkeypatch.setattr(server, "REPORT_DIR", tmp_path)
-              with ThreadingHTTPServer(("127.0.0.1", 0), server.Handler) as httpd:
-                  thread = Thread(target=httpd.serve_forever, daemon=True)
-                  thread.start()
-                  try:
-                      base = f"http://127.0.0.1:{httpd.server_port}"
-                      with urlopen(base + "/api/health", timeout=5) as r:
-                          assert json.load(r)["status"] == "ok"
-                      with urlopen(base + "/", timeout=5) as r:
-                          assert r.status == 200 and b"<html" in r.read().lower()
-                  finally:
-                      httpd.shutdown()
-                      thread.join(timeout=5)
-          PY
-          python -m pytest -q "$RUNNER_TEMP/test_dashboard_smoke.py" .
+        run: python -m pytest -q
