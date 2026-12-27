@@ -1,18 +1,18 @@
 # Security Scan Report (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-27T08:41:59Z`
+- **Generated (UTC)**: `2026-12-27T08:44:18Z`
 - **Branch / Ref**: `main`
-- **Commit**: `e7eb1447e861008ca204b41b9db080fbee67d833`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52082883616
-- **Total Findings (deduplicated)**: **1**
+- **Commit**: `b34bd5b1d0f7289e8a49ba4d81e6149020386ed1`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52083143169
+- **Total Findings (deduplicated)**: **0**
 
 ## Severity Summary
 
 | Severity | Count |
 | --- | ---: |
 | CRITICAL | 0 |
-| HIGH | 1 |
+| HIGH | 0 |
 | MEDIUM | 0 |
 | LOW | 0 |
 | INFO | 0 |
@@ -22,10 +22,8 @@
 
 | Tool | Count |
 | --- | ---: |
-| semgrep | 1 |
+| (none) | 0 |
 
 ## Findings (Top 100)
 
-| Severity | Tool | ID | Target | Fix / Action |
-| --- | --- | --- | --- | --- |
-| HIGH | semgrep | `yaml.github-actions.security.run-shell-injection.run-shell-injection` | `.github/workflows/synopsys-io.yml:1272` |  |
+No vulnerabilities, secrets, or misconfigurations were reported.

@@ -1,39 +1,23 @@
 {
   "metadata": {
-    "generated_at": "2026-12-27T08:41:59Z",
-    "timestamp_slug": "2026-12-27_084159",
+    "generated_at": "2026-12-27T08:44:18Z",
+    "timestamp_slug": "2026-12-27_084418",
     "repository": "systemkim1/systemkim1",
-    "sha": "e7eb1447e861008ca204b41b9db080fbee67d833",
+    "sha": "b34bd5b1d0f7289e8a49ba4d81e6149020386ed1",
     "ref": "main",
-    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52082883616",
-    "raw_findings": 1,
-    "total_findings": 1,
+    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52083143169",
+    "raw_findings": 0,
+    "total_findings": 0,
     "duplicates_removed": 0,
     "severity_counts": {
       "CRITICAL": 0,
-      "HIGH": 1,
+      "HIGH": 0,
       "MEDIUM": 0,
       "LOW": 0,
       "INFO": 0,
       "UNKNOWN": 0
     },
-    "tool_counts": {
-      "semgrep": 1
-    }
+    "tool_counts": {}
   },
-  "findings": [
-    {
-      "tool": "semgrep",
-      "id": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
-      "severity": "HIGH",
-      "title": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would",
-      "target": ".github/workflows/synopsys-io.yml",
-      "package": "",
-      "installed_version": "",
-      "fixed_version": "",
-      "line": "1272",
-      "url": "https://docs.github.com/en/actions/learn-github-actions/security-hardening-for-github-actions#understanding-the-risk-of-script-injections",
-      "description": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable "
-    }
-  ]
+  "findings": []
 }
