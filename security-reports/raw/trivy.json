@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b7a6-bb6b-7f11-b7e6-220a680c803d",
-  "CreatedAt": "2026-12-27T13:18:07.211988177Z",
-  "ArtifactID": "sha256:7f8a107cec428e3dbda3ea5f7a632266ee4b2858f0964a5ab13879217fbfc6d4",
+  "ReportID": "01a2b7ac-803c-716a-9ffe-f54ff2f84c18",
+  "CreatedAt": "2026-12-27T13:24:25.276093849Z",
+  "ArtifactID": "sha256:dc1cc9e49690425d9fcff2c97a586dbe90c3764ed693cf9f314c2de1f6cf66e0",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "a9ec1e6a71439f6846e7e7b57051bba779c225c3",
-    "CommitMsg": "ci: report CodeQL source coordinates without copying data or snippets",
+    "Commit": "af31deab88e32cdd9eaacc8e1a555f641c1b2daa",
+    "CommitMsg": "ci: pass private report path directly without overriding the Trivy report option",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },

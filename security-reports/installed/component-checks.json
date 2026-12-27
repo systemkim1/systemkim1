@@ -32,6 +32,7 @@
     "mount": false,
     "readelf": false
   },
+  "bfd_libraries": [],
   "ld_targets": [
     "elf64-x86-64",
     "elf32-i386",

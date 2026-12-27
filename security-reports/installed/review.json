@@ -57,7 +57,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147483",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "open",
-    "reason": "3.15.4 미만 영향. 컨테이너 서버의 connect 차단. 수정 빌드 필요"
+    "reason": "3.15.4 미만 영향. Linux 서버 프로세스의 connect 차단. 수정 빌드 필요"
   },
   {
     "tool": "grype-upstream",
@@ -117,7 +117,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3184",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "outside-scope",
-    "reason": "검사한 Conda 환경의 bin에 login 명령 없음"
+    "reason": "검사한 Conda 환경에 login 명령 없음"
   },
   {
     "tool": "grype-upstream",
@@ -132,7 +132,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3442",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "limited",
-    "reason": "ld --help 대상에 XCOFF 없음. BFD 전체의 패치 여부는 미확인"
+    "reason": "XCOFF 대상과 별도 libbfd 파일 미확인. 서버 exec 차단. 패치 추적"
   },
   {
     "tool": "grype-upstream",
@@ -207,7 +207,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3441",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "limited",
-    "reason": "ld --help 대상에 XCOFF 없음. BFD 전체의 패치 여부는 미확인"
+    "reason": "XCOFF 대상과 별도 libbfd 파일 미확인. 서버 exec 차단. 패치 추적"
   },
   {
     "tool": "grype-upstream",
@@ -252,7 +252,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "outside-scope",
-    "reason": "검사한 Conda 환경의 bin에 mount 명령 없음"
+    "reason": "검사한 Conda 환경에 mount 명령 없음"
   },
   {
     "tool": "grype-upstream",
@@ -282,7 +282,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-4647",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "limited",
-    "reason": "ld --help 대상에 XCOFF 없음. BFD 전체의 패치 여부는 미확인"
+    "reason": "XCOFF 대상과 별도 libbfd 파일 미확인. 서버 exec 차단. 패치 추적"
   },
   {
     "tool": "grype-upstream",
@@ -312,7 +312,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6844",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "outside-scope",
-    "reason": "검사한 Conda 환경의 bin에 readelf 명령 없음"
+    "reason": "검사한 Conda 환경에 readelf 명령 없음"
   },
   {
     "tool": "grype-upstream",
@@ -327,7 +327,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6845",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "outside-scope",
-    "reason": "검사한 Conda 환경의 bin에 readelf 명령 없음"
+    "reason": "검사한 Conda 환경에 readelf 명령 없음"
   },
   {
     "tool": "grype-upstream",
@@ -342,6 +342,6 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19552",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "open",
-    "reason": "3.15.4 미만 영향. 컨테이너 서버의 connect 차단. 수정 빌드 필요"
+    "reason": "3.15.4 미만 영향. Linux 서버 프로세스의 connect 차단. 수정 빌드 필요"
   }
 ]
