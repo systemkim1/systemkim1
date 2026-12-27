@@ -3,20 +3,57 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b73c-e34c-7da6-a765-ff1855433cf6",
-  "CreatedAt": "2026-12-27T11:22:30.604895849Z",
-  "ArtifactID": "sha256:9b7c6702a442142c04b66be14747b1c14828ea7e4fda354479a29dddb77ea0d2",
+  "ReportID": "01a2b751-71e4-7843-a04f-e69f1594cd7f",
+  "CreatedAt": "2026-12-27T11:44:57.828542953Z",
+  "ArtifactID": "sha256:c7a284d1f9926a93d60a017b005b9dc322e56dab9b392246b2964ec9dc24ba1f",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "d0ac749b5944965c832126dec94fddfa80240de8",
-    "CommitMsg": "Report all Grype severity levels, identify installed versions and test summary rendering",
+    "Commit": "68171fdff7e352f2750eab6ed8dc7f538658ac71",
+    "CommitMsg": "fix: use Semgrep RUNPATH so host tools load the runner glibc",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
+    {
+      "Target": "app/requirements.txt",
+      "Class": "lang-pkgs",
+      "Type": "pip",
+      "Packages": [
+        {
+          "Name": "PyYAML",
+          "Identifier": {
+            "PURL": "pkg:pypi/pyyaml@6.0.5",
+            "UID": "957dcb6b2e8827bb"
+          },
+          "Version": "6.0.5",
+          "Locations": [
+            {
+              "StartLine": 4,
+              "EndLine": 4
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "requests",
+          "Identifier": {
+            "PURL": "pkg:pypi/requests@2.34.2",
+            "UID": "88e4720403cf5327"
+          },
+          "Version": "2.34.2",
+          "Locations": [
+            {
+              "StartLine": 3,
+              "EndLine": 3
+            }
+          ],
+          "AnalyzedBy": "pip"
+        }
+      ]
+    },
     {
       "Target": "lockfiles/uv.lock",
       "Class": "lang-pkgs",

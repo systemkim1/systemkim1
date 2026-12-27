@@ -1,21 +1,20 @@
 {
-  "commit": "d0ac749b5944965c832126dec94fddfa80240de8",
-  "python_distributions": 79,
-  "python_checked": 79,
-  "conda_records": 45,
-  "native_submitted": 29,
+  "commit": "68171fdff7e352f2750eab6ed8dc7f538658ac71",
+  "python_distributions": 23,
+  "python_checked": 23,
+  "conda_records": 43,
+  "native_submitted": 25,
   "generic_review": [
     "_openmp_mutex",
     "_python_abi3_support",
     "ca-certificates",
     "cpython",
-    "exceptiongroup",
-    "libpython",
+    "libedit",
+    "libmpdec",
     "python-gil",
     "python_abi",
-    "tomli",
     "tzdata"
   ],
-  "native_cpe": 19,
-  "findings": 37
+  "native_cpe": 16,
+  "findings": 23
 }

@@ -1,0 +1,38 @@
+{
+  "architecture": "x86_64",
+  "python": "3.15.3",
+  "review": {
+    "cpython": "matches CPython 3.15.3",
+    "libpython": "not installed",
+    "python-gil": "matches CPython 3.15.3",
+    "python_abi": "matches CPython 3.15.3",
+    "exceptiongroup": "Trivy Python inventory 1.3.2",
+    "tomli": "Trivy Python inventory 2.5.0",
+    "_openmp_mutex": {
+      "files": [
+        "lib/libgomp.so.1"
+      ],
+      "type": "compatibility or solver metadata"
+    },
+    "_python_abi3_support": {
+      "files": [],
+      "type": "compatibility or solver metadata"
+    },
+    "ca-certificates": {
+      "version": "2026.11.20",
+      "ca_count": 113
+    },
+    "tzdata": {
+      "version": "2026e",
+      "readable_zone": "Asia/Seoul"
+    }
+  },
+  "tools": {
+    "login": false,
+    "mount": false,
+    "readelf": false
+  },
+  "ld_emulations": "GNU ld (GNU Binutils) 2.46.1\n  Supported emulations:\n   elf_x86_64\n   elf_i386\n   elf32_x86_64\n   elf_iamcu\n",
+  "sqlite": "3.55.0",
+  "fts5": true
+}

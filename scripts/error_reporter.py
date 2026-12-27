@@ -46,7 +46,7 @@ def main() -> int:
         check_json(rep / "sarif/trivy.sarif", "Trivy SARIF", "Check Trivy scan log in GitHub Actions."),
         check_json(rep / "sbom/sbom-cyclonedx.json", "SBOM CycloneDX", "Verify trivy fs --format cyclonedx support."),
         check_json(rep / "sbom/sbom-spdx.json", "SBOM SPDX", "Verify trivy fs --format spdx-json support."),
-        check_json(rep / "raw/semgrep.json", "Semgrep JSON", "Check pip install semgrep and rule download network."),
+        check_json(rep / "raw/semgrep.json", "Semgrep JSON", "Check the native scanner and rule download."),
         check_json(rep / "sarif/semgrep.sarif", "Semgrep SARIF", "Verify semgrep --sarif output."),
         check_json(rep / "raw/gitleaks.json", "Gitleaks JSON", "Check gitleaks v8.30.1 tarball download."),
         check_json(rep / "sarif/gitleaks.sarif", "Gitleaks SARIF", "Verify gitleaks --report-format sarif."),

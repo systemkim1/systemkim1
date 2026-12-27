@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:25:22Z",
+  "generated_at": "2026-12-27T11:47:20Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "1430 bytes",
+      "detail": "2245 bytes",
       "guide": ""
     },
     {
@@ -22,28 +22,28 @@
       "feature": "SBOM CycloneDX",
       "file": "security-reports/sbom/sbom-cyclonedx.json",
       "status": "OK",
-      "detail": "6383 bytes",
+      "detail": "8578 bytes",
       "guide": ""
     },
     {
       "feature": "SBOM SPDX",
       "file": "security-reports/sbom/sbom-spdx.json",
       "status": "OK",
-      "detail": "13113 bytes",
+      "detail": "18017 bytes",
       "guide": ""
     },
     {
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "2645 bytes",
+      "detail": "2831 bytes",
       "guide": ""
     },
     {
       "feature": "Semgrep SARIF",
       "file": "security-reports/sarif/semgrep.sarif",
       "status": "OK",
-      "detail": "2117284 bytes",
+      "detail": "2117285 bytes",
       "guide": ""
     },
     {
@@ -71,14 +71,14 @@
       "feature": "Aggregator JSON",
       "file": "security-reports/summary/all-vulnerabilities.json",
       "status": "OK",
-      "detail": "18057 bytes",
+      "detail": "11391 bytes",
       "guide": ""
     },
     {
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "143 bytes",
+      "detail": "6776 bytes",
       "guide": ""
     },
     {
@@ -92,28 +92,28 @@
       "feature": "Python Lockfile",
       "file": "lockfiles/requirements.lock.txt",
       "status": "OK",
-      "detail": "1528 bytes",
+      "detail": "24 bytes",
       "guide": ""
     },
     {
       "feature": "Conda Lockfile",
       "file": "lockfiles/conda-lock.yml",
       "status": "OK",
-      "detail": "1948 bytes",
+      "detail": "1888 bytes",
       "guide": ""
     },
     {
       "feature": "SHA-256 Checksums",
       "file": "lockfiles/checksums.sha256",
       "status": "OK",
-      "detail": "3675 bytes",
+      "detail": "4106 bytes",
       "guide": ""
     },
     {
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "9031 bytes",
+      "detail": "10071 bytes",
       "guide": ""
     },
     {

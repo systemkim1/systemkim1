@@ -5,5 +5,5 @@
 | Policy | Actual | Status |
 | --- | ---: | --- |
 | `CRITICAL <= 0` | 0 | PASS |
-| `HIGH <= 50` | 7 | PASS |
+| `HIGH <= 50` | 6 | PASS |
 | `Leaked Secrets == 0` | 0 | PASS |
