@@ -1,8 +1,8 @@
 {
-  "previous": "2026-12-27_125944",
-  "current": "2026-12-27_130631",
-  "new_count": 4,
-  "resolved_count": 0,
+  "previous": "2026-12-27_130631",
+  "current": "2026-12-27_131016",
+  "new_count": 2,
+  "resolved_count": 2,
   "new": [
     {
       "tool": "semgrep",
@@ -13,10 +13,25 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "11",
+      "line": "22",
       "url": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#cooldown",
       "description": "This Dependabot configuration does not set a cooldown period. Newly published packages can be malicious or unstable. Add a `cooldown` block with `default-days: 7` to each `package-ecosystem` entry under `updates` to wait 7 days before proposing updates to newly published package versions. Reference: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-option"
     },
+    {
+      "tool": "semgrep",
+      "id": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
+      "severity": "MEDIUM",
+      "title": "This Dependabot configuration does not set a cooldown period. Newly published packages can be malicious or unstable. Add a `cooldown` block with `default-days: ",
+      "target": ".github/dependabot.yml",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "30",
+      "url": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#cooldown",
+      "description": "This Dependabot configuration does not set a cooldown period. Newly published packages can be malicious or unstable. Add a `cooldown` block with `default-days: 7` to each `package-ecosystem` entry under `updates` to wait 7 days before proposing updates to newly published package versions. Reference: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-option"
+    }
+  ],
+  "resolved": [
     {
       "tool": "semgrep",
       "id": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
@@ -42,20 +57,6 @@
       "line": "27",
       "url": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#cooldown",
       "description": "This Dependabot configuration does not set a cooldown period. Newly published packages can be malicious or unstable. Add a `cooldown` block with `default-days: 7` to each `package-ecosystem` entry under `updates` to wait 7 days before proposing updates to newly published package versions. Reference: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-option"
-    },
-    {
-      "tool": "semgrep",
-      "id": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
-      "severity": "MEDIUM",
-      "title": "This Dependabot configuration does not set a cooldown period. Newly published packages can be malicious or unstable. Add a `cooldown` block with `default-days: ",
-      "target": ".github/dependabot.yml",
-      "package": "",
-      "installed_version": "",
-      "fixed_version": "",
-      "line": "3",
-      "url": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#cooldown",
-      "description": "This Dependabot configuration does not set a cooldown period. Newly published packages can be malicious or unstable. Add a `cooldown` block with `default-days: 7` to each `package-ecosystem` entry under `updates` to wait 7 days before proposing updates to newly published package versions. Reference: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-option"
     }
-  ],
-  "resolved": []
+  ]
 }

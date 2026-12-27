@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b79a-5bf2-7541-bdd6-4ebb4f04b620",
-  "CreatedAt": "2026-12-27T13:04:36.33834572Z",
-  "ArtifactID": "sha256:2ef64812c23e99412320c44156b53c6530bb938e30ffa2c7f40b3ba26179dd81",
+  "ReportID": "01a2b79e-5042-7222-b206-db65a0d239c1",
+  "CreatedAt": "2026-12-27T13:08:55.490140804Z",
+  "ArtifactID": "sha256:788d76051fd3edcbb2b88ed1de850019c2af8e3859235250ba32e039a371dfd2",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "e32dc64d71b181b45445e24c060fd88f8254d2ec",
-    "CommitMsg": "ci: add advanced CodeQL scanning, Dependabot update PRs and fast-forward source upgrades",
+    "Commit": "1b70fd638507163cccad0789138ea66776ead0fe",
+    "CommitMsg": "ci: review CodeQL rule counts and guard verified dependency sources against unsafe update proposals",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
