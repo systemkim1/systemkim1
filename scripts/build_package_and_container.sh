@@ -16,5 +16,6 @@ if command -v docker >/dev/null 2>&1; then
   docker rm -f sd-smoke >/dev/null 2>&1 || true
   echo "[OK] Container smoke test PASSED."
 else
-  echo "[INFO] Docker not available on this host; skipped image build."
+  echo "::error::Docker is required for the smoke test."
+  exit 1
 fi

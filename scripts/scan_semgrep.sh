@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Run the official Linux OSS engine without installing Semgrep's Python frontend.
 set -euo pipefail
+# Isolate the engine and the system commands it spawns, including uname.
+unset LD_LIBRARY_PATH LD_PRELOAD
+uname -s
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 report="${REPORT_DIR:-security-reports}"
@@ -30,8 +33,16 @@ wheel.unlink()
 PY
 scan() {
   # The engine uses $ORIGIN/libs. Keep host tools on their own glibc.
-  "$work/osemgrep" scan --experimental --config auto \
-    --exclude "$report" --exclude scripts "$@" .
+  local attempt
+  for attempt in 1 2 3; do
+    if "$work/osemgrep" scan --experimental --config auto \
+        --exclude "$report" "$@" . > "$work/output"; then
+      cat "$work/output"
+      return 0
+    fi
+    if (( attempt < 3 )); then sleep "$((attempt * 5))"; fi
+  done
+  return 1
 }
 scan --json > "$work/report.json"
 scan --sarif > "$work/report.sarif"

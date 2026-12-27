@@ -22,11 +22,6 @@ on:
         required: false
         type: string
         default: '50'
-      build_container:
-        description: 'Python 패키지 및 Docker 컨테이너 빌드·스모크 테스트 수행 여부'
-        required: false
-        type: boolean
-        default: true
 
 permissions:
   actions: read
@@ -35,7 +30,7 @@ permissions:
 
 concurrency:
   group: security-scan-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   REPORT_DIR: security-reports
@@ -70,6 +65,11 @@ jobs:
       - name: 2. Create all project, lockfile & report directories
         run: |
           mkdir -p "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR/backups" "$LOG_DIR"
+          # Never reuse a previous run's scanner inputs or SARIF on failure.
+          rm -f "$RAW_DIR"/{trivy,semgrep,gitleaks}.json "$SARIF_DIR"/{trivy,semgrep,gitleaks}.sarif
+          rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks}.json "$REPORT_DIR/installed/README.md"
+          rm -f "$SUMMARY_DIR"/{metadata,all-vulnerabilities,policy}.json "$ADVISORY_DIR/cisa_kev_latest.json"
+          rm -f "$SBOM_DIR"/{sbom-cyclonedx,sbom-spdx}.json
           for d in "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR" "$LOG_DIR"; do
             touch "$d/.gitkeep"
           done
@@ -419,7 +419,7 @@ jobs:
               except Exception as exc:
                   (out_dir / "cisa_kev_latest.json").write_text(json.dumps({"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(exc)}, indent=2), encoding="utf-8")
                   (out_dir / "ADVISORY_SUMMARY.md").write_text(f"# CISA KEV Fetch Failed\n\nError: `{exc}`\n", encoding="utf-8")
-                  return 0
+                  return 1
               vulns = data.get("vulnerabilities", []) or []
               recent = sorted([v for v in vulns if (v.get("dateAdded") or "") >= cutoff], key=lambda x: (x.get("dateAdded", ""), x.get("cveID", "")), reverse=True)
               summary = {
@@ -561,8 +561,8 @@ jobs:
             REPORT_DIR="$REPORT_DIR" python conda/scan_installed.py
           fi
           if command -v trivy >/dev/null 2>&1; then
-            trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
-            trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
+            trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
+            trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
             trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$REPORT_DIR/sbom/sbom-cyclonedx.json" . || true
           fi
           REPORT_DIR="$REPORT_DIR" bash scripts/scan_semgrep.sh
@@ -865,7 +865,8 @@ jobs:
             docker rm -f sd-smoke >/dev/null 2>&1 || true
             echo "[OK] Container smoke test PASSED."
           else
-            echo "[INFO] Docker not available on this host; skipped image build."
+            echo "::error::Docker is required for the smoke test."
+            exit 1
           fi
           SHEOF
 
@@ -1219,6 +1220,7 @@ jobs:
           python-version: '3.15.3'
 
       - name: Validate the project lock before scanning
+        if: ${{ !cancelled() }}
         run: |
           python -m pip install --disable-pip-version-check 'uv==0.13.15'
           check_dir="$(mktemp -d)"
@@ -1227,16 +1229,18 @@ jobs:
           echo "uv.lock matches pyproject.toml"
 
       - name: 6. Install Trivy
+        if: ${{ !cancelled() }}
         uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with:
           cache: true
 
       - name: 7. Trivy Scan (Vulnerabilities, Secrets, Misconfig) - JSON & SARIF
+        if: ${{ !cancelled() }}
         id: trivy_scan
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/trivy-scan.log"
-          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" . 2>&1 | tee "$log"
+          trivy fs --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" . 2>&1 | tee "$log"
           if grep -Eiq 'failed to (parse|decode) uv lock' "$log"; then
             echo "::error::Trivy could not parse a uv lockfile"
             exit 1
@@ -1249,44 +1253,58 @@ jobs:
               if result.get("Type") == "uv":
                   print("Trivy uv target:", result["Target"], "packages:", len(result.get("Packages", [])))
           PY
-          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
+          trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
 
       - name: 8. Trivy SBOM Generation (CycloneDX & SPDX)
+        if: ${{ !cancelled() }}
         run: |
           trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$SBOM_DIR/sbom-cyclonedx.json" .
           trivy fs --skip-dirs "$REPORT_DIR" --format spdx-json --output "$SBOM_DIR/sbom-spdx.json" .
 
       - name: Audit installed Python and native Conda packages
+        if: ${{ !cancelled() }}
         timeout-minutes: 15
         run: bash conda/audit_linux.sh
 
       - name: 9. Run isolated Semgrep OSS engine
+        if: ${{ !cancelled() }}
         timeout-minutes: 8
         run: bash scripts/scan_semgrep.sh
 
       - name: 10. Run Gitleaks Secret Scan
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         run: |
-          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz || true
-          if [ -s /tmp/gitleaks.tar.gz ]; then
-            tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks 2>/dev/null || true
-          fi
-          if [ -x /tmp/gitleaks ]; then
-            /tmp/gitleaks detect --source . --no-banner --redact --report-format json --report-path "$RAW_DIR/gitleaks.json" || true
-            /tmp/gitleaks detect --source . --no-banner --redact --report-format sarif --report-path "$SARIF_DIR/gitleaks.sarif" || true
-          fi
-          [ -s "$RAW_DIR/gitleaks.json" ] || echo '[]' > "$RAW_DIR/gitleaks.json"
-          [ -s "$SARIF_DIR/gitleaks.sarif" ] || echo '{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"Gitleaks"}},"results":[]}]}' > "$SARIF_DIR/gitleaks.sarif"
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          curl --retry 3 -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$work/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $work/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$work/gitleaks.tar.gz" -C "$work" gitleaks
+          for fmt in json sarif; do
+            dest="$RAW_DIR"
+            if [ "$fmt" = sarif ]; then dest="$SARIF_DIR"; fi
+            "$work/gitleaks" detect --source . --no-banner --redact --exit-code 0 --report-format "$fmt" --report-path "$dest/gitleaks.$fmt"
+            test -s "$dest/gitleaks.$fmt"
+          done
+          python -c 'import json,sys; assert json.load(open(sys.argv[1])) == [], "Gitleaks reported findings"' "$RAW_DIR/gitleaks.json"
 
       - name: 11. Fetch CISA KEV external advisories
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         run: python "$SCRIPT_DIR/fetch_external_advisories.py" --out-dir "$ADVISORY_DIR" --recent-days 7
 
       - name: 12. Aggregate vulnerability data, diff & policy gate
+        if: ${{ !cancelled() }}
         env:
           MAX_HIGH: ${{ inputs.max_high || '50' }}
           FAIL_ON_CRITICAL: ${{ inputs.fail_on_critical }}
         run: |
+          for file in "$RAW_DIR"/{trivy,semgrep,gitleaks}.json "$REPORT_DIR/installed/"{findings,summary}.json; do
+            if ! test -s "$file"; then
+              echo "::error::Incomplete scan. Missing $file. See the individual scanner logs."
+              exit 1
+            fi
+            python -m json.tool "$file" > /dev/null
+          done
           FAIL_FLAG=""
           if [ "$FAIL_ON_CRITICAL" = "true" ]; then
             FAIL_FLAG="--fail-on-critical"
@@ -1301,33 +1319,31 @@ jobs:
           python "$SCRIPT_DIR/check_secrets_policy.py" --summary-dir "$SUMMARY_DIR" --max-critical 0 --max-high "$MAX_HIGH"
 
       - name: 13. Generate all lockfiles, checksums & manifest (no skip)
-        if: always()
+        if: ${{ !cancelled() }}
         id: generate_locks
         run: bash "$SCRIPT_DIR/generate_lockfiles.sh"
 
       - name: 13b. Lock GitHub Actions workflow dependencies (gh actions-lock)
-        if: always()
+        if: ${{ !cancelled() }}
         id: action_lock
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash "$SCRIPT_DIR/lock_github_actions.sh"
 
       - name: 13c. Check workflow migrations without rewriting pinned dependencies
-        if: always()
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         run: python "$SCRIPT_DIR/migrate_workflows.py" --workflows-dir .github/workflows --out-dir "$MIGRATION_DIR" --dry-run
 
       - name: 14. Build Python package & Docker container + smoke test (no skip)
-        if: always()
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         run: bash "$SCRIPT_DIR/build_package_and_container.sh"
 
       - name: 14b. Per-feature error diagnosis & remediation report
-        if: always()
+        if: ${{ !cancelled() }}
         run: python "$SCRIPT_DIR/error_reporter.py" --report-dir "$REPORT_DIR" --lockfile-dir "$LOCKFILE_DIR" --out-dir "$LOG_DIR"
 
       - name: 15. Append full summaries to GitHub Actions Step Summary
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           for f in "$REPORT_DIR/installed/README.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
             if [ -f "$f" ]; then
@@ -1338,7 +1354,6 @@ jobs:
 
       - name: 16. Upload Trivy SARIF
         if: always() && hashFiles('security-reports/sarif/trivy.sarif') != ''
-        continue-on-error: true
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: security-reports/sarif/trivy.sarif
@@ -1346,7 +1361,6 @@ jobs:
 
       - name: 17. Upload Semgrep SARIF
         if: always() && hashFiles('security-reports/sarif/semgrep.sarif') != ''
-        continue-on-error: true
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: security-reports/sarif/semgrep.sarif
@@ -1354,14 +1368,13 @@ jobs:
 
       - name: 18. Upload Gitleaks SARIF
         if: always() && hashFiles('security-reports/sarif/gitleaks.sarif') != ''
-        continue-on-error: true
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: security-reports/sarif/gitleaks.sarif
           category: gitleaks
 
       - name: 19. Upload full artifacts (reports + lockfiles + built Python package)
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: security-suite-${{ github.run_number }}
@@ -1414,15 +1427,19 @@ jobs:
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Update only actions.lock if an authorised token is configured
-        if: steps.compare.outputs.changed == 'true'
+      - name: Verify lockfile contents and synchronize only actual changes
         env:
           GH_TOKEN: ${{ secrets.ACTIONS_LOCK_WRITE_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::Verified copy published to lockfiles/actions.lock. Configure ACTIONS_LOCK_WRITE_TOKEN for automatic workflow directory updates."
+          if cmp -s lockfiles.lock .github.lock; then
+            sha256sum lockfiles.lock .github.lock
+            echo "Verified both copies of actions.lock at $PUBLISHED" >> "$GITHUB_STEP_SUMMARY"
             exit 0
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Verified copy published to lockfiles/actions.lock. Configure ACTIONS_LOCK_WRITE_TOKEN for automatic workflow directory updates."
+            exit 1
           fi
           gh api graphql -f query='
             mutation($repo: String!, $head: GitObjectID!, $data: Base64String!) {

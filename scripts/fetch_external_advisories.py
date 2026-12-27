@@ -30,7 +30,7 @@ def main() -> int:
     except Exception as exc:
         (out_dir / "cisa_kev_latest.json").write_text(json.dumps({"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(exc)}, indent=2), encoding="utf-8")
         (out_dir / "ADVISORY_SUMMARY.md").write_text(f"# CISA KEV Fetch Failed\n\nError: `{exc}`\n", encoding="utf-8")
-        return 0
+        return 1
     vulns = data.get("vulnerabilities", []) or []
     recent = sorted([v for v in vulns if (v.get("dateAdded") or "") >= cutoff], key=lambda x: (x.get("dateAdded", ""), x.get("cveID", "")), reverse=True)
     summary = {
