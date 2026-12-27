@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T08:44:25Z",
+  "generated_at": "2026-12-27T08:57:14Z",
   "workflows_scanned": 3,
   "workflows_modified": 0,
   "workflows_with_warnings": 1,
@@ -8,21 +8,21 @@
     {
       "file": ".github/workflows/python-app.yml",
       "modified": false,
-      "dry_run": false,
+      "dry_run": true,
       "changes": [],
       "warnings": []
     },
     {
       "file": ".github/workflows/python-package-conda.yml",
       "modified": false,
-      "dry_run": false,
+      "dry_run": true,
       "changes": [],
       "warnings": []
     },
     {
       "file": ".github/workflows/synopsys-io.yml",
       "modified": false,
-      "dry_run": false,
+      "dry_run": true,
       "changes": [],
       "warnings": [
         "Unreplaced template placeholder detected ({{PROJECT_NAME}} / {{PROJECT_VERSION}})."

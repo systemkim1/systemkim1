@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b6ab-a637-7421-bbd9-47c41c1d4465",
-  "CreatedAt": "2026-12-27T08:43:52.247272435Z",
-  "ArtifactID": "sha256:10627dbe35dc7a9d05555a4f1330571f223dbc8cd080e019f6f14398151e807a",
+  "ReportID": "01a2b6b7-48a2-741b-88fa-b515fd427e03",
+  "CreatedAt": "2026-12-27T08:56:34.722270071Z",
+  "ArtifactID": "sha256:69abe73047ca8b2daf35b5b23117b53afc402a6e58c6ef32bd0cb4aa2f006598",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "b34bd5b1d0f7289e8a49ba4d81e6149020386ed1",
-    "CommitMsg": "ci: pass severity threshold through a quoted environment variable",
+    "Commit": "59ddfdff5c9570e9eea297d4769535057448f9ba",
+    "CommitMsg": "ci: verify SHA-pinned Actions locks and publish without writing workflow files from the runner",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
