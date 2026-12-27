@@ -1,0 +1,184 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2b794-56ff-72c5-82a4-4c0c8350ae71",
+  "CreatedAt": "2026-12-27T12:58:01.855183522Z",
+  "ArtifactName": "/tmp/tmp.oHDAT4jMvO",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "environment.yml",
+      "Class": "lang-pkgs",
+      "Type": "conda-environment",
+      "Packages": [
+        {
+          "Name": "ca-certificates",
+          "Identifier": {
+            "PURL": "pkg:conda/ca-certificates@2026.11.20",
+            "UID": "7c2d95205f280132"
+          },
+          "Version": "2026.11.20",
+          "Locations": [
+            {
+              "StartLine": 13,
+              "EndLine": 13
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "flake8",
+          "Identifier": {
+            "PURL": "pkg:conda/flake8@7.5.0",
+            "UID": "64982c91f7836a54"
+          },
+          "Version": "7.5.0",
+          "Locations": [
+            {
+              "StartLine": 17,
+              "EndLine": 17
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "libzlib",
+          "Identifier": {
+            "PURL": "pkg:conda/libzlib@1.3.2",
+            "UID": "5e25691ad1bbb2cc"
+          },
+          "Version": "1.3.2",
+          "Locations": [
+            {
+              "StartLine": 15,
+              "EndLine": 15
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "pip",
+          "Identifier": {
+            "PURL": "pkg:conda/pip@26.3.1",
+            "UID": "17ae09d707dbc1e6"
+          },
+          "Version": "26.3.1",
+          "Locations": [
+            {
+              "StartLine": 7,
+              "EndLine": 7
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "pytest",
+          "Identifier": {
+            "PURL": "pkg:conda/pytest@9.2.0",
+            "UID": "40d353ace22d1f08"
+          },
+          "Version": "9.2.0",
+          "Locations": [
+            {
+              "StartLine": 12,
+              "EndLine": 12
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "python",
+          "Identifier": {
+            "PURL": "pkg:conda/python@3.15.3",
+            "UID": "93ccf6f0a1e04756"
+          },
+          "Version": "3.15.3",
+          "Locations": [
+            {
+              "StartLine": 6,
+              "EndLine": 6
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "pyyaml",
+          "Identifier": {
+            "PURL": "pkg:conda/pyyaml@6.0.5",
+            "UID": "ed6a5572750e500b"
+          },
+          "Version": "6.0.5",
+          "Locations": [
+            {
+              "StartLine": 11,
+              "EndLine": 11
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "requests",
+          "Identifier": {
+            "PURL": "pkg:conda/requests@2.34.2",
+            "UID": "edbea0059109b253"
+          },
+          "Version": "2.34.2",
+          "Locations": [
+            {
+              "StartLine": 10,
+              "EndLine": 10
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "setuptools",
+          "Identifier": {
+            "PURL": "pkg:conda/setuptools@84.2.1",
+            "UID": "b14d312675c8e689"
+          },
+          "Version": "84.2.1",
+          "Locations": [
+            {
+              "StartLine": 8,
+              "EndLine": 8
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "tzdata",
+          "Identifier": {
+            "PURL": "pkg:conda/tzdata@2026e",
+            "UID": "caeb65f4fbf86f91"
+          },
+          "Version": "2026e",
+          "Locations": [
+            {
+              "StartLine": 14,
+              "EndLine": 14
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        },
+        {
+          "Name": "wheel",
+          "Identifier": {
+            "PURL": "pkg:conda/wheel@0.48.0",
+            "UID": "45902c57a4b7a586"
+          },
+          "Version": "0.48.0",
+          "Locations": [
+            {
+              "StartLine": 9,
+              "EndLine": 9
+            }
+          ],
+          "AnalyzedBy": "conda-environment"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "commit": "8923c3638bc7712f9f5a9d4b783cc3a22638eae1",
+  "commit": "8b218527ede8f0a6651168c591a566d4f50742ee",
   "python_distributions": 23,
   "python_checked": 23,
   "conda_records": 43,
@@ -16,5 +16,12 @@
     "tzdata"
   ],
   "native_cpe": 16,
-  "findings": 23
+  "findings": 23,
+  "dispositions": {
+    "backport": 1,
+    "limited": 3,
+    "open": 7,
+    "outside-range": 6,
+    "outside-scope": 6
+  }
 }

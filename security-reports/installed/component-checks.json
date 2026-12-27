@@ -32,6 +32,26 @@
     "mount": false,
     "readelf": false
   },
+  "ld_targets": [
+    "elf64-x86-64",
+    "elf32-i386",
+    "elf32-iamcu",
+    "elf32-x86-64",
+    "pei-i386",
+    "pe-x86-64",
+    "pei-x86-64",
+    "elf64-little",
+    "elf64-big",
+    "elf32-little",
+    "elf32-big",
+    "srec",
+    "symbolsrec",
+    "verilog",
+    "tekhex",
+    "binary",
+    "ihex",
+    "plugin"
+  ],
   "ld_emulations": "GNU ld (GNU Binutils) 2.46.1\n  Supported emulations:\n   elf_x86_64\n   elf_i386\n   elf32_x86_64\n   elf_iamcu\n",
   "sqlite": "3.55.0",
   "fts5": true
