@@ -47,7 +47,8 @@ jobs:
           LANGUAGE_ID: ${{ matrix.language }}
         run: |
           python3 - <<'PY'
-          import json, os
+          import json, os, re
+          from collections import Counter
           from pathlib import Path
           files = list((Path(os.environ["RUNNER_TEMP"]) / "codeql-results").rglob("*.sarif"))
           runs = [run for path in files for run in json.loads(path.read_text())["runs"]]
@@ -58,4 +59,10 @@ jobs:
           print(line)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
               print(line, file=stream)
+              rules = Counter(item.get("ruleId", "unknown") for run in runs for item in run.get("results", []))
+              for rule, n in sorted(rules.items()):
+                  if re.fullmatch(r"[A-Za-z0-9_./-]+", rule):
+                      label = f"- {rule} ({n})"
+                      print(label)
+                      print(label, file=stream)
           PY
