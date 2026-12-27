@@ -121,23 +121,22 @@ jobs:
           log="$RUNNER_TEMP/trivy-scan.log"
           work=$(mktemp -d)
           trap 'rm -rf -- "$work"' EXIT
-          export TRIVY_REPORT="$work/trivy.json"
-          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$TRIVY_REPORT" . 2>&1 | tee "$log"
+          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$work/trivy.json" . 2>&1 | tee "$log"
           if grep -Eiq 'failed to (parse|decode) uv lock' "$log"; then
             echo "::error::Trivy could not parse a uv lockfile"
             exit 1
           fi
-          python - <<'PY'
-          import json, os
+          python - "$work/trivy.json" <<'PY'
+          import json, sys
           from pathlib import Path
-          report = json.loads(Path(os.environ["TRIVY_REPORT"]).read_text())
+          report = json.loads(Path(sys.argv[1]).read_text())
           for result in report.get("Results", []):
               if result.get("Secrets"):
                   raise SystemExit("Trivy detected credentials. Withholding raw report and blocking publication.")
               if result.get("Type") == "uv":
                   print("Trivy uv target:", result["Target"], "packages:", len(result.get("Packages", [])))
           PY
-          mv "$TRIVY_REPORT" "$RAW_DIR/trivy.json"
+          mv "$work/trivy.json" "$RAW_DIR/trivy.json"
           trivy fs --skip-files environment.yml --scanners vuln,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
 
       - name: 8. Trivy SBOM Generation (CycloneDX & SPDX)
