@@ -22,5 +22,11 @@ else
 fi
 
 conda run -n "$ENV_NAME" python -m pip install --no-build-isolation -e .
+if [[ $(uname -s) == Linux ]]; then
+  conda run -n "$ENV_NAME" python -I -c 'from app.runtime_guard import restrict_server; restrict_server()' || {
+    echo "Linux dashboard requires libseccomp.so.2 and permission to load a seccomp filter." >&2
+    exit 1
+  }
+fi
 echo "[OK] Conda server environment '$ENV_NAME' ready."
-echo "     Run server: conda run -n $ENV_NAME python -m app.server"
+echo "     Run server: conda run -n $ENV_NAME python -I -m app.server"

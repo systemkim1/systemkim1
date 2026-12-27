@@ -54,6 +54,11 @@ def verify(py, packages, output):
         zoneinfo.ZoneInfo.from_file(fh)
     review["tzdata"] = {"version": records["tzdata"]["version"], "readable_zone": "Asia/Seoul"}
     tools = {key: (prefix / "bin" / key).exists() for key in ("login", "mount", "readelf")}
+    # Also detect prefixed executables and libraries outside the primary bin directory.
+    for name in tools:
+        tools[name] |= any(p.is_file() and (p.name == name or p.name.endswith("-" + name))
+                           for p in prefix.rglob("*" + name))
+    bfd = sorted(str(p.relative_to(prefix)) for p in prefix.rglob("libbfd*") if p.is_file())
     linker = next(iter(sorted((prefix / "bin").glob("*-ld"))), prefix / "bin/ld")
     formats = subprocess.check_output([str(linker), "-V"], text=True, stderr=subprocess.STDOUT) if linker.is_file() else None
     targets = []
@@ -66,6 +71,6 @@ def verify(py, packages, output):
     with sqlite3.connect(":memory:") as db:
         fts = db.execute("select sqlite_compileoption_used('ENABLE_FTS5')").fetchone()[0]
     evidence = dict(architecture=platform.machine(), python=runtime, review=review, tools=tools,
-                    ld_targets=targets, ld_emulations=formats, sqlite=sqlite3.sqlite_version, fts5=bool(fts))
+                    bfd_libraries=bfd, ld_targets=targets, ld_emulations=formats, sqlite=sqlite3.sqlite_version, fts5=bool(fts))
     (output / "component-checks.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print("Reviewed compatibility packages and components:", json.dumps(evidence))

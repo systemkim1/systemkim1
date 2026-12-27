@@ -19,11 +19,11 @@ def main() -> int:
     sc = (data.get("metadata") or {}).get("severity_counts") or {}
     findings = data.get("findings") or []
     crit, high = int(sc.get("CRITICAL", 0)), int(sc.get("HIGH", 0))
-    secrets = sum(1 for f in findings if f.get("tool") in ("gitleaks", "trivy-secret"))
+    clean = not any(f.get("tool") in {"gitleaks", "trivy-secret"} for f in findings)
     checks = [
         {"policy": f"CRITICAL <= {args.max_critical}", "actual": crit, "passed": crit <= args.max_critical},
         {"policy": f"HIGH <= {args.max_high}", "actual": high, "passed": high <= args.max_high},
-        {"policy": "Leaked Secrets == 0", "actual": secrets, "passed": secrets == 0},
+        {"policy": "Leaked Secrets == 0", "actual": "clear" if clean else "detected", "passed": clean},
     ]
     overall = all(c["passed"] for c in checks)
     (summary_dir / "policy.json").write_text(json.dumps({"overall_passed": overall, "checks": checks}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -31,8 +31,8 @@ def main() -> int:
     for c in checks:
         lines.append(f"| `{c['policy']}` | {c['actual']} | {'PASS' if c['passed'] else 'FAIL'} |")
     (summary_dir / "POLICY_CHECK.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"[OK] Policy check: {'PASS' if overall else 'WARN'} (C={crit}, H={high}, Secrets={secrets})")
-    return 0
+    print(f"[OK] Policy check: {'PASS' if overall else 'WARN'} (C={crit}, H={high})")
+    return 0 if clean else 1
 
 
 if __name__ == "__main__":

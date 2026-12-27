@@ -86,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         routes = {
-            "/api/health": lambda: {"status": "ok", "report_dir": str(REPORT_DIR)},
+            "/api/health": lambda: {"status": "ok"},
             "/api/summary": lambda: read_json(REPORT_DIR / "summary/metadata.json", {}),
             "/api/findings": lambda: read_json(REPORT_DIR / "summary/all-vulnerabilities.json", {"findings": []}),
             "/api/diff": lambda: read_json(REPORT_DIR / "summary/diff.json", {}),
@@ -105,14 +105,17 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in routes:
             self._send_json(routes[self.path]())
             return
-        self._send_json({"error": "not_found", "path": self.path}, status=404)
+        self._send_json({"error": "not_found"}, status=404)
 
     def log_message(self, fmt: str, *args) -> None:
-        print(f"[HTTP] {self.address_string()} - {fmt % args}")
+        # Request lines can contain private URLs and credentials.
+        return
 
 
 def dashboard_policy(event: str, args: tuple) -> None:
     """The read-only HTTP process never needs SQL, outbound clients or child processes."""
+    if event == "import" and args and args[0] in ("sqlite3", "_sqlite3"):
+        raise PermissionError("SQLite is disabled for the dashboard")
     if event in {"sqlite3.connect", "socket.connect", "subprocess.Popen", "os.system",
                  "os.exec", "os.posix_spawn", "http.client.connect"}:
         raise PermissionError("Operation outside dashboard policy: " + event)
@@ -122,7 +125,7 @@ def main() -> int:
     import sys
     sys.addaudithook(dashboard_policy)
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    if os.environ.get("DASHBOARD_SECCOMP") == "1":
+    if sys.platform == "linux" or os.environ.get("DASHBOARD_SECCOMP") == "1":
         from app.runtime_guard import restrict_server
         restrict_server()
     print(f"[OK] Security Dashboard listening on http://0.0.0.0:{PORT}")

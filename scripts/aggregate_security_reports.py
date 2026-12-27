@@ -54,20 +54,9 @@ def parse_trivy(data: Any) -> list[dict[str, Any]]:
                 "url": v.get("PrimaryURL", ""),
                 "description": (v.get("Description") or "").replace("\n", " ")[:400],
             })
-        for s in result.get("Secrets", []) or []:
-            findings.append({
-                "tool": "trivy-secret",
-                "id": s.get("RuleID", ""),
-                "severity": norm_severity(s.get("Severity")),
-                "title": s.get("Title", "Secret detected"),
-                "target": target,
-                "package": "",
-                "installed_version": "",
-                "fixed_version": "Rotate & remove secret",
-                "line": str(s.get("StartLine", "")),
-                "url": "",
-                "description": s.get("Category", ""),
-            })
+        # Do not propagate scanner-supplied text, paths, matches or code snippets.
+        for _ in range(len(result.get("Secrets") or [])):
+            findings.append(public_alert("trivy-secret", len(findings)))
         for m in result.get("Misconfigurations", []) or []:
             findings.append({
                 "tool": "trivy-misconfig",
@@ -109,25 +98,17 @@ def parse_semgrep(data: Any) -> list[dict[str, Any]]:
     return findings
 
 
+def public_alert(source: str, index: int) -> dict[str, str]:
+    return dict(tool=source, id=f"redacted-{index}", severity="HIGH",
+                title="Credential review required", target="[redacted]",
+                package="", installed_version="", fixed_version="Rotate and revoke",
+                line="", url="", description="Details withheld from public reports")
+
+
 def parse_gitleaks(data: Any) -> list[dict[str, Any]]:
-    findings: list[dict[str, Any]] = []
     if not isinstance(data, list):
-        return findings
-    for g in data:
-        findings.append({
-            "tool": "gitleaks",
-            "id": g.get("RuleID", ""),
-            "severity": "HIGH",
-            "title": g.get("Description", "Secret leaked"),
-            "target": g.get("File", ""),
-            "package": "",
-            "installed_version": "",
-            "fixed_version": "Rotate & revoke credential",
-            "line": str(g.get("StartLine", "")),
-            "url": "",
-            "description": f"commit={str(g.get('Commit', ''))[:12]}",
-        })
-    return findings
+        return []
+    return [public_alert("gitleaks", n) for n in range(len(data))]
 
 
 def deduplicate(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
