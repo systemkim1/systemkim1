@@ -57,6 +57,8 @@ env:
 jobs:
   security-scan:
     name: Security Scan, App, Conda & Container
+    outputs:
+      published: ${{ steps.publish.outputs.head }}
     runs-on: ubuntu-latest
 
     steps:
@@ -990,9 +992,6 @@ jobs:
           mkdir -p "$LOCKFILE_DIR"
           install -m 0644 "$lock" "$LOCKFILE_DIR/actions.lock"
           echo "[OK] Verified actions.lock and prepared the upload copy."
-          if ! git cat-file -e "HEAD:$lock" 2>/dev/null || ! git show "HEAD:$lock" | cmp -s - "$lock"; then
-            echo "::warning::Commit the verified lockfiles/actions.lock to $lock with workflow write access."
-          fi
           SHEOF
 
           cat <<'PYEOF' > "$SCRIPT_DIR/migrate_workflows.py"
@@ -1349,6 +1348,7 @@ jobs:
           retention-days: 90
 
       - name: 20. Commit & push all generated files, lockfiles, scripts, app & reports
+        id: publish
         if: always() && steps.action_lock.outcome == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
@@ -1360,3 +1360,53 @@ jobs:
             git commit -m "chore(security): update lockfiles, app, conda, container, scripts & reports [skip ci]"
             git push
           fi
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  sync-lock:
+    name: Check and sync the verified Actions lockfile
+    needs: security-scan
+    if: github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.security-scan.outputs.published != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      PUBLISHED: ${{ needs.security-scan.outputs.published }}
+    steps:
+      - name: Compare the two files at the exact published commit
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PUBLISHED" =~ ^[a-f0-9]{40}$ ]]
+          for path in lockfiles/actions.lock .github/workflows/actions.lock; do
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/$path?ref=$PUBLISHED" > "${path%%/*}.lock"
+          done
+          test -s lockfiles.lock
+          if cmp -s lockfiles.lock .github.lock; then
+            echo "Verified identical lockfiles. No workflow write needed."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Update only actions.lock if an authorised token is configured
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.ACTIONS_LOCK_WRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Verified copy published to lockfiles/actions.lock. Configure ACTIONS_LOCK_WRITE_TOKEN for automatic workflow directory updates."
+            exit 0
+          fi
+          gh api graphql -f query='
+            mutation($repo: String!, $head: GitObjectID!, $data: Base64String!) {
+              createCommitOnBranch(input: {
+                branch: {repositoryNameWithOwner: $repo, branchName: "main"},
+                expectedHeadOid: $head,
+                message: {headline: "ci: synchronize verified actions.lock"},
+                fileChanges: {additions: [{path: ".github/workflows/actions.lock", contents: $data}]}
+              }) { commit { oid } }
+            }' -f repo="$GITHUB_REPOSITORY" -f head="$PUBLISHED" -f data="$(base64 -w0 lockfiles.lock)" \
+            --jq '.data.createCommitOnBranch.commit.oid'
