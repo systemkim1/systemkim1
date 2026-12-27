@@ -57,7 +57,24 @@ main.innerHTML='<article>'+intro('PRACTICE / 33 PAGES','필기 개념을 실기 
 }else if(id==='about'){
 main.innerHTML='<article>'+intro('ABOUT / SYSTEMKIM1','안녕하세요, systemkim1입니다.','서버 운영과 백업에 관심이 많고, 반복해서 확인하는 일은 Python과 GitHub Actions로 자동화하고 있습니다.')+'<h2>왜 잡동사니인가요?</h2><p>나중에 가장 쓸모 있었던 건 종종 한 줄의 오류 메시지였습니다. 설정을 바꾼 이유와 그 뒤에 확인한 결과를 함께 남겨 두면, 다음에 같은 문제를 만났을 때 어디에서 시작할지 알 수 있습니다.</p><h2>자료를 읽으실 때</h2><p>개발 노트에는 당시의 커밋과 실행 기록을 연결했습니다. 최신 상태는 저장소에서 확인해 주세요. 학습 자료는 ChatGPT로 만든 개념서와 개념신문을 공개용으로 다시 편집했습니다.</p>'+note+'<div class="linkset">'+link('GitHub 저장소',root,true)+link('자료 목록','#home')+'</div></article>'
 }else if(Object.hasOwn(posts,id)){
-let [h1,p1,h2,p2,p3,h3,p4,links]=posts[id];main.innerHTML='<article><a class="back" href="#dev">← 개발과 운영 노트</a><h1>'+r[1]+'</h1><small>'+r[4]+'</small><h2>'+h1+'</h2><p>'+p1+'</p><h2>'+h2+'</h2><p>'+p2+'</p><p>'+p3+'</p><h2>'+h3+'</h2><aside>'+p4+'</aside><div class="linkset">'+links.map(([a,b])=>link(a,b)).join('')+'</div></article>'
+const article=document.createElement('article');
+function part(tag,txt,parent=article){
+ const el=document.createElement(tag);el.textContent=txt;parent.append(el);return el
+}
+const back=part('a','← 개발과 운영 노트');back.href='#dev';back.className='back';
+part('h1',r[1]);part('small',r[4]);
+const post=posts[id];
+['h2','p','h2','p','p','h2','aside'].forEach((tag,i)=>{
+ const el=part(tag,'');
+ post[i].split(/<\/?code>/).forEach((v,k)=>{if(k%2)part('code',v,el);else el.append(v)})
+});
+const groupLinks=part('div','');groupLinks.className='linkset';
+for(const [label,dest] of post[7]){
+ const url=new URL(dest,location.href);
+ if(url.protocol!=='https:'&&url.origin!==location.origin)continue;
+ const a=part('a',label+' ↗',groupLinks);a.className='btn';a.href=url.href
+}
+main.replaceChildren(article)
 }else library(id==='dev');
 window.scrollTo(0,0)
 }

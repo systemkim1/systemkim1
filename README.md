@@ -1,5 +1,7 @@
 # systemkim1의 잡동사니
 
+[🏠 블로그 홈](https://systemkim1.github.io/systemkim1/) · [정보보안기사 개념서](https://systemkim1.github.io/systemkim1/#study) · [과목별 개념신문](https://systemkim1.github.io/systemkim1/#papers) · [실기 보강편](https://systemkim1.github.io/systemkim1/#practice)
+
 **서버를 돌보고, 코드를 고치고, 같은 문제를 다시 만났을 때 펼쳐 보는 기술 블로그**
 
 [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [보안 점검 기록](#보안-점검-기록) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
