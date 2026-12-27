@@ -3,112 +3,20 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b730-5702-7643-b74f-1afa8c1ef2e7",
-  "CreatedAt": "2026-12-27T11:08:48.258412343Z",
-  "ArtifactID": "sha256:2505e545944f7da5a0c2782d4a6157ea0e06725aaee74fb294f28eb0bdfb73d4",
+  "ReportID": "01a2b738-0d38-736a-a224-367a7694286a",
+  "CreatedAt": "2026-12-27T11:17:13.656226161Z",
+  "ArtifactID": "sha256:c2bc9e492e4ae7fd17f1ec31ceced24b6889b94bdba3a019940144a375211169",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "e46c4b6515b3219a96e86bb09ab9814ec746427e",
-    "CommitMsg": "ci: generate a real uv lock, validate before Trivy and reject failed scans",
+    "Commit": "7d0932d27915fcee43f6b65dfa4f914c5ba1f3f6",
+    "CommitMsg": "Pin the Conda project, audit installed distributions with Trivy and native components with Grype",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
-    {
-      "Target": "environment.yml",
-      "Class": "lang-pkgs",
-      "Type": "conda-environment",
-      "Packages": [
-        {
-          "Name": "pip",
-          "Identifier": {
-            "PURL": "pkg:conda/pip",
-            "UID": "9752ca5c9ce90881"
-          },
-          "Locations": [
-            {
-              "StartLine": 7,
-              "EndLine": 7
-            }
-          ],
-          "AnalyzedBy": "conda-environment"
-        },
-        {
-          "Name": "pytest",
-          "Identifier": {
-            "PURL": "pkg:conda/pytest",
-            "UID": "6e9570523a7903f"
-          },
-          "Locations": [
-            {
-              "StartLine": 10,
-              "EndLine": 10
-            }
-          ],
-          "AnalyzedBy": "conda-environment"
-        },
-        {
-          "Name": "python",
-          "Identifier": {
-            "PURL": "pkg:conda/python@3.12",
-            "UID": "e710e7407a5a1e29"
-          },
-          "Version": "3.12",
-          "Locations": [
-            {
-              "StartLine": 6,
-              "EndLine": 6
-            }
-          ],
-          "AnalyzedBy": "conda-environment"
-        },
-        {
-          "Name": "pyyaml",
-          "Identifier": {
-            "PURL": "pkg:conda/pyyaml",
-            "UID": "40a9cd82ff00973b"
-          },
-          "Locations": [
-            {
-              "StartLine": 9,
-              "EndLine": 9
-            }
-          ],
-          "AnalyzedBy": "conda-environment"
-        },
-        {
-          "Name": "requests",
-          "Identifier": {
-            "PURL": "pkg:conda/requests",
-            "UID": "aa396619f9eaa530"
-          },
-          "Locations": [
-            {
-              "StartLine": 8,
-              "EndLine": 8
-            }
-          ],
-          "AnalyzedBy": "conda-environment"
-        },
-        {
-          "Name": "semgrep",
-          "Identifier": {
-            "PURL": "pkg:conda/semgrep",
-            "UID": "4ca16ffc32ae62fe"
-          },
-          "Locations": [
-            {
-              "StartLine": 12,
-              "EndLine": 12
-            }
-          ],
-          "AnalyzedBy": "conda-environment"
-        }
-      ]
-    },
     {
       "Target": "lockfiles/uv.lock",
       "Class": "lang-pkgs",

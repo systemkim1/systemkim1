@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-27T11:19:18Z",
+  "timestamp_slug": "2026-12-27_111918",
+  "repository": "systemkim1/systemkim1",
+  "sha": "7d0932d27915fcee43f6b65dfa4f914c5ba1f3f6",
+  "ref": "main",
+  "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52100366268",
+  "raw_findings": 37,
+  "total_findings": 37,
+  "duplicates_removed": 0,
+  "severity_counts": {
+    "CRITICAL": 0,
+    "HIGH": 7,
+    "MEDIUM": 26,
+    "LOW": 2,
+    "INFO": 0,
+    "UNKNOWN": 0
+  },
+  "tool_counts": {
+    "grype-upstream": 30,
+    "trivy-installed": 7
+  }
+}

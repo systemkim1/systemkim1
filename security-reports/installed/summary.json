@@ -1,0 +1,21 @@
+{
+  "commit": "7d0932d27915fcee43f6b65dfa4f914c5ba1f3f6",
+  "python_distributions": 79,
+  "python_checked": 79,
+  "conda_records": 45,
+  "native_submitted": 29,
+  "generic_review": [
+    "_openmp_mutex",
+    "_python_abi3_support",
+    "ca-certificates",
+    "cpython",
+    "exceptiongroup",
+    "libpython",
+    "python-gil",
+    "python_abi",
+    "tomli",
+    "tzdata"
+  ],
+  "native_cpe": 19,
+  "findings": 37
+}

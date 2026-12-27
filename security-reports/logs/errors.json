@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:09:39Z",
+  "generated_at": "2026-12-27T11:19:45Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "3589 bytes",
+      "detail": "1438 bytes",
       "guide": ""
     },
     {
@@ -22,21 +22,21 @@
       "feature": "SBOM CycloneDX",
       "file": "security-reports/sbom/sbom-cyclonedx.json",
       "status": "OK",
-      "detail": "4825 bytes",
+      "detail": "6383 bytes",
       "guide": ""
     },
     {
       "feature": "SBOM SPDX",
       "file": "security-reports/sbom/sbom-spdx.json",
       "status": "OK",
-      "detail": "9906 bytes",
+      "detail": "13113 bytes",
       "guide": ""
     },
     {
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "2191 bytes",
+      "detail": "2647 bytes",
       "guide": ""
     },
     {
@@ -71,14 +71,14 @@
       "feature": "Aggregator JSON",
       "file": "security-reports/summary/all-vulnerabilities.json",
       "status": "OK",
-      "detail": "569 bytes",
+      "detail": "18034 bytes",
       "guide": ""
     },
     {
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "143 bytes",
+      "detail": "17546 bytes",
       "guide": ""
     },
     {
@@ -99,21 +99,21 @@
       "feature": "Conda Lockfile",
       "file": "lockfiles/conda-lock.yml",
       "status": "OK",
-      "detail": "2347 bytes",
+      "detail": "1948 bytes",
       "guide": ""
     },
     {
       "feature": "SHA-256 Checksums",
       "file": "lockfiles/checksums.sha256",
       "status": "OK",
-      "detail": "3334 bytes",
+      "detail": "3546 bytes",
       "guide": ""
     },
     {
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "7830 bytes",
+      "detail": "8835 bytes",
       "guide": ""
     },
     {
