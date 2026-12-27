@@ -356,6 +356,10 @@ jobs:
               combined.extend(parse_trivy(load_json(raw_dir / "trivy.json")))
               combined.extend(parse_semgrep(load_json(raw_dir / "semgrep.json")))
               combined.extend(parse_gitleaks(load_json(raw_dir / "gitleaks.json")))
+              installed = Path(args.report_root) / "installed"
+              audit_meta = load_json(installed / "summary.json") or {}
+              if args.sha != "HEAD" and audit_meta.get("commit") == args.sha:
+                  combined.extend(json.loads((installed / "findings.json").read_text()))
               raw_count = len(combined)
               deduped = deduplicate(combined)
               now = dt.datetime.now(dt.timezone.utc)
@@ -547,9 +551,12 @@ jobs:
           set -euo pipefail
           REPORT_DIR="${REPORT_DIR:-security-reports}"
           mkdir -p "$REPORT_DIR"/{raw,sarif,summary,latest,archive,sbom,advisories}
+          if [ -n "${CONDA_PREFIX:-}" ] && command -v grype >/dev/null && command -v trivy >/dev/null; then
+            REPORT_DIR="$REPORT_DIR" python conda/scan_installed.py
+          fi
           if command -v trivy >/dev/null 2>&1; then
-            trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
-            trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
+            trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
+            trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
             trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$REPORT_DIR/sbom/sbom-cyclonedx.json" . || true
           fi
           command -v semgrep >/dev/null 2>&1 && semgrep scan --config auto --json --output "$REPORT_DIR/raw/semgrep.json" --exclude "$REPORT_DIR" . || true
@@ -702,21 +709,7 @@ jobs:
           PyYAML>=6.0.2
           EOF
 
-          cat <<'EOF' > "environment.yml"
-          name: security-dashboard
-          channels:
-            - conda-forge
-            - defaults
-          dependencies:
-            - python=3.12
-            - pip
-            - requests
-            - pyyaml
-            - pytest
-            - pip:
-                - semgrep
-          EOF
-
+          # environment.yml is maintained in source control.
           cat <<'EOF' > "pyproject.toml"
           [build-system]
           requires = ["setuptools>=68", "wheel"]
@@ -816,7 +809,6 @@ jobs:
             conda env create -f environment.yml
           fi
 
-          conda run -n "$ENV_NAME" python -m pip install --upgrade pip setuptools wheel
           conda run -n "$ENV_NAME" python -m pip install --no-build-isolation -e .
           echo "[OK] Conda server environment '$ENV_NAME' ready."
           echo "     Run server: conda run -n $ENV_NAME python -m app.server"
@@ -889,7 +881,7 @@ jobs:
           )
 
           echo "[3/5] Generating conda-lock.yml..."
-          if command -v conda >/dev/null 2>&1; then
+          if [ -n "${CONDA_PREFIX:-}" ] && command -v conda >/dev/null 2>&1; then
             conda list --explicit > "$LOCKFILE_DIR/conda-explicit-linux-64.txt" 2>/dev/null || true
           fi
           python3 -c '
@@ -903,9 +895,13 @@ jobs:
           env_file = Path("environment.yml")
           req_file = Path("app/requirements.txt")
           pyp_file = Path("pyproject.toml")
-          pins = [l.strip() for l in (lock_dir / "constraints.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+          inventory = Path("'"$REPORT_DIR"'") / "installed/inventory.json"
+          if not inventory.is_file():
+              raise SystemExit("Run conda/audit_linux.sh to capture the target environment first")
+          packages = json.loads(inventory.read_text())
+          pins = [p["name"]+"="+p["version"]+"="+p["build"] for p in packages["conda"]]
           ts = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-          py_ver = sys.version.split()[0]
+          py_ver = next(p["version"] for p in packages["conda"] if p["name"] == "python")
           lines = [
               "version: 1",
               f"generated_at: \"{ts}\"",
@@ -919,7 +915,7 @@ jobs:
               "    - linux-64",
               "package_pins:",
           ]
-          for pin in pins[:500]:
+          for pin in pins:
               lines.append(f"  - \"{pin}\"")
           (lock_dir / "conda-lock.yml").write_text("\n".join(lines) + "\n", encoding="utf-8")
           '
@@ -1225,7 +1221,7 @@ jobs:
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/trivy-scan.log"
-          trivy fs --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" . 2>&1 | tee "$log"
+          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" . 2>&1 | tee "$log"
           if grep -Eiq 'failed to (parse|decode) uv lock' "$log"; then
             echo "::error::Trivy could not parse a uv lockfile"
             exit 1
@@ -1238,12 +1234,16 @@ jobs:
               if result.get("Type") == "uv":
                   print("Trivy uv target:", result["Target"], "packages:", len(result.get("Packages", [])))
           PY
-          trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
+          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
 
       - name: 8. Trivy SBOM Generation (CycloneDX & SPDX)
         run: |
           trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$SBOM_DIR/sbom-cyclonedx.json" .
           trivy fs --skip-dirs "$REPORT_DIR" --format spdx-json --output "$SBOM_DIR/sbom-spdx.json" .
+
+      - name: Audit installed Python and native Conda packages
+        timeout-minutes: 15
+        run: bash conda/audit_linux.sh
 
       - name: 9. Run Semgrep SAST Scan
         continue-on-error: true
@@ -1319,7 +1319,7 @@ jobs:
       - name: 15. Append full summaries to GitHub Actions Step Summary
         if: always()
         run: |
-          for f in "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
+          for f in "$REPORT_DIR/installed/README.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
             if [ -f "$f" ]; then
               cat "$f" >> "$GITHUB_STEP_SUMMARY"
               echo "" >> "$GITHUB_STEP_SUMMARY"

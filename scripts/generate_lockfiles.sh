@@ -24,7 +24,7 @@ echo "[2/5] Generating and checking the project uv.lock..."
 )
 
 echo "[3/5] Generating conda-lock.yml..."
-if command -v conda >/dev/null 2>&1; then
+if [ -n "${CONDA_PREFIX:-}" ] && command -v conda >/dev/null 2>&1; then
   conda list --explicit > "$LOCKFILE_DIR/conda-explicit-linux-64.txt" 2>/dev/null || true
 fi
 python3 -c '
@@ -38,9 +38,13 @@ def sha256(p: Path) -> str:
 env_file = Path("environment.yml")
 req_file = Path("app/requirements.txt")
 pyp_file = Path("pyproject.toml")
-pins = [l.strip() for l in (lock_dir / "constraints.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+inventory = Path("'"$REPORT_DIR"'") / "installed/inventory.json"
+if not inventory.is_file():
+    raise SystemExit("Run conda/audit_linux.sh to capture the target environment first")
+packages = json.loads(inventory.read_text())
+pins = [p["name"]+"="+p["version"]+"="+p["build"] for p in packages["conda"]]
 ts = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-py_ver = sys.version.split()[0]
+py_ver = next(p["version"] for p in packages["conda"] if p["name"] == "python")
 lines = [
     "version: 1",
     f"generated_at: \"{ts}\"",
@@ -54,7 +58,7 @@ lines = [
     "    - linux-64",
     "package_pins:",
 ]
-for pin in pins[:500]:
+for pin in pins:
     lines.append(f"  - \"{pin}\"")
 (lock_dir / "conda-lock.yml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 '

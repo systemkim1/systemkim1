@@ -21,7 +21,6 @@ else
   conda env create -f environment.yml
 fi
 
-conda run -n "$ENV_NAME" python -m pip install --upgrade pip setuptools wheel
 conda run -n "$ENV_NAME" python -m pip install --no-build-isolation -e .
 echo "[OK] Conda server environment '$ENV_NAME' ready."
 echo "     Run server: conda run -n $ENV_NAME python -m app.server"

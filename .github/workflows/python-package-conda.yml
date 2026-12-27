@@ -15,23 +15,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Prepare conda-forge environment specification
-        run: |
-          sed 's/^  - defaults$/  - nodefaults/' environment.yml > ci-environment.yml
       - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4
         with:
-          miniforge-version: latest
+          miniforge-version: "26.11.0-0"
           channels: conda-forge
           conda-remove-defaults: true
           activate-environment: security-dashboard
-          environment-file: ci-environment.yml
+          environment-file: environment.yml
       - name: Install and test in the Conda environment
         shell: bash -el {0}
         run: |
           set -euo pipefail
           test "$CONDA_DEFAULT_ENV" = security-dashboard
           python --version
-          python -m pip install . flake8
+          python -m pip install --no-build-isolation --no-deps .
           python -m pip check
           python -m flake8 -j 1 app tests --count --select=E9,F63,F7,F82 --show-source --statistics
           python -m pytest -q

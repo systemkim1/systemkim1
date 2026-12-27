@@ -277,6 +277,10 @@ def main() -> int:
     combined.extend(parse_trivy(load_json(raw_dir / "trivy.json")))
     combined.extend(parse_semgrep(load_json(raw_dir / "semgrep.json")))
     combined.extend(parse_gitleaks(load_json(raw_dir / "gitleaks.json")))
+    installed = Path(args.report_root) / "installed"
+    audit_meta = load_json(installed / "summary.json") or {}
+    if args.sha != "HEAD" and audit_meta.get("commit") == args.sha:
+        combined.extend(json.loads((installed / "findings.json").read_text()))
     raw_count = len(combined)
     deduped = deduplicate(combined)
     now = dt.datetime.now(dt.timezone.utc)

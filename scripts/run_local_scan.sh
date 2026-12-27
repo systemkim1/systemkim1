@@ -2,9 +2,12 @@
 set -euo pipefail
 REPORT_DIR="${REPORT_DIR:-security-reports}"
 mkdir -p "$REPORT_DIR"/{raw,sarif,summary,latest,archive,sbom,advisories}
+if [ -n "${CONDA_PREFIX:-}" ] && command -v grype >/dev/null && command -v trivy >/dev/null; then
+  REPORT_DIR="$REPORT_DIR" python conda/scan_installed.py
+fi
 if command -v trivy >/dev/null 2>&1; then
-  trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
-  trivy fs --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
+  trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$REPORT_DIR/raw/trivy.json" . || true
+  trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$REPORT_DIR/sarif/trivy.sarif" . || true
   trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$REPORT_DIR/sbom/sbom-cyclonedx.json" . || true
 fi
 command -v semgrep >/dev/null 2>&1 && semgrep scan --config auto --json --output "$REPORT_DIR/raw/semgrep.json" --exclude "$REPORT_DIR" . || true
