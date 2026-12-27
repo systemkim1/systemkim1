@@ -29,7 +29,8 @@ with zipfile.ZipFile(wheel) as z:
 wheel.unlink()
 PY
 scan() {
-  LD_LIBRARY_PATH="$work/libs" "$work/osemgrep" scan --experimental --config auto \
+  # The engine uses $ORIGIN/libs. Keep host tools on their own glibc.
+  "$work/osemgrep" scan --experimental --config auto \
     --exclude "$report" --exclude scripts "$@" .
 }
 scan --json > "$work/report.json"
@@ -48,3 +49,4 @@ print("Semgrep OSS scanned", len(paths), "files")
 PY
 cp "$work/report.json" "$report/raw/semgrep.json"
 cp "$work/report.sarif" "$report/sarif/semgrep.sarif"
+
