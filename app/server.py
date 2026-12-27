@@ -111,7 +111,16 @@ class Handler(BaseHTTPRequestHandler):
         print(f"[HTTP] {self.address_string()} - {fmt % args}")
 
 
+def dashboard_policy(event: str, args: tuple) -> None:
+    """The read-only HTTP process never needs SQL, outbound clients or child processes."""
+    if event in {"sqlite3.connect", "socket.connect", "subprocess.Popen", "os.system",
+                 "os.exec", "os.posix_spawn", "http.client.connect"}:
+        raise PermissionError("Operation outside dashboard policy: " + event)
+
+
 def main() -> int:
+    import sys
+    sys.addaudithook(dashboard_policy)
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     print(f"[OK] Security Dashboard listening on http://0.0.0.0:{PORT}")
     try:

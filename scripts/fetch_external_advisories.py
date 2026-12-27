@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import urllib.request
+import subprocess
 from pathlib import Path
 
 KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -22,9 +22,11 @@ def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
     cutoff = (now.date() - dt.timedelta(days=args.recent_days)).isoformat()
     try:
-        req = urllib.request.Request(KEV_URL, headers={"User-Agent": "security-scan-workflow/1.0"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        payload = subprocess.check_output([
+            "curl", "--fail", "--silent", "--show-error", "--proto", "=https",
+            "--max-time", "20", "--retry", "2", KEV_URL,
+        ], timeout=70)
+        data = json.loads(payload)
     except Exception as exc:
         (out_dir / "cisa_kev_latest.json").write_text(json.dumps({"fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(exc)}, indent=2), encoding="utf-8")
         (out_dir / "ADVISORY_SUMMARY.md").write_text(f"# CISA KEV Fetch Failed\n\nError: `{exc}`\n", encoding="utf-8")

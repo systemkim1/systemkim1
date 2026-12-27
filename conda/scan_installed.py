@@ -52,6 +52,8 @@ def main():
     report = Path(os.environ.get("REPORT_DIR", "security-reports"))
     out = report / "installed"
     out.mkdir(parents=True, exist_ok=True)
+    from verify_prefix import verify
+    verify(py, packages, out)
     components = []
     for item in packages:
         n, v = item["name"], item["version"]
@@ -110,7 +112,7 @@ def main():
              f"- Conda 설치 기록 {len(packages)}개 (Python 배포 패키지와 일부 중복)",
              f"- Grype 제출 {len(components)}개 중 CPE 매핑 {summary['native_cpe']}개",
              f"- 도구 탐지 {len(issues)}건 (중복 제거 전)", "",
-             "## 추가 확인 대상", "", "상위 프로젝트 버전 매칭은 Conda 빌드별 패치를 반영하지 않을 수 있습니다.",
+             "## CPE 매핑 한계와 보완 검증", "", "[설치 환경 검사 근거](component-checks.json) · [37건 검토표](../../docs/security-review.md)\n\n상위 프로젝트 버전 매칭은 Conda 빌드별 패치를 반영하지 않을 수 있습니다.",
              "아래 항목은 일반 패키지 식별자로 제출했으며 신뢰할 만한 CPE 매핑이 없습니다.", "",
              ", ".join(review) or "없음", "", "[설치 목록](inventory.json) · [탐지 내역](findings.json)"]
     (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

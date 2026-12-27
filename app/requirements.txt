@@ -1,4 +1,4 @@
 # Optional packages for extended workflows
-semgrep>=1.0.0
-requests>=2.32.0
-PyYAML>=6.0.2
+# Semgrep runs as an isolated native scanner in CI.
+requests==2.34.2
+PyYAML==6.0.5
