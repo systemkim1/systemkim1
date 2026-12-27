@@ -12,6 +12,3 @@ git diff --exit-code HEAD -- '.github/workflows/*.yml' '.github/workflows/*.yaml
 mkdir -p "$LOCKFILE_DIR"
 install -m 0644 "$lock" "$LOCKFILE_DIR/actions.lock"
 echo "[OK] Verified actions.lock and prepared the upload copy."
-if ! git cat-file -e "HEAD:$lock" 2>/dev/null || ! git show "HEAD:$lock" | cmp -s - "$lock"; then
-  echo "::warning::Commit the verified lockfiles/actions.lock to $lock with workflow write access."
-fi

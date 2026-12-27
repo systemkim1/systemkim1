@@ -1,15 +1,15 @@
 # Per-Feature Health & Error Diagnostics
 
-- **Generated (UTC)**: `2026-12-27T08:59:41Z`
+- **Generated (UTC)**: `2026-12-27T09:01:37Z`
 - **OK**: **18** / 18 | **Issues**: **0**
 
 | Feature | Status | Detail | Guide |
 | --- | --- | --- | --- |
-| Trivy JSON | `OK` | 3113 bytes | - |
+| Trivy JSON | `OK` | 3147 bytes | - |
 | Trivy SARIF | `OK` | 623 bytes | - |
 | SBOM CycloneDX | `OK` | 3726 bytes | - |
 | SBOM SPDX | `OK` | 7778 bytes | - |
-| Semgrep JSON | `OK` | 2096 bytes | - |
+| Semgrep JSON | `OK` | 2091 bytes | - |
 | Semgrep SARIF | `OK` | 2117284 bytes | - |
 | Gitleaks JSON | `OK` | 3 bytes | - |
 | Gitleaks SARIF | `OK` | 48983 bytes | - |

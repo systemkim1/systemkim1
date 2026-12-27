@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b6b9-3f6c-7216-b870-6a70bf4401da",
-  "CreatedAt": "2026-12-27T08:58:43.436137917Z",
-  "ArtifactID": "sha256:acdb53bbeef733faab812fa10f443290f7a373612d6b96e72e301007f604511b",
+  "ReportID": "01a2b6bb-0fa5-7642-819a-341e3d92d15f",
+  "CreatedAt": "2026-12-27T09:00:42.277411116Z",
+  "ArtifactID": "sha256:e28ffaf478e2b7d169c05be36b17307d66a8300cd9e282434bde9aac7cf1fe9b",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "032211fdf9fcbbce621f24326671e115e95018a2",
-    "CommitMsg": "ci: onboard all three workflows with verified SHA-preserving actions.lock",
+    "Commit": "c50a88ca83cd19ed1c6b0c441ec8c1fc415a5a79",
+    "CommitMsg": "ci: compare published locks in isolation and allow conditional single-file sync with a dedicated credential",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
