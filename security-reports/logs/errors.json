@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:15:00Z",
+  "generated_at": "2026-12-27T13:20:33Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "3995 bytes",
+      "detail": "3997 bytes",
       "guide": ""
     },
     {
@@ -78,7 +78,7 @@
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "4396 bytes",
+      "detail": "143 bytes",
       "guide": ""
     },
     {
@@ -113,7 +113,7 @@
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "12606 bytes",
+      "detail": "12605 bytes",
       "guide": ""
     },
     {
