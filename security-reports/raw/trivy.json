@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b727-914f-7d6a-ace5-65efd642ba0a",
-  "CreatedAt": "2026-12-27T10:59:13.359880331Z",
-  "ArtifactID": "sha256:7e12ad77ca834f5bf5f4d34c866a19a93f64e0db08a442dcdac551660b101efc",
+  "ReportID": "01a2b72a-3fa9-7821-9547-89668fd69887",
+  "CreatedAt": "2026-12-27T11:02:09.065533901Z",
+  "ArtifactID": "sha256:b57a20686563f1e84c8810c3e95b6c4a97af86244a9f2edc9b852717b70316be",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "e3e23536b3dab2e9e5e9c2613e28cff47d9177b3",
-    "CommitMsg": "Publish systemkim1의 잡동사니 with a Korean study library and development notes",
+    "Commit": "36cc30050eb3be7a0a436c72938d287cd6c95ea3",
+    "CommitMsg": "Render article text with DOM nodes, link the profile and deploy Pages using Node 24",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },

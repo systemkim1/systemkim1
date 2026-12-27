@@ -1,9 +1,10 @@
 {
-  "previous": "2026-12-27_090110",
-  "current": "2026-12-27_105944",
-  "new_count": 1,
-  "resolved_count": 0,
-  "new": [
+  "previous": "2026-12-27_105944",
+  "current": "2026-12-27_110243",
+  "new_count": 0,
+  "resolved_count": 1,
+  "new": [],
+  "resolved": [
     {
       "tool": "semgrep",
       "id": "javascript.browser.security.raw-html-concat.raw-html-concat",
@@ -17,6 +18,5 @@
       "url": "https://owasp.org/www-community/attacks/xss/",
       "description": "User controlled data in a HTML string may result in XSS"
     }
-  ],
-  "resolved": []
+  ]
 }

@@ -1,11 +1,11 @@
 # Security Scan Report (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-27T10:59:44Z`
+- **Generated (UTC)**: `2026-12-27T11:02:43Z`
 - **Branch / Ref**: `main`
-- **Commit**: `e3e23536b3dab2e9e5e9c2613e28cff47d9177b3`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52098314218
-- **Total Findings (deduplicated)**: **1**
+- **Commit**: `36cc30050eb3be7a0a436c72938d287cd6c95ea3`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52098654369
+- **Total Findings (deduplicated)**: **0**
 
 ## Severity Summary
 
@@ -13,7 +13,7 @@
 | --- | ---: |
 | CRITICAL | 0 |
 | HIGH | 0 |
-| MEDIUM | 1 |
+| MEDIUM | 0 |
 | LOW | 0 |
 | INFO | 0 |
 | UNKNOWN | 0 |
@@ -22,10 +22,8 @@
 
 | Tool | Count |
 | --- | ---: |
-| semgrep | 1 |
+| (none) | 0 |
 
 ## Findings (Top 100)
 
-| Severity | Tool | ID | Target | Fix / Action |
-| --- | --- | --- | --- | --- |
-| MEDIUM | semgrep | `javascript.browser.security.raw-html-concat.raw-html-concat` | `site/blog.js:60` |  |
+No vulnerabilities, secrets, or misconfigurations were reported.
