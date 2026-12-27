@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "generated_at": "2026-12-25T03:19:32Z",
-    "timestamp_slug": "2026-12-25_031932",
+    "generated_at": "2026-12-27T08:35:54Z",
+    "timestamp_slug": "2026-12-27_083554",
     "repository": "systemkim1/systemkim1",
-    "sha": "b715b98eeec017ced5622b9526ae373d68ab1c22",
+    "sha": "e91f5ce5ba99b91c4cc914d867ceea9739e1180d",
     "ref": "main",
-    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/51715925657",
+    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52082229578",
     "raw_findings": 12,
     "total_findings": 12,
     "duplicates_removed": 0,
@@ -44,7 +44,7 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "21",
+      "line": "18",
       "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
       "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
     },
@@ -57,7 +57,7 @@
       "package": "",
       "installed_version": "",
       "fixed_version": "",
-      "line": "23",
+      "line": "21",
       "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
       "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
     },

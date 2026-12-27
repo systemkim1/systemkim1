@@ -1,5 +1,5 @@
 version: 1
-generated_at: "2026-12-25T03:19:32Z"
+generated_at: "2026-12-27T08:35:55Z"
 python_version: "3.12.16"
 metadata:
   sources:
@@ -58,7 +58,7 @@ package_pins:
   - "pydantic-settings==2.16.4"
   - "pydantic==2.14.4"
   - "pydantic_core==2.50.5"
-  - "python-dotenv==1.2.4"
+  - "python-dotenv==1.2.5"
   - "python-multipart==0.0.37"
   - "referencing==0.37.0"
   - "requests==2.34.2"
@@ -67,7 +67,7 @@ package_pins:
   - "ruamel.yaml==0.19.1"
   - "semantic-version==2.10.0"
   - "semgrep==1.190.0"
-  - "sse-starlette==4.0.1"
+  - "sse-starlette==4.0.3"
   - "starlette==1.11.2"
   - "structlog==26.1.0"
   - "tomli==2.4.1"

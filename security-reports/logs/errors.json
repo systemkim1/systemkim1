@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:20:07Z",
+  "generated_at": "2026-12-27T08:36:24Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "3029 bytes",
+      "detail": "3096 bytes",
       "guide": ""
     },
     {
@@ -36,14 +36,14 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "25084 bytes",
+      "detail": "25086 bytes",
       "guide": ""
     },
     {
       "feature": "Semgrep SARIF",
       "file": "security-reports/sarif/semgrep.sarif",
       "status": "OK",
-      "detail": "2128761 bytes",
+      "detail": "2128765 bytes",
       "guide": ""
     },
     {
@@ -64,7 +64,7 @@
       "feature": "CISA KEV",
       "file": "security-reports/advisories/cisa_kev_latest.json",
       "status": "OK",
-      "detail": "26989 bytes",
+      "detail": "9763 bytes",
       "guide": ""
     },
     {
@@ -78,7 +78,7 @@
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "143 bytes",
+      "detail": "2195 bytes",
       "guide": ""
     },
     {
@@ -120,7 +120,7 @@
       "feature": "Workflow Migration",
       "file": "security-reports/migrations/migration-report.json",
       "status": "OK",
-      "detail": "1544 bytes",
+      "detail": "1169 bytes",
       "guide": ""
     },
     {

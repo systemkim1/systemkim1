@@ -1,30 +1,15 @@
 {
-  "generated_at": "2026-12-25T03:19:39Z",
+  "generated_at": "2026-12-27T08:36:02Z",
   "workflows_scanned": 3,
-  "workflows_modified": 2,
+  "workflows_modified": 1,
   "workflows_with_warnings": 1,
-  "backup_dir": "security-reports/migrations/backups/2026-12-25_031939",
+  "backup_dir": "security-reports/migrations/backups/2026-12-27_083602",
   "records": [
     {
       "file": ".github/workflows/python-app.yml",
-      "modified": true,
+      "modified": false,
       "dry_run": false,
-      "changes": [
-        {
-          "from": [
-            "actions/checkout@v3"
-          ],
-          "to": "actions/checkout@v7",
-          "reason": "Upgrade checkout action to v7"
-        },
-        {
-          "from": [
-            "actions/setup-python@v3"
-          ],
-          "to": "actions/setup-python@v7",
-          "reason": "Upgrade setup-python action to v7"
-        }
-      ],
+      "changes": [],
       "warnings": []
     },
     {

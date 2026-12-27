@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2ab35-998e-73e9-a665-cde657c1e631",
-  "CreatedAt": "2026-12-25T03:19:06.382258423Z",
-  "ArtifactID": "sha256:e1443f65a067381f4e9bec367896f0569f446e64fc4c2ad2763be8bd0713998b",
+  "ReportID": "01a2b6a3-f34a-7038-af18-f7ad8f94de29",
+  "CreatedAt": "2026-12-27T08:35:27.690015702Z",
+  "ArtifactID": "sha256:d32712d75262f1472c1beb7551d861dffa3fe32da053e1f04175efb0b17181bb",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "b715b98eeec017ced5622b9526ae373d68ab1c22",
-    "CommitMsg": "Add files via upload",
+    "Commit": "e91f5ce5ba99b91c4cc914d867ceea9739e1180d",
+    "CommitMsg": "ci: test Python 3.15 application and dashboard endpoints",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
-    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {

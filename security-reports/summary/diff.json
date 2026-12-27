@@ -1,8 +1,36 @@
 {
-  "previous": "2026-12-24_145315",
-  "current": "2026-12-25_031932",
-  "new_count": 0,
-  "resolved_count": 0,
-  "new": [],
-  "resolved": []
+  "previous": "2026-12-25_031932",
+  "current": "2026-12-27_083554",
+  "new_count": 1,
+  "resolved_count": 1,
+  "new": [
+    {
+      "tool": "semgrep",
+      "id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "severity": "MEDIUM",
+      "title": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks —",
+      "target": ".github/workflows/python-app.yml",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "18",
+      "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    }
+  ],
+  "resolved": [
+    {
+      "tool": "semgrep",
+      "id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "severity": "MEDIUM",
+      "title": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks —",
+      "target": ".github/workflows/python-app.yml",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "23",
+      "url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    }
+  ]
 }
