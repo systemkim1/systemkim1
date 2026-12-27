@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-SEVERITY_ORDER = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO", "UNKNOWN"]
+SEVERITY_ORDER = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "NEGLIGIBLE", "INFO", "UNKNOWN"]
 
 
 def load_json(path: Path) -> Any | None:
@@ -179,6 +179,8 @@ def render_markdown(title: str, findings: list[dict[str, Any]], meta: dict[str, 
         lines.extend(["| Severity | Tool | ID | Target | Fix / Action |", "| --- | --- | --- | --- | --- |"])
         for f in findings[:max_rows]:
             target_disp = f["target"] + (f":{f['line']}" if f.get("line") else "")
+            if f.get("package"):
+                target_disp += " / " + f["package"] + "@" + f.get("installed_version", "")
             fix_disp = (f.get("fixed_version") or "").replace("|", "/")[:80]
             lines.append(f"| {f['severity']} | {f['tool']} | `{f['id']}` | `{target_disp}` | {fix_disp} |")
         if len(findings) > max_rows:
@@ -280,7 +282,9 @@ def main() -> int:
     installed = Path(args.report_root) / "installed"
     audit_meta = load_json(installed / "summary.json") or {}
     if args.sha != "HEAD" and audit_meta.get("commit") == args.sha:
-        combined.extend(json.loads((installed / "findings.json").read_text()))
+        for issue in json.loads((installed / "findings.json").read_text()):
+            issue["severity"] = norm_severity(issue.get("severity"))
+            combined.append(issue)
     raw_count = len(combined)
     deduped = deduplicate(combined)
     now = dt.datetime.now(dt.timezone.utc)

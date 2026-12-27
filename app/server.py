@@ -30,7 +30,7 @@ def render_dashboard() -> bytes:
     sc = meta.get("severity_counts") or {}
     rows = "".join(
         f"<tr><td>{html.escape(k)}</td><td style='text-align:right;font-weight:bold'>{int(sc.get(k, 0))}</td></tr>"
-        for k in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO", "UNKNOWN")
+        for k in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "NEGLIGIBLE", "INFO", "UNKNOWN")
     )
     body = f"""<!doctype html>
 <html lang="ko">
