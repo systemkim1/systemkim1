@@ -9,23 +9,19 @@ echo "[1/5] Generating Python requirements.lock.txt & constraints.txt..."
 python3 -m pip freeze --all | LC_ALL=C sort > "$LOCKFILE_DIR/requirements.lock.txt"
 grep -E '^[A-Za-z0-9_.-]+==' "$LOCKFILE_DIR/requirements.lock.txt" > "$LOCKFILE_DIR/constraints.txt" || cp "$LOCKFILE_DIR/requirements.lock.txt" "$LOCKFILE_DIR/constraints.txt"
 
-echo "[2/5] Generating uv.lock or pinned pyproject lock manifest..."
-if command -v uv >/dev/null 2>&1; then
-  uv lock --offline >/dev/null 2>&1 || uv lock >/dev/null 2>&1 || true
-  if [ -f uv.lock ]; then
-    cp uv.lock "$LOCKFILE_DIR/uv.lock"
+echo "[2/5] Generating and checking the project uv.lock..."
+(
+  set -euo pipefail
+  work="$(mktemp -d "$LOCKFILE_DIR/.uv-build.XXXXXXXX")"
+  trap 'rm -rf -- "$work"' EXIT
+  cp pyproject.toml "$work/"
+  if [ -s "$LOCKFILE_DIR/uv.lock" ]; then
+    cp "$LOCKFILE_DIR/uv.lock" "$work/uv.lock"
   fi
-fi
-if [ ! -f "$LOCKFILE_DIR/uv.lock" ]; then
-  {
-    echo "version = 1"
-    echo "generator = \"security-scan-workflow\""
-    echo "python = \"$(python3 -c 'import sys; print(sys.version.split()[0])')\""
-    echo ""
-    echo "# Pinned packages snapshot"
-    awk '{print "\"" $0 "\""}' "$LOCKFILE_DIR/constraints.txt"
-  } > "$LOCKFILE_DIR/uv.lock"
-fi
+  uv lock --project "$work" --python "$(command -v python3)"
+  uv lock --project "$work" --check --offline
+  mv -f "$work/uv.lock" "$LOCKFILE_DIR/uv.lock"
+)
 
 echo "[3/5] Generating conda-lock.yml..."
 if command -v conda >/dev/null 2>&1; then
