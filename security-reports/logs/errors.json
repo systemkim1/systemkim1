@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:47:20Z",
+  "generated_at": "2026-12-27T12:50:18Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2245 bytes",
+      "detail": "6544 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "2831 bytes",
+      "detail": "3254 bytes",
       "guide": ""
     },
     {
@@ -78,7 +78,7 @@
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "6776 bytes",
+      "detail": "143 bytes",
       "guide": ""
     },
     {
