@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b6a3-f34a-7038-af18-f7ad8f94de29",
-  "CreatedAt": "2026-12-27T08:35:27.690015702Z",
-  "ArtifactID": "sha256:d32712d75262f1472c1beb7551d861dffa3fe32da053e1f04175efb0b17181bb",
+  "ReportID": "01a2b6a9-9391-7c28-90d4-4f8217cf73c9",
+  "CreatedAt": "2026-12-27T08:41:36.401797829Z",
+  "ArtifactID": "sha256:221eb0a0a3f367769fc71fa8629e4975248e9863351113b9dc2955347b90e83a",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "e91f5ce5ba99b91c4cc914d867ceea9739e1180d",
-    "CommitMsg": "ci: test Python 3.15 application and dashboard endpoints",
+    "Commit": "e7eb1447e861008ca204b41b9db080fbee67d833",
+    "CommitMsg": "ci: fix Conda environment, share dashboard tests, pin actions and quote ref data",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },

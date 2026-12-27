@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T08:36:24Z",
+  "generated_at": "2026-12-27T08:42:32Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "3096 bytes",
+      "detail": "3120 bytes",
       "guide": ""
     },
     {
@@ -36,14 +36,14 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "25086 bytes",
+      "detail": "4993 bytes",
       "guide": ""
     },
     {
       "feature": "Semgrep SARIF",
       "file": "security-reports/sarif/semgrep.sarif",
       "status": "OK",
-      "detail": "2128765 bytes",
+      "detail": "2119660 bytes",
       "guide": ""
     },
     {
@@ -71,14 +71,14 @@
       "feature": "Aggregator JSON",
       "file": "security-reports/summary/all-vulnerabilities.json",
       "status": "OK",
-      "detail": "12961 bytes",
+      "detail": "1654 bytes",
       "guide": ""
     },
     {
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "2195 bytes",
+      "detail": "13569 bytes",
       "guide": ""
     },
     {
@@ -113,21 +113,21 @@
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "7681 bytes",
+      "detail": "7678 bytes",
       "guide": ""
     },
     {
       "feature": "Workflow Migration",
       "file": "security-reports/migrations/migration-report.json",
       "status": "OK",
-      "detail": "1169 bytes",
+      "detail": "743 bytes",
       "guide": ""
     },
     {
       "feature": "GitHub Actions Lockfile",
       "file": ".github/workflows/actions.lock",
       "status": "OK",
-      "detail": "2468 bytes",
+      "detail": "2319 bytes",
       "guide": ""
     }
   ]

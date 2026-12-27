@@ -1,10 +1,10 @@
 # Critical & High Findings (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-27T08:35:54Z`
+- **Generated (UTC)**: `2026-12-27T08:41:59Z`
 - **Branch / Ref**: `main`
-- **Commit**: `e91f5ce5ba99b91c4cc914d867ceea9739e1180d`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52082229578
+- **Commit**: `e7eb1447e861008ca204b41b9db080fbee67d833`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52082883616
 - **Total Findings (deduplicated)**: **1**
 
 ## Severity Summary
@@ -28,4 +28,4 @@
 
 | Severity | Tool | ID | Target | Fix / Action |
 | --- | --- | --- | --- | --- |
-| HIGH | semgrep | `yaml.github-actions.security.run-shell-injection.run-shell-injection` | `.github/workflows/synopsys-io.yml:1270` |  |
+| HIGH | semgrep | `yaml.github-actions.security.run-shell-injection.run-shell-injection` | `.github/workflows/synopsys-io.yml:1272` |  |
