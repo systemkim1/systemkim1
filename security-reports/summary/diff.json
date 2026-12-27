@@ -1,8 +1,22 @@
 {
-  "previous": "2026-12-27_085912",
-  "current": "2026-12-27_090110",
-  "new_count": 0,
+  "previous": "2026-12-27_090110",
+  "current": "2026-12-27_105944",
+  "new_count": 1,
   "resolved_count": 0,
-  "new": [],
+  "new": [
+    {
+      "tool": "semgrep",
+      "id": "javascript.browser.security.raw-html-concat.raw-html-concat",
+      "severity": "MEDIUM",
+      "title": "User controlled data in a HTML string may result in XSS",
+      "target": "site/blog.js",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "60",
+      "url": "https://owasp.org/www-community/attacks/xss/",
+      "description": "User controlled data in a HTML string may result in XSS"
+    }
+  ],
   "resolved": []
 }

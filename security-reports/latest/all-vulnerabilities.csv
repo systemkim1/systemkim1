@@ -1,1 +1,2 @@
 ﻿tool,severity,id,title,target,line,package,installed_version,fixed_version,url,description
+semgrep,MEDIUM,javascript.browser.security.raw-html-concat.raw-html-concat,User controlled data in a HTML string may result in XSS,site/blog.js,60,,,,https://owasp.org/www-community/attacks/xss/,User controlled data in a HTML string may result in XSS

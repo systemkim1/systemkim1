@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-27T10:59:44Z",
+    "timestamp_slug": "2026-12-27_105944",
+    "repository": "systemkim1/systemkim1",
+    "sha": "e3e23536b3dab2e9e5e9c2613e28cff47d9177b3",
+    "ref": "main",
+    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52098314218",
+    "raw_findings": 1,
+    "total_findings": 1,
+    "duplicates_removed": 0,
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 0,
+      "INFO": 0,
+      "UNKNOWN": 0
+    },
+    "tool_counts": {
+      "semgrep": 1
+    }
+  },
+  "findings": [
+    {
+      "tool": "semgrep",
+      "id": "javascript.browser.security.raw-html-concat.raw-html-concat",
+      "severity": "MEDIUM",
+      "title": "User controlled data in a HTML string may result in XSS",
+      "target": "site/blog.js",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "60",
+      "url": "https://owasp.org/www-community/attacks/xss/",
+      "description": "User controlled data in a HTML string may result in XSS"
+    }
+  ]
+}

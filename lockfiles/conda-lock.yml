@@ -1,5 +1,5 @@
 version: 1
-generated_at: "2026-12-27T09:01:10Z"
+generated_at: "2026-12-27T10:59:44Z"
 python_version: "3.12.16"
 metadata:
   sources:
@@ -67,7 +67,7 @@ package_pins:
   - "ruamel.yaml==0.19.1"
   - "semantic-version==2.10.0"
   - "semgrep==1.190.0"
-  - "sse-starlette==4.0.3"
+  - "sse-starlette==4.0.4"
   - "starlette==1.11.2"
   - "structlog==26.1.0"
   - "tomli==2.4.1"
