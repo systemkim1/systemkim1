@@ -979,25 +979,19 @@ jobs:
           #!/usr/bin/env bash
           set -euo pipefail
 
-          if ! command -v gh >/dev/null 2>&1; then
-            echo "[WARN] GitHub CLI (gh) is not installed; skipping gh actions-lock."
-            exit 0
+          if ! gh extension list | grep -q 'gh-actions-lock'; then
+            gh extension install github/gh-actions-lock
           fi
-
-          if ! gh extension list 2>/dev/null | grep -q 'gh-actions-lock'; then
-            echo "[INFO] Installing github/gh-actions-lock extension..."
-            gh extension install github/gh-actions-lock || {
-              echo "[WARN] Could not install github/gh-actions-lock."
-              exit 0
-            }
-          fi
-
-          echo "[INFO] Running gh actions-lock to generate/update .github/workflows/actions.lock..."
-          if gh actions-lock; then
-            echo "[OK] .github/workflows/actions.lock updated."
-            gh actions-lock --verify-local || true
-          else
-            echo "[WARN] gh actions-lock exited non-zero (check GH_TOKEN auth / permissions)."
+          gh actions-lock --no-narrow
+          gh actions-lock --verify-local
+          lock=.github/workflows/actions.lock
+          test -s "$lock"
+          git diff --exit-code HEAD -- '.github/workflows/*.yml' '.github/workflows/*.yaml'
+          mkdir -p "$LOCKFILE_DIR"
+          install -m 0644 "$lock" "$LOCKFILE_DIR/actions.lock"
+          echo "[OK] Verified actions.lock and prepared the upload copy."
+          if ! git cat-file -e "HEAD:$lock" 2>/dev/null || ! git show "HEAD:$lock" | cmp -s - "$lock"; then
+            echo "::warning::Commit the verified lockfiles/actions.lock to $lock with workflow write access."
           fi
           SHEOF
 
@@ -1290,15 +1284,15 @@ jobs:
 
       - name: 13b. Lock GitHub Actions workflow dependencies (gh actions-lock)
         if: always()
-        continue-on-error: true
+        id: action_lock
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash "$SCRIPT_DIR/lock_github_actions.sh"
 
-      - name: 13c. Batch-migrate all workflow files in .github/workflows/ (with backup)
+      - name: 13c. Check workflow migrations without rewriting pinned dependencies
         if: always()
         continue-on-error: true
-        run: python "$SCRIPT_DIR/migrate_workflows.py" --workflows-dir .github/workflows --out-dir "$MIGRATION_DIR"
+        run: python "$SCRIPT_DIR/migrate_workflows.py" --workflows-dir .github/workflows --out-dir "$MIGRATION_DIR" --dry-run
 
       - name: 14. Build Python package & Docker container + smoke test (no skip)
         if: always()
@@ -1355,7 +1349,7 @@ jobs:
           retention-days: 90
 
       - name: 20. Commit & push all generated files, lockfiles, scripts, app & reports
-        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: always() && steps.action_lock.outcome == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -1365,11 +1359,4 @@ jobs:
           else
             git commit -m "chore(security): update lockfiles, app, conda, container, scripts & reports [skip ci]"
             git push
-          fi
-          if [ -f .github/workflows/actions.lock ]; then
-            git add .github/workflows/
-            if ! git diff --cached --quiet; then
-              git commit -m "chore(ci): update .github/workflows/actions.lock [skip ci]" || true
-              git push || echo "[NOTE] Pushing .github/workflows/actions.lock requires running 'gh actions-lock' locally or using a PAT with workflow scope."
-            fi
           fi
