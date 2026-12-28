@@ -1,0 +1,34 @@
+{
+  "before": {
+    "python": [
+      "3.15.3",
+      "hbb36913_101_cp315"
+    ],
+    "libsqlite": [
+      "3.55.0",
+      "h0737f62_100"
+    ],
+    "ld_impl_linux-64": [
+      "2.46.1",
+      "bootstrap_ha15bf96_3"
+    ]
+  },
+  "after": {
+    "python": [
+      "3.15.3",
+      "hbb36913_101_cp315"
+    ],
+    "libsqlite": [
+      "3.55.0",
+      "h0737f62_100"
+    ],
+    "ld_impl_linux-64": [
+      "2.46.1",
+      "bootstrap_ha15bf96_3"
+    ]
+  },
+  "files": {
+    "environment.yml": "4a9f7a4bfe271f6128443c227b29106e1ccdc6a60ad1b488edcac988f5d42643",
+    "Dockerfile": "c6847293408f99351693d0e6d059a483e3ec9d0bd44cda94be60d2aa5cc7b1eb"
+  }
+}

@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2bc72-2875-7e50-8ee0-698712a5888b",
-  "CreatedAt": "2026-12-28T11:38:47.797939287Z",
-  "ArtifactID": "sha256:b1c523a810474a3a592878691d18245637de51657ff8a209fbf92b121e17c7ac",
+  "ReportID": "01a2bcc0-fc27-77b5-a508-8101f4b4e87c",
+  "CreatedAt": "2026-12-28T13:04:53.799506205Z",
+  "ArtifactID": "sha256:ed68fcaf0c85ce905c9c978be4ed0f582e6878650e9750d6991ac02e144ae9c8",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "cfcb1dce020d03705b20adb2bea31c275eab892b",
-    "CommitMsg": "chore(security): update lockfiles and reports [skip ci]",
-    "Author": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e",
-    "Committer": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e"
+    "Commit": "a8808282d46e9dfb4ab2d76f4378f3f329c34af8",
+    "CommitMsg": "security: validate daily conda-forge patch builds and publish tested Linux and Docker pins",
+    "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {

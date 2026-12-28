@@ -1,6 +1,6 @@
 # Workflow Batch Migration Report
 
-- **Generated (UTC)**: `2026-12-28T11:40:14Z`
+- **Generated (UTC)**: `2026-12-28T13:05:14Z`
 - **Scanned**: **5** | **Modified**: **0** | **Warnings**: **0**
 - **Backup Dir**: `none`
 
