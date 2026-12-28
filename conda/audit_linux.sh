@@ -15,7 +15,15 @@ export PATH="$work:$PATH"
 export GRYPE_CHECK_FOR_APP_UPDATE=false
 prefix="$work/dashboard"
 conda_bin="$work/forge/bin/conda"
-"$conda_bin" env create --prefix "$prefix" --file environment.yml --yes
+manifest=environment.yml
+if [[ "${PATCH_CYCLE:-false}" == true ]]; then
+  manifest="$work/environment.yml"
+  python3 conda/patch_cycle.py prepare "$manifest"
+fi
+"$conda_bin" env create --prefix "$prefix" --file "$manifest" --yes
+if [[ "${PATCH_CYCLE:-false}" == true ]]; then
+  "$prefix/bin/python" conda/patch_cycle.py resolve "$RUNNER_TEMP/patch-plan.json"
+fi
 "$prefix/bin/python" -m pip install --no-build-isolation --no-deps .
 "$prefix/bin/python" -m pip check
 "$prefix/bin/python" -m pytest -q

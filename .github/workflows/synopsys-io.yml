@@ -9,7 +9,7 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '17 3 * * 1' # 매주 월요일 03:17 UTC (12:17 KST)
+    - cron: '17 3 * * *' # 매일 03:17 UTC (12:17 KST)
   workflow_dispatch:
     inputs:
       fail_on_critical:
@@ -33,6 +33,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  PATCH_CYCLE: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') }}
   REPORT_DIR: security-reports
   RAW_DIR: security-reports/raw
   SARIF_DIR: security-reports/sarif
@@ -92,7 +93,7 @@ jobs:
       - name: 5. Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.15.3'
+          python-version: '3.15'
 
       - name: Validate the project lock before scanning
         if: ${{ !cancelled() }}
@@ -108,6 +109,11 @@ jobs:
         uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with:
           cache: true
+
+      - name: Audit installed Python and native Conda packages
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: bash conda/audit_linux.sh
 
       - name: Check Conda manifest secrets and configuration independently
         if: ${{ !cancelled() }}
@@ -144,11 +150,6 @@ jobs:
         run: |
           trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$SBOM_DIR/sbom-cyclonedx.json" .
           trivy fs --skip-dirs "$REPORT_DIR" --format spdx-json --output "$SBOM_DIR/sbom-spdx.json" .
-
-      - name: Audit installed Python and native Conda packages
-        if: ${{ !cancelled() }}
-        timeout-minutes: 15
-        run: bash conda/audit_linux.sh
 
       - name: 9. Run isolated Semgrep OSS engine
         if: ${{ !cancelled() }}
@@ -275,11 +276,32 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$PATCH_CYCLE" == true ]]; then
+            python conda/patch_cycle.py verify "$RUNNER_TEMP/patch-plan.json"
+            if ! git diff --quiet -- environment.yml Dockerfile; then
+              python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          folder = Path("security-reports/summary")
+          if not json.loads((folder / "policy.json").read_text())["overall_passed"]:
+              raise SystemExit("Update blocked by policy")
+          def important(doc):
+              return {(v["tool"], v["package"], v["id"]) for v in doc["findings"]
+                      if v["severity"] in ("CRITICAL", "HIGH")}
+          path = folder / "all-vulnerabilities.json"
+          old = json.loads(subprocess.check_output(["git", "show", "HEAD:" + str(path)]))
+          if important(json.loads(path.read_text())) - important(old):
+              raise SystemExit("New high-severity finding. Update withheld.")
+          PY
+              git add -- environment.yml Dockerfile
+            fi
+            cp "$RUNNER_TEMP/patch-plan.json" "$REPORT_DIR/installed/patch-plan.json"
+          fi
           git add -- "$REPORT_DIR" "$LOCKFILE_DIR"
           if git diff --cached --quiet; then
             echo "No main artifact changes to commit."
           else
-            git commit -m "chore(security): update lockfiles and reports [skip ci]"
+            git commit -m "chore(security): record verified package builds, lockfiles and reports [skip ci]"
             git push
           fi
           echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
