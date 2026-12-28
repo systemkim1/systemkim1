@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "key": "52304191467-1",
+    "kind": "codeql",
+    "result": "success",
+    "time": "2026-12-28T13:25:08Z",
+    "main": true
+  }
+]
