@@ -358,3 +358,42 @@ jobs:
               }) { commit { oid } }
             }' -f repo="$GITHUB_REPOSITORY" -f head="$PUBLISHED" -f data="$(base64 -w0 lockfiles.lock)" \
             --jq '.data.createCommitOnBranch.commit.oid'
+
+  patch-mail:
+    name: Record patch outcome for Gmail
+    needs: [security-scan, sync-lock]
+    if: always() && github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.security-scan.outputs.published || github.sha }}
+      - name: Save a bounded delivery queue without addresses or credentials
+        env:
+          SCAN_RESULT: ${{ needs.security-scan.result }}
+          LOCK_RESULT: ${{ needs.sync-lock.result }}
+          PUBLISHED: ${{ needs.security-scan.outputs.published }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/patch-notifications
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          parents=()
+          if git ls-remote --exit-code origin "$ref" > "$tmp/remote"; then
+            git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:outcomes.json > "$tmp/outcomes.json"
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+          else
+            test "$?" -eq 2
+            echo '[]' > "$tmp/outcomes.json"
+          fi
+          python3 scripts/patch_notifications.py "$tmp/outcomes.json"
+          blob=$(git hash-object -w "$tmp/outcomes.json")
+          tree=$(printf '100644 blob %s\toutcomes.json\n' "$blob" | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Patch status $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT [skip ci]")
+          git push origin "$commit:$ref"
