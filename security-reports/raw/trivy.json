@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2bcc0-fc27-77b5-a508-8101f4b4e87c",
-  "CreatedAt": "2026-12-28T13:04:53.799506205Z",
-  "ArtifactID": "sha256:ed68fcaf0c85ce905c9c978be4ed0f582e6878650e9750d6991ac02e144ae9c8",
+  "ReportID": "01a2bccc-6e99-7a54-bb36-188b0ffdc503",
+  "CreatedAt": "2026-12-28T13:17:23.993677981Z",
+  "ArtifactID": "sha256:e754ab3ee15acc286bcc9aa3b93178c27626d42ebb16805b34162fe078f76b3b",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "a8808282d46e9dfb4ab2d76f4378f3f329c34af8",
-    "CommitMsg": "security: validate daily conda-forge patch builds and publish tested Linux and Docker pins",
+    "Commit": "97bb012435bf151d2ff69a7196ff35f9d172c602",
+    "CommitMsg": "ci: record ten patch outcomes for private Gmail notifications on success and failure",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
