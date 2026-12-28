@@ -1,5 +1,5 @@
 {
-  "commit": "829924a778bb054d532daefee111b142451ff536",
+  "commit": "b5477f57291c4f0fd9517dbe34d1f1aa78270dc2",
   "python_distributions": 23,
   "python_checked": 23,
   "conda_records": 43,
@@ -19,9 +19,8 @@
   "findings": 23,
   "dispositions": {
     "backport": 1,
-    "limited": 3,
-    "open": 7,
     "outside-range": 6,
-    "outside-scope": 6
+    "outside-scope": 6,
+    "source-fixed": 10
   }
 }

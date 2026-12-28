@@ -56,8 +56,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147483",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "open",
-    "reason": "3.15.4 미만 영향. Linux 서버 프로세스의 connect 차단. 수정 빌드 필요"
+    "state": "source-fixed",
+    "reason": "CPython 3.15 공식 수정 모듈 SHA-256 확인"
   },
   {
     "tool": "grype-upstream",
@@ -86,8 +86,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154740",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "open",
-    "reason": "FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요"
+    "state": "source-fixed",
+    "reason": "SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과"
   },
   {
     "tool": "grype-upstream",
@@ -101,8 +101,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154739",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "open",
-    "reason": "FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요"
+    "state": "source-fixed",
+    "reason": "SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과"
   },
   {
     "tool": "grype-upstream",
@@ -131,8 +131,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3442",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "limited",
-    "reason": "XCOFF 대상과 별도 libbfd 파일 미확인. 서버 exec 차단. 패치 추적"
+    "state": "source-fixed",
+    "reason": "GNU ld 2.47 소스 빌드 검증. Conda 원본 메타데이터는 2.46.1"
   },
   {
     "tool": "grype-upstream",
@@ -146,8 +146,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154742",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "open",
-    "reason": "FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요"
+    "state": "source-fixed",
+    "reason": "SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과"
   },
   {
     "tool": "grype-upstream",
@@ -176,8 +176,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154741",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "open",
-    "reason": "FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요"
+    "state": "source-fixed",
+    "reason": "SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과"
   },
   {
     "tool": "grype-upstream",
@@ -206,8 +206,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3441",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "limited",
-    "reason": "XCOFF 대상과 별도 libbfd 파일 미확인. 서버 exec 차단. 패치 추적"
+    "state": "source-fixed",
+    "reason": "GNU ld 2.47 소스 빌드 검증. Conda 원본 메타데이터는 2.46.1"
   },
   {
     "tool": "grype-upstream",
@@ -221,8 +221,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152923",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "open",
-    "reason": "FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요"
+    "state": "source-fixed",
+    "reason": "SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과"
   },
   {
     "tool": "grype-upstream",
@@ -281,8 +281,8 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-4647",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "limited",
-    "reason": "XCOFF 대상과 별도 libbfd 파일 미확인. 서버 exec 차단. 패치 추적"
+    "state": "source-fixed",
+    "reason": "GNU ld 2.47 소스 빌드 검증. Conda 원본 메타데이터는 2.46.1"
   },
   {
     "tool": "grype-upstream",
@@ -341,7 +341,7 @@
     "line": "",
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19552",
     "description": "Check upstream identities and Conda build backports before remediation.",
-    "state": "open",
-    "reason": "3.15.4 미만 영향. Linux 서버 프로세스의 connect 차단. 수정 빌드 필요"
+    "state": "source-fixed",
+    "reason": "CPython 3.15 공식 수정 모듈 SHA-256 확인"
   }
 ]

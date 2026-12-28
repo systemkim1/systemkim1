@@ -1,11 +1,11 @@
 # Security Scan Report (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-28T13:35:31Z`
+- **Generated (UTC)**: `2026-12-28T13:52:44Z`
 - **Branch / Ref**: `main`
-- **Commit**: `829924a778bb054d532daefee111b142451ff536`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52305758468
-- **Total Findings (deduplicated)**: **23**
+- **Commit**: `b5477f57291c4f0fd9517dbe34d1f1aa78270dc2`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52308424401
+- **Total Findings (deduplicated)**: **24**
 
 ## Severity Summary
 
@@ -13,7 +13,7 @@
 | --- | ---: |
 | CRITICAL | 0 |
 | HIGH | 6 |
-| MEDIUM | 14 |
+| MEDIUM | 15 |
 | LOW | 2 |
 | NEGLIGIBLE | 1 |
 | INFO | 0 |
@@ -24,6 +24,7 @@
 | Tool | Count |
 | --- | ---: |
 | grype-upstream | 23 |
+| semgrep | 1 |
 
 ## Findings (Top 100)
 
@@ -49,6 +50,7 @@
 | MEDIUM | grype-upstream | `CVE-2026-4647` | `Conda / native / ld_impl_linux-64@2.46.1` |  |
 | MEDIUM | grype-upstream | `CVE-2026-6844` | `Conda / native / ld_impl_linux-64@2.46.1` |  |
 | MEDIUM | grype-upstream | `CVE-2026-6845` | `Conda / native / ld_impl_linux-64@2.46.1` |  |
+| MEDIUM | semgrep | `python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected` | `conda/python_fixes.py:34` |  |
 | LOW | grype-upstream | `CVE-2026-103995` | `Conda / native / python@3.15.3` | 3.16.0 |
 | LOW | grype-upstream | `CVE-2026-16052` | `Conda / native / python@3.15.3` | 3.16.0 |
 | NEGLIGIBLE | grype-upstream | `CVE-2026-19552` | `Conda / native / python@3.15.3` | 3.16.0a2 |

@@ -1,25 +1,26 @@
 {
   "metadata": {
-    "generated_at": "2026-12-28T13:35:31Z",
-    "timestamp_slug": "2026-12-28_133531",
+    "generated_at": "2026-12-28T13:52:44Z",
+    "timestamp_slug": "2026-12-28_135244",
     "repository": "systemkim1/systemkim1",
-    "sha": "829924a778bb054d532daefee111b142451ff536",
+    "sha": "b5477f57291c4f0fd9517dbe34d1f1aa78270dc2",
     "ref": "main",
-    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52305758468",
-    "raw_findings": 23,
-    "total_findings": 23,
+    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52308424401",
+    "raw_findings": 24,
+    "total_findings": 24,
     "duplicates_removed": 0,
     "severity_counts": {
       "CRITICAL": 0,
       "HIGH": 6,
-      "MEDIUM": 14,
+      "MEDIUM": 15,
       "LOW": 2,
       "NEGLIGIBLE": 1,
       "INFO": 0,
       "UNKNOWN": 0
     },
     "tool_counts": {
-      "grype-upstream": 23
+      "grype-upstream": 23,
+      "semgrep": 1
     }
   },
   "findings": [
@@ -282,6 +283,19 @@
       "line": "",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6845",
       "description": "Check upstream identities and Conda build backports before remediation."
+    },
+    {
+      "tool": "semgrep",
+      "id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "severity": "MEDIUM",
+      "title": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read ar",
+      "target": "conda/python_fixes.py",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "34",
+      "url": "https://cwe.mitre.org/data/definitions/939.html",
+      "description": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead."
     },
     {
       "tool": "grype-upstream",

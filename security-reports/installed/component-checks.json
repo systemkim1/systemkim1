@@ -1,4 +1,11 @@
 {
+  "source_builds": {
+    "ssl": "d456e596ad10944fcc15b9b38cb0df89cf714af5ebfbcdd4f3a07aba5ba1e0d5",
+    "http.client": "3fb24aa27018252f986a06f1269b8c8d237d502f6607299efb86d48b136382d5",
+    "fts5": "4012bb9d3f767347229606f470b56dd1d252019bbd3cac3bd416197ae4b26ec3",
+    "linker": "GNU ld (GNU Binutils) 2.47.20260726",
+    "ld": "5ff2e23ac39fcaaad08c47783e9ec1c7557f65aaacc2e65b1f6b014bf3c93388"
+  },
   "architecture": "x86_64",
   "python": "3.15.3",
   "review": {
@@ -36,7 +43,6 @@
   "ld_targets": [
     "elf64-x86-64",
     "elf32-i386",
-    "elf32-iamcu",
     "elf32-x86-64",
     "pei-i386",
     "pe-x86-64",
@@ -53,7 +59,7 @@
     "ihex",
     "plugin"
   ],
-  "ld_emulations": "GNU ld (GNU Binutils) 2.46.1\n  Supported emulations:\n   elf_x86_64\n   elf_i386\n   elf32_x86_64\n   elf_iamcu\n",
+  "ld_emulations": "GNU ld (GNU Binutils) 2.47.20260726\n  Supported emulations:\n   elf_x86_64\n   elf_i386\n   elf32_x86_64\n",
   "sqlite": "3.55.0",
   "fts5": true
 }
