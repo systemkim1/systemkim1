@@ -1,12 +1,19 @@
 {
-  "generated_at": "2026-12-28T13:17:48Z",
-  "workflows_scanned": 5,
+  "generated_at": "2026-12-28T13:26:35Z",
+  "workflows_scanned": 6,
   "workflows_modified": 0,
   "workflows_with_warnings": 0,
   "backup_dir": null,
   "records": [
     {
       "file": ".github/workflows/codeql.yml",
+      "modified": false,
+      "dry_run": true,
+      "changes": [],
+      "warnings": []
+    },
+    {
+      "file": ".github/workflows/mail-monitor.yml",
       "modified": false,
       "dry_run": true,
       "changes": [],
