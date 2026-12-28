@@ -112,7 +112,7 @@ jobs:
 
       - name: Audit installed Python and native Conda packages
         if: ${{ !cancelled() }}
-        timeout-minutes: 15
+        timeout-minutes: 30
         run: bash conda/audit_linux.sh
 
       - name: Check Conda manifest secrets and configuration independently

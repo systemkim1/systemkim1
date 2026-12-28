@@ -9,12 +9,14 @@ WORKDIR /opt/security-dashboard
 
 COPY pyproject.toml ./
 COPY app ./app
+COPY conda/python_fixes.py /opt/python_fixes.py
 COPY scripts ./scripts
 COPY lockfiles ./lockfiles
 COPY security-reports /data/security-reports
 
 RUN apt-get update && apt-get install -y --no-install-recommends libseccomp2 \
     && rm -rf /var/lib/apt/lists/* \
+    && IMAGE_BUILD=1 python -I /opt/python_fixes.py \
     && pip install --no-cache-dir --upgrade pip setuptools wheel \
     && pip install --no-cache-dir . \
     && useradd --create-home --shell /usr/sbin/nologin appuser \

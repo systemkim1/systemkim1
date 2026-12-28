@@ -31,7 +31,14 @@ def outcome(env, folder):
     status = "updated" if changed else "unchanged"
     if item["locks"] != "success":
         status = "lock_sync_failed"
-    return dict(item, result=status, packages=packages)
+    return dict(item, result=status, packages=packages, counts=counts(packages))
+
+
+def counts(packages):
+    states = [state for pkg in packages.values() for state in pkg["states"].values()]
+    fixed = states.count("source-fixed")
+    return dict(tracked=len(states), source_fixed=fixed, needs_confirmation=len(states)-fixed,
+                by_package={k: list(v["states"].values()).count("source-fixed") for k, v in packages.items()})
 
 
 def changes(report):

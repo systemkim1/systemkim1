@@ -70,7 +70,11 @@ def verify(py, packages, output):
                 targets.extend(line.split("supported targets:", 1)[1].split())
     with sqlite3.connect(":memory:") as db:
         fts = db.execute("select sqlite_compileoption_used('ENABLE_FTS5')").fetchone()[0]
-    evidence = dict(architecture=platform.machine(), python=runtime, review=review, tools=tools,
+    source = {}
+    if (prefix / ".dashboard-sqlite.sha256").exists() or os.getenv("GITHUB_ACTIONS"):
+        from verify_fixes import verify as verify_sources
+        source = verify_sources()
+    evidence = dict(source_builds=source, architecture=platform.machine(), python=runtime, review=review, tools=tools,
                     bfd_libraries=bfd, ld_targets=targets, ld_emulations=formats, sqlite=sqlite3.sqlite_version, fts5=bool(fts))
     (output / "component-checks.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print("Reviewed compatibility packages and components:", json.dumps(evidence))

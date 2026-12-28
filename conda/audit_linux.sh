@@ -24,6 +24,7 @@ fi
 if [[ "${PATCH_CYCLE:-false}" == true ]]; then
   "$prefix/bin/python" conda/patch_cycle.py resolve "$RUNNER_TEMP/patch-plan.json"
 fi
+bash conda/build_fixes.sh "$prefix"
 "$prefix/bin/python" -m pip install --no-build-isolation --no-deps .
 "$prefix/bin/python" -m pip check
 "$prefix/bin/python" -m pytest -q

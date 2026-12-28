@@ -20,14 +20,19 @@ def classify(issue, records, checks):
     if not cve.startswith("CVE-2026-"):
         return unknown
     n = cve[9:]
+    proof = checks.get("source_builds", {})
     if name == "python" and ver == checks.get("python") == "3.15.3":
         if n in PY_FIXED:
             return "outside-range", "CVE 등록기관의 3.15 계열 영향 범위는 3.15.3 미만"
+        if n in PY_OPEN and proof.get("ssl") and proof.get("http.client"):
+            return "source-fixed", "CPython 3.15 공식 수정 모듈 SHA-256 확인"
         if n in PY_OPEN:
             return "open", "3.15.4 미만 영향. Linux 서버 프로세스의 connect 차단. 수정 빌드 필요"
     if name == "libzlib" and n == "85091" and ver == "1.3.2" and row["build"] == "hc0fcb76_4":
         return "backport", "conda-forge 빌드 4에서 수정 패치 반영"
     if name == "libsqlite" and ver == checks.get("sqlite") == "3.55.0" and n in SQLITE and checks.get("fts5"):
+        if proof.get("fts5"):
+            return "source-fixed", "SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과"
         return "open", "FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요"
     tool = None
     if name == "libuuid" and ver == "2.42.4":
@@ -36,6 +41,8 @@ def classify(issue, records, checks):
         if n in {"6844", "6845"}:
             tool = "readelf"
         if n in {"3441", "3442", "4647"}:
+            if proof.get("ld") and "2.47" in proof.get("linker", ""):
+                return "source-fixed", "GNU ld 2.47 소스 빌드 검증. Conda 원본 메타데이터는 2.46.1"
             targets = checks.get("ld_targets", [])
             if targets and checks.get("bfd_libraries") == [] and not any("coff" in t.lower() or "aix" in t.lower() for t in targets):
                 return "limited", "XCOFF 대상과 별도 libbfd 파일 미확인. 서버 exec 차단. 패치 추적"
@@ -55,6 +62,7 @@ def review(out: Path, issues, packages):
     counts = {s: sum(r["state"] == s for r in rows) for s in sorted({r["state"] for r in rows})}
     lines = ["# 설치 환경별 CVE 검토", "",
              "Linux x86-64 프로젝트 환경 기준. 원본 탐지와 심각도는 그대로 유지한다.",
+             "source-fixed는 검사한 프로젝트 환경의 소스 수정이다. 원본 Conda 패키지와 잠금 파일만 재설치하면 적용되지 않는다.", "",
              "open은 수정 필요, limited는 노출 제한 및 패치 확인 필요, review는 추가 검토 대상이다.",
              "outside-range는 버전 범위 밖, outside-scope는 해당 도구 또는 아키텍처 부재, backport는 배포판 수정이다.",
              "Linux의 connect·exec 및 SQLite 차단은 대시보드 프로세스에 한정된다. 다른 Conda 프로그램은 별도 조치가 필요하다.", "",

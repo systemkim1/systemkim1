@@ -21,6 +21,10 @@ else
   conda env create -f environment.yml
 fi
 
+if [[ $(uname -s) == Linux ]]; then
+  target=$(conda run -n "$ENV_NAME" python -c 'import sys; print(sys.prefix)')
+  bash conda/build_fixes.sh "$target"
+fi
 conda run -n "$ENV_NAME" python -m pip install --no-build-isolation -e .
 if [[ $(uname -s) == Linux ]]; then
   conda run -n "$ENV_NAME" python -I -c 'from app.runtime_guard import restrict_server; restrict_server()' || {
