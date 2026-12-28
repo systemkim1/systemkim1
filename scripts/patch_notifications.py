@@ -74,6 +74,13 @@ def main(path):
     print("Patch outcome", item["key"], item["result"])
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
         print("Gmail delivery queue ·", item["key"], item["result"], file=stream)
+        if "counts" in item:
+            totals = item["counts"]
+            print(f"추적 {totals['tracked']}건 · 소스 수정 확인 {totals['source_fixed']}건 · "
+                  f"추가 확인 {totals['needs_confirmation']}건", file=stream)
+            print("패키지 버전 변경 여부와 별도 집계합니다. 실제 메일 발송은 Gmail에서 확인합니다.", file=stream)
+        else:
+            print("검증 자료가 없어 수정 건수를 집계할 수 없습니다.", file=stream)
 
 
 if __name__ == "__main__":

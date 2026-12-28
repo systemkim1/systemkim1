@@ -20,6 +20,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libseccomp2 \
     && pip install --no-cache-dir --upgrade pip setuptools wheel \
     && pip install --no-cache-dir . \
     && useradd --create-home --shell /usr/sbin/nologin appuser \
+    && chgrp appuser /usr/local/lib/python3.15/ssl.py /usr/local/lib/python3.15/http/client.py \
+    && chmod 640 /usr/local/lib/python3.15/ssl.py /usr/local/lib/python3.15/http/client.py \
     && chmod 600 /usr/local/lib/python*/lib-dynload/_sqlite3*.so
 
 ENV DASHBOARD_SECCOMP=1

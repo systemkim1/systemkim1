@@ -1,8 +1,8 @@
 # Linux 보안 업데이트 추적
 
-2026-12-28 기준 원본 23건 중 다음 10건의 패치 확인이 필요하다. [현재 판정](../security-reports/installed/review.md)과 [실행별 빌드 비교](../security-reports/installed/patch-plan.json)를 함께 확인한다.
+아래 표는 2026-12-28 원본 패키지 경고 23건 중 추가 확인이 필요했던 10건의 **소스 교체 전** 상태다. 프로젝트 전용 [소스 수정 및 재설치 안내](source-fixes.md)를 따르고 실제 적용 여부는 해당 실행 결과로 확인한다. [현재 판정](../security-reports/installed/review.md)과 [실행별 빌드 비교](../security-reports/installed/patch-plan.json)를 함께 확인한다.
 
-| 대상 | CVE | 현재 조치 |
+| 대상 | CVE | 원본 패키지 기준 |
 |---|---|---|
 | python 3.15.3 | [CVE-2026-147483](https://www.cve.org/CVERecord?id=CVE-2026-147483) | 3.15.4 미만 영향. Linux 서버 프로세스의 connect 차단. 수정 빌드 필요 |
 | libsqlite 3.55.0 | [CVE-2026-154740](https://www.cve.org/CVERecord?id=CVE-2026-154740) | FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요 |

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import sysconfig
 import tempfile
-import urllib.request
+import http.client
 
 FILES = {
     "ssl.py": ("5ae6ca4a8d4e44c6b82c95d559e80c3b52f939b6",
@@ -31,14 +31,19 @@ def install():
             continue
         if current != original:
             raise RuntimeError(f"Review changed baseline {name}")
-        with urllib.request.urlopen(f"https://raw.githubusercontent.com/python/cpython/{commit}/Lib/{name}",
-                                    timeout=40) as response:
-            data = response.read()
+        conn = http.client.HTTPSConnection("raw.githubusercontent.com", timeout=40)
+        try:
+            conn.request("GET", f"/python/cpython/{commit}/Lib/{name}")
+            with conn.getresponse() as response:
+                if response.status != 200:
+                    raise RuntimeError(f"CPython download status {response.status}")
+                data = response.read(1024 * 1024)
+        finally:
+            conn.close()
         if hashlib.sha256(data).hexdigest() != fixed:
             raise RuntimeError("Invalid upstream source")
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
             tmp.write(data)
-        os.chmod(tmp.name, 0o644)
         os.replace(tmp.name, path)
         for cache in (path.parent / "__pycache__").glob(path.stem + ".*.pyc"):
             cache.unlink()
