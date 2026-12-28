@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2bcec-8322-79b5-b533-1ade4d2deff2",
-  "CreatedAt": "2026-12-28T13:52:26.402637691Z",
-  "ArtifactID": "sha256:6dbcddda7799d2bbee7d544c3d94a62c32dc07c6a5192acd2cac7bc0a39aa462",
+  "ReportID": "01a2bcf1-ffa5-7c6b-aedd-ecd27f29775d",
+  "CreatedAt": "2026-12-28T13:58:25.957814851Z",
+  "ArtifactID": "sha256:f5a28714681876072f0f80b6e48e1a147416a46c77ace93d585a139347719cfd",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "b5477f57291c4f0fd9517dbe34d1f1aa78270dc2",
-    "CommitMsg": "security: build and verify CPython and SQLite backports and GNU ld 2.47, report mitigation counts",
+    "Commit": "ced885706ce1587bcc7b70deb464df918fd1901a",
+    "CommitMsg": "security: restrict Python file access and show verified counts in notification summaries",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },

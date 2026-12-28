@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "generated_at": "2026-12-28T13:52:44Z",
-    "timestamp_slug": "2026-12-28_135244",
+    "generated_at": "2026-12-28T13:58:47Z",
+    "timestamp_slug": "2026-12-28_135847",
     "repository": "systemkim1/systemkim1",
-    "sha": "b5477f57291c4f0fd9517dbe34d1f1aa78270dc2",
+    "sha": "ced885706ce1587bcc7b70deb464df918fd1901a",
     "ref": "main",
-    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52308424401",
+    "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52309354394",
     "raw_findings": 24,
     "total_findings": 24,
     "duplicates_removed": 0,
@@ -286,16 +286,16 @@
     },
     {
       "tool": "semgrep",
-      "id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "id": "python.lang.security.audit.httpsconnection-detected.httpsconnection-detected",
       "severity": "MEDIUM",
-      "title": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read ar",
+      "title": "The HTTPSConnection API has changed frequently with minor releases of Python. Ensure you are using the API for your version of Python securely. For example, Pyt",
       "target": "conda/python_fixes.py",
       "package": "",
       "installed_version": "",
       "fixed_version": "",
       "line": "34",
-      "url": "https://cwe.mitre.org/data/definitions/939.html",
-      "description": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead."
+      "url": "https://docs.python.org/3/library/http.client.html#http.client.HTTPSConnection",
+      "description": "The HTTPSConnection API has changed frequently with minor releases of Python. Ensure you are using the API for your version of Python securely. For example, Python 3 versions prior to 3.4.3 will not verify SSL certificates by default. See https://docs.python.org/3/library/http.client.html#http.client.HTTPSConnection for more information."
     },
     {
       "tool": "grype-upstream",
