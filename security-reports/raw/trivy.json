@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2bcd4-7823-760c-88c5-82f22f755404",
-  "CreatedAt": "2026-12-28T13:26:10.723397267Z",
-  "ArtifactID": "sha256:09e4f51184fd9b83591eaa197399455b47f31aba2549c60cbe0c5cdeee3f50b4",
+  "ReportID": "01a2bcdc-c981-79d5-95ec-08e2075c79ac",
+  "CreatedAt": "2026-12-28T13:35:15.841645536Z",
+  "ArtifactID": "sha256:7dc61edd3729665ff2528a5c3a0888125a95161d39a00dd64e05c555cca999f8",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "e17a65b212e89d4f6573440a16ab0db231aa8265",
-    "CommitMsg": "ci: track Actions failures, CodeQL runs and changes in security findings for Gmail",
+    "Commit": "829924a778bb054d532daefee111b142451ff536",
+    "CommitMsg": "docs: verify upstream fixes for ten tracked CVEs and recheck compatible Linux builds",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },

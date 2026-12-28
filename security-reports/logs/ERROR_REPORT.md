@@ -1,11 +1,11 @@
 # Per-Feature Health & Error Diagnostics
 
-- **Generated (UTC)**: `2026-12-28T13:27:02Z`
+- **Generated (UTC)**: `2026-12-28T13:35:59Z`
 - **OK**: **18** / 18 | **Issues**: **0**
 
 | Feature | Status | Detail | Guide |
 | --- | --- | --- | --- |
-| Trivy JSON | `OK` | 2267 bytes | - |
+| Trivy JSON | `OK` | 2269 bytes | - |
 | Trivy SARIF | `OK` | 623 bytes | - |
 | SBOM CycloneDX | `OK` | 9485 bytes | - |
 | SBOM SPDX | `OK` | 20051 bytes | - |
