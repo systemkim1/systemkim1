@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:26:39Z",
+  "generated_at": "2026-12-28T11:40:41Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2265 bytes",
+      "detail": "2274 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "4301 bytes",
+      "detail": "4041 bytes",
       "guide": ""
     },
     {
