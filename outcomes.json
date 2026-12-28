@@ -119,5 +119,69 @@
       "new_sample": {},
       "removed_sample": {}
     }
+  },
+  {
+    "key": "52305758468-1",
+    "source": "829924a778bb054d532daefee111b142451ff536",
+    "published": "44b618771622a79fac7e3f25a13370d1a8fe7670",
+    "scan": "success",
+    "locks": "success",
+    "time": "2026-12-28T13:36:48+00:00",
+    "result": "unchanged",
+    "packages": {
+      "python": {
+        "before": [
+          "3.15.3",
+          "hbb36913_101_cp315"
+        ],
+        "after": [
+          "3.15.3",
+          "hbb36913_101_cp315"
+        ],
+        "states": {
+          "CVE-2026-147483": "open",
+          "CVE-2026-19552": "open"
+        }
+      },
+      "libsqlite": {
+        "before": [
+          "3.55.0",
+          "h0737f62_100"
+        ],
+        "after": [
+          "3.55.0",
+          "h0737f62_100"
+        ],
+        "states": {
+          "CVE-2026-154740": "open",
+          "CVE-2026-154739": "open",
+          "CVE-2026-154742": "open",
+          "CVE-2026-154741": "open",
+          "CVE-2026-152923": "open"
+        }
+      },
+      "ld_impl_linux-64": {
+        "before": [
+          "2.46.1",
+          "bootstrap_ha15bf96_3"
+        ],
+        "after": [
+          "2.46.1",
+          "bootstrap_ha15bf96_3"
+        ],
+        "states": {
+          "CVE-2026-3441": "limited",
+          "CVE-2026-3442": "limited",
+          "CVE-2026-4647": "limited"
+        }
+      }
+    },
+    "changes": {
+      "baseline": false,
+      "new": 0,
+      "no_longer_detected": 0,
+      "new_sample": {},
+      "removed_sample": {}
+    }
   }
 ]
