@@ -1,10 +1,10 @@
 # Critical & High Findings (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-28T14:03:44Z`
+- **Generated (UTC)**: `2026-12-28T14:09:58Z`
 - **Branch / Ref**: `main`
-- **Commit**: `494b670b454323570812638268bd7554ea8b9c8d`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52310371796
+- **Commit**: `167a38a04550b20c2a4edffc18462538d31b8d4a`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52311309544
 - **Total Findings (deduplicated)**: **6**
 
 ## Severity Summary

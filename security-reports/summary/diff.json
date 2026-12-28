@@ -1,9 +1,10 @@
 {
-  "previous": "2026-12-28_135847",
-  "current": "2026-12-28_140344",
-  "new_count": 2,
-  "resolved_count": 1,
-  "new": [
+  "previous": "2026-12-28_140344",
+  "current": "2026-12-28_140958",
+  "new_count": 0,
+  "resolved_count": 2,
+  "new": [],
+  "resolved": [
     {
       "tool": "semgrep",
       "id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
@@ -29,21 +30,6 @@
       "line": "37",
       "url": "https://cwe.mitre.org/data/definitions/939.html",
       "description": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead."
-    }
-  ],
-  "resolved": [
-    {
-      "tool": "semgrep",
-      "id": "python.lang.security.audit.httpsconnection-detected.httpsconnection-detected",
-      "severity": "MEDIUM",
-      "title": "The HTTPSConnection API has changed frequently with minor releases of Python. Ensure you are using the API for your version of Python securely. For example, Pyt",
-      "target": "conda/python_fixes.py",
-      "package": "",
-      "installed_version": "",
-      "fixed_version": "",
-      "line": "34",
-      "url": "https://docs.python.org/3/library/http.client.html#http.client.HTTPSConnection",
-      "description": "The HTTPSConnection API has changed frequently with minor releases of Python. Ensure you are using the API for your version of Python securely. For example, Python 3 versions prior to 3.4.3 will not verify SSL certificates by default. See https://docs.python.org/3/library/http.client.html#http.client.HTTPSConnection for more information."
     }
   ]
 }

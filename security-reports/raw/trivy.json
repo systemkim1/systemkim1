@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2bcf6-a0ce-7685-ba9e-9bbe67243da1",
-  "CreatedAt": "2026-12-28T14:03:29.358428503Z",
-  "ArtifactID": "sha256:a85777994ae9b7a5e69dff8e59019d3d3eee8152e66e5d97130f09e85331f13c",
+  "ReportID": "01a2bcfc-466d-77a8-bc5c-98e8ab8ceefa",
+  "CreatedAt": "2026-12-28T14:09:39.43750327Z",
+  "ArtifactID": "sha256:c1099f4a44d5abef07ebddfbde7d9eaf1ea9928411ecc5edfc865d95856507ce",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "494b670b454323570812638268bd7554ea8b9c8d",
-    "CommitMsg": "security: pin complete CPython download URLs and retain digest checks",
+    "Commit": "167a38a04550b20c2a4edffc18462538d31b8d4a",
+    "CommitMsg": "security: apply CPython source edits offline with before and after SHA-256 verification",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
