@@ -55,5 +55,69 @@
         }
       }
     }
+  },
+  {
+    "key": "52304191402-1",
+    "source": "e17a65b212e89d4f6573440a16ab0db231aa8265",
+    "published": "a0cd187cc3760c081618f279b126295ffcd214ad",
+    "scan": "success",
+    "locks": "success",
+    "time": "2026-12-28T13:28:05+00:00",
+    "result": "unchanged",
+    "packages": {
+      "python": {
+        "before": [
+          "3.15.3",
+          "hbb36913_101_cp315"
+        ],
+        "after": [
+          "3.15.3",
+          "hbb36913_101_cp315"
+        ],
+        "states": {
+          "CVE-2026-147483": "open",
+          "CVE-2026-19552": "open"
+        }
+      },
+      "libsqlite": {
+        "before": [
+          "3.55.0",
+          "h0737f62_100"
+        ],
+        "after": [
+          "3.55.0",
+          "h0737f62_100"
+        ],
+        "states": {
+          "CVE-2026-154740": "open",
+          "CVE-2026-154739": "open",
+          "CVE-2026-154742": "open",
+          "CVE-2026-154741": "open",
+          "CVE-2026-152923": "open"
+        }
+      },
+      "ld_impl_linux-64": {
+        "before": [
+          "2.46.1",
+          "bootstrap_ha15bf96_3"
+        ],
+        "after": [
+          "2.46.1",
+          "bootstrap_ha15bf96_3"
+        ],
+        "states": {
+          "CVE-2026-3441": "limited",
+          "CVE-2026-3442": "limited",
+          "CVE-2026-4647": "limited"
+        }
+      }
+    },
+    "changes": {
+      "baseline": false,
+      "new": 0,
+      "no_longer_detected": 0,
+      "new_sample": {},
+      "removed_sample": {}
+    }
   }
 ]
