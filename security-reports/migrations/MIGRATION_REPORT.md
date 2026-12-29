@@ -1,11 +1,12 @@
 # Workflow Batch Migration Report
 
-- **Generated (UTC)**: `2026-12-29T11:20:50Z`
-- **Scanned**: **6** | **Modified**: **0** | **Warnings**: **0**
+- **Generated (UTC)**: `2026-12-29T14:40:40Z`
+- **Scanned**: **7** | **Modified**: **0** | **Warnings**: **0**
 - **Backup Dir**: `none`
 
 | File | Status | Changes | Warnings |
 | --- | --- | ---: | ---: |
+| `.github/workflows/bulletin-service.yml` | OK | 0 | 0 |
 | `.github/workflows/codeql.yml` | OK | 0 | 0 |
 | `.github/workflows/mail-monitor.yml` | OK | 0 | 0 |
 | `.github/workflows/pages.yml` | OK | 0 | 0 |

@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2c187-c0a1-7018-85d9-4739ff4c6836",
-  "CreatedAt": "2026-12-29T11:20:29.089007471Z",
-  "ArtifactID": "sha256:a635c54630f68d646681ba9826786d33e34f6358437f7e00a23e9d9f617fcc74",
+  "ReportID": "01a2c23e-9814-758f-b153-fcb753c34286",
+  "CreatedAt": "2026-12-29T14:40:11.796365512Z",
+  "ArtifactID": "sha256:cdb03b79920e8c44f803f96270cb398e0a305913f0b8a0dd7f25b5b446118587",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "f5d25c061842f080d421f5a6096f3aa0ffb914b4",
-    "CommitMsg": "chore(security): record verified package builds, lockfiles and reports [skip ci]",
-    "Author": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e",
-    "Committer": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e"
+    "Commit": "01860cd73d1bd1141d6d6cb4d680d41e77d4ea95",
+    "CommitMsg": "Publish Korean server advisories and install-test the dashboard before Pages deployment",
+    "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:21:12Z",
+  "generated_at": "2026-12-29T14:41:03Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2299 bytes",
+      "detail": "2272 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "4780 bytes",
+      "detail": "4933 bytes",
       "guide": ""
     },
     {
@@ -106,28 +106,28 @@
       "feature": "SHA-256 Checksums",
       "file": "lockfiles/checksums.sha256",
       "status": "OK",
-      "detail": "5801 bytes",
+      "detail": "6080 bytes",
       "guide": ""
     },
     {
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "15532 bytes",
+      "detail": "16015 bytes",
       "guide": ""
     },
     {
       "feature": "Workflow Migration",
       "file": "security-reports/migrations/migration-report.json",
       "status": "OK",
-      "detail": "1092 bytes",
+      "detail": "1251 bytes",
       "guide": ""
     },
     {
       "feature": "GitHub Actions Lockfile",
       "file": ".github/workflows/actions.lock",
       "status": "OK",
-      "detail": "3584 bytes",
+      "detail": "3774 bytes",
       "guide": ""
     }
   ]
