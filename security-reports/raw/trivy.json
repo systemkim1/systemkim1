@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2bcfc-466d-77a8-bc5c-98e8ab8ceefa",
-  "CreatedAt": "2026-12-28T14:09:39.43750327Z",
-  "ArtifactID": "sha256:c1099f4a44d5abef07ebddfbde7d9eaf1ea9928411ecc5edfc865d95856507ce",
+  "ReportID": "01a2c187-c0a1-7018-85d9-4739ff4c6836",
+  "CreatedAt": "2026-12-29T11:20:29.089007471Z",
+  "ArtifactID": "sha256:a635c54630f68d646681ba9826786d33e34f6358437f7e00a23e9d9f617fcc74",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "167a38a04550b20c2a4edffc18462538d31b8d4a",
-    "CommitMsg": "security: apply CPython source edits offline with before and after SHA-256 verification",
-    "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
-    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
+    "Commit": "f5d25c061842f080d421f5a6096f3aa0ffb914b4",
+    "CommitMsg": "chore(security): record verified package builds, lockfiles and reports [skip ci]",
+    "Author": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e",
+    "Committer": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e"
   },
   "Results": [
     {

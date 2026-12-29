@@ -1,10 +1,10 @@
 # Security Scan Report (systemkim1/systemkim1)
 
 - **Repository**: `systemkim1/systemkim1`
-- **Generated (UTC)**: `2026-12-28T14:09:58Z`
+- **Generated (UTC)**: `2026-12-29T11:20:46Z`
 - **Branch / Ref**: `main`
-- **Commit**: `167a38a04550b20c2a4edffc18462538d31b8d4a`
-- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52311309544
+- **Commit**: `f5d25c061842f080d421f5a6096f3aa0ffb914b4`
+- **Workflow Run**: https://github.com/systemkim1/systemkim1/actions/runs/52509089957
 - **Total Findings (deduplicated)**: **23**
 
 ## Severity Summary
