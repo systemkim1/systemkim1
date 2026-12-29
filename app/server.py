@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 import json
 import os
+from app.bulletins import payload
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -67,6 +68,7 @@ def render_dashboard() -> bytes:
       <li><a href="/api/diff">/api/diff</a></li>
       <li><a href="/api/policy">/api/policy</a></li>
       <li><a href="/api/advisories">/api/advisories</a></li>
+      <li><a href="/api/bulletins">/api/bulletins</a></li>
       <li><a href="/api/badge">/api/badge</a></li>
     </ul>
   </div>
@@ -86,6 +88,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         routes = {
+            "/api/bulletins": payload,
             "/api/health": lambda: {"status": "ok"},
             "/api/summary": lambda: read_json(REPORT_DIR / "summary/metadata.json", {}),
             "/api/findings": lambda: read_json(REPORT_DIR / "summary/all-vulnerabilities.json", {"findings": []}),

@@ -1,0 +1,45 @@
+"use strict";
+function compare(product, value) {
+  const v = value.trim();
+  if (product === "mail") {
+    if (/^2026-12[b-z]$/.test(v)) return "met";
+    if (/^2026-12a?$/.test(v)) return "update";
+  }
+  if (product === "webmin" && /^2\.\d{3}$/.test(v)) {
+    if (Number(v) <= 2.680) return "update";
+    if (Number(v) >= 2.690) return "met";
+  }
+  if (/^[1-9]\d?\.(0|[1-9]\d?)\.(0|[1-9]\d{0,3})$/.test(v)) {
+    const [major, minor, patch] = v.split(".").map(Number);
+    if (product === "paper" && major <= 24) return "upgrade";
+    const targets = {paper: {25: 15, 26: 8}, mongo: {8: 29, 9: 3}};
+    const floor = targets[product]?.[major];
+    if (minor === 0 && typeof floor === "number") return patch >= floor ? "met" : "update";
+  }
+  return "unknown";
+}
+if (typeof document !== "undefined") {
+  const select = document.querySelector("select");
+  const input = document.querySelector("input");
+  const result = document.querySelector("output");
+  const articles = [...document.querySelectorAll("article")];
+  for (const a of articles) select.add(new Option(a.querySelector("h2").textContent, a.id));
+  const messages = {
+    met: "이 공지의 수정 버전 기준을 충족합니다. 다른 취약점과 적용 설정은 별도로 확인하세요.",
+    update: "업데이트가 필요합니다. 아래 첫 번째 공지에서 해당 계열의 수정 버전을 확인하세요.",
+    upgrade: "기존 계열에는 수정판이 없습니다. 26.0.8 이상으로 이전하세요.",
+    unknown: "확인 필요 · 공지의 비교 범위 또는 입력 형식을 벗어났습니다. 공식 공지를 확인하세요."
+  };
+  select.onchange = () => {
+    input.value = "";
+    input.placeholder = "예시 " + ({paper:"26.0.7",mail:"2026-12a",mongo:"9.0.2",webmin:"2.680"})[select.value];
+    document.querySelector("main").prepend(document.getElementById(select.value));
+    result.textContent = "설치된 버전을 입력하세요.";
+  };
+  input.oninput = () => { result.textContent = "버전을 입력한 뒤 비교 버튼을 누르세요."; };
+  document.querySelector("form").onsubmit = event => {
+    event.preventDefault();
+    result.textContent = messages[compare(select.value, input.value)];
+  };
+}
+if (typeof module !== "undefined") module.exports = compare;

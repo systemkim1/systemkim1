@@ -5,6 +5,11 @@ on:
     paths:
       - 'site/**'
       - '.github/workflows/pages.yml'
+      - '.github/workflows/bulletin-service.yml'
+      - 'app/**'
+      - 'scripts/bulletin.html'
+      - 'tests/versions.cjs'
+      - 'pyproject.toml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +17,10 @@ concurrency:
   group: blog-pages
   cancel-in-progress: false
 jobs:
+  verify:
+    uses: ./.github/workflows/bulletin-service.yml
   build:
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -21,6 +29,9 @@ jobs:
       - name: Validate the public files and package only the blog
         run: |
           set -eu
+          python3 -m app.bulletins
+          test -s site/security/index.html
+          test -s site/security/index.json
           test -s site/index.html
           test -s site/books/master.pdf
           test "$(find site/books -name '*.pdf' | wc -l)" -eq 7
