@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:56:07Z",
+  "generated_at": "2026-12-30T11:00:31Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2262 bytes",
+      "detail": "2299 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "6756 bytes",
+      "detail": "6754 bytes",
       "guide": ""
     },
     {
@@ -78,7 +78,7 @@
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "1011 bytes",
+      "detail": "143 bytes",
       "guide": ""
     },
     {
@@ -113,7 +113,7 @@
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "16352 bytes",
+      "detail": "16351 bytes",
       "guide": ""
     },
     {

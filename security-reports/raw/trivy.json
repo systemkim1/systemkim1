@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2c471-af3d-7130-854f-dfb53c40f6c9",
-  "CreatedAt": "2026-12-30T00:55:14.493078995Z",
-  "ArtifactID": "sha256:29ea0bb2076a5ac52ae11e9f56aae0ae9baacb8b4539042e156ac39008548f9b",
+  "ReportID": "01a2c69a-fabf-7e5a-8f47-74aa02a46fcb",
+  "CreatedAt": "2026-12-30T10:59:35.231941381Z",
+  "ArtifactID": "sha256:d2f762e732174385ec189189fa2a0b2005774c4f55dc3e72322b30bb3e646e63",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "4f2edb61dee8c959843edfce92505aaf64264e17",
-    "CommitMsg": "feat: refresh public security bulletins from CISA KEV and NVD every six hours",
-    "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
-    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
+    "Commit": "d0b86b43683b1265e78b016d065630cbd428abc3",
+    "CommitMsg": "chore(security): record verified package builds, lockfiles and reports [skip ci]",
+    "Author": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e",
+    "Committer": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e"
   },
   "Results": [
     {
