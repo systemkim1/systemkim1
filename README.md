@@ -4,7 +4,7 @@
 
 **서버를 돌보고, 코드를 고치고, 같은 문제를 다시 만났을 때 펼쳐 보는 기술 블로그**
 
-[보안 공지와 버전 확인](https://systemkim1.github.io/systemkim1/security/) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [보안 점검 기록](#보안-점검-기록) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
+[실제 악용 사례 4건과 대응 절차](https://systemkim1.github.io/systemkim1/security/#priority) · [보안 공지와 버전 확인](https://systemkim1.github.io/systemkim1/security/) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [보안 점검 기록](#보안-점검-기록) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
 
 안녕하세요, **systemkim1**입니다. 서버 운영과 백업에 관심이 많고, 반복해서 확인하는 일은 Python과 GitHub Actions로 하나씩 자동화하고 있습니다.
 

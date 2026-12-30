@@ -2,6 +2,7 @@ import datetime as dt
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -44,6 +45,31 @@ def fake_fetch(url):
 
 
 class AdvisoryFeedTests(unittest.TestCase):
+    def test_only_fixed_sources(self):
+        with patch.object(feed.subprocess, "check_output") as fetch:
+            for address in ("file:///tmp/invalid", "http://example.org",
+                            feed.NVD_API + ".other?x=1", feed.KEV_SOURCE + "#x"):
+                with self.assertRaises(ValueError):
+                    feed.fetch_json(address)
+            fetch.assert_not_called()
+            fetch.return_value = b"{}302"
+            with self.assertRaises(ValueError):
+                feed.fetch_json(feed.KEV_SOURCE)
+            fetch.return_value = b"{}200"
+            self.assertEqual(feed.fetch_json(feed.NVD_API + "?startIndex=0"), {})
+            with patch.object(feed, "MAX_BYTES", 1):
+                with self.assertRaises(ValueError):
+                    feed.fetch_json(feed.KEV_SOURCE)
+
+    def test_review_links_and_filter(self):
+        page = Path("scripts/bulletin.html").read_text(encoding="utf-8")
+        for code in ["2026-161211", "2026-52728", "2020-15175", "2026-149358"]:
+            self.assertIn("CVE-" + code, page)
+        self.assertNotIn("COMMIT_ID", page)
+        fragment = feed.render(feed.collect(fake_fetch, lambda _: None, NOW))
+        self.assertIn("2026-12-30 09:00 KST", fragment)
+        self.assertIn('id="query"', fragment)
+
     def test_kev_filter(self):
         data = feed.normalize_kev(kev_data(), NOW)
         self.assertEqual(data["catalog_count"], 2)

@@ -20,7 +20,7 @@ function compare(product, value) {
 }
 if (typeof document !== "undefined") {
   const select = document.querySelector("select");
-  const input = document.querySelector("input");
+  const input = document.querySelector("#version");
   const result = document.querySelector("output");
   const articles = [...document.querySelectorAll("main article")];
   const fetched = document.querySelector("#feed-fetched");
@@ -51,3 +51,26 @@ if (typeof document !== "undefined") {
   };
 }
 if (typeof module !== "undefined") module.exports = compare;
+
+if (typeof document !== "undefined" && document.querySelector("#filter-box")) {
+  const search = document.querySelector("#query");
+  const tables = [...document.querySelectorAll("#automatic tbody")];
+  const updateResults = () => {
+    const term = search.value.trim().toLowerCase();
+    const counts = tables.map(table => {
+      let count = 0;
+      for (const row of table.rows) {
+        if (row.cells.length < 2) continue;
+        const caption = [row.cells[0], row.cells[1]].map(c => c.textContent).join(" ");
+        row.hidden = !caption.toLowerCase().includes(term);
+        if (!row.hidden) count++;
+      }
+      return count;
+    });
+    document.querySelector("#result-count").textContent =
+      `표시 중인 자료에서 KEV ${counts[0]}건 · NVD ${counts[1]}건 일치. 검색 결과만으로 안전 여부를 판단할 수 없습니다.`;
+  };
+  search.addEventListener("input", updateResults);
+  document.querySelector("#filter-box").hidden = false;
+  updateResults();
+}

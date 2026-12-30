@@ -4,10 +4,11 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import subprocess
 import time
 from html import escape
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+
 
 KEV_SOURCE = "https://raw.githubusercontent.com/cisagov/kev-data/refs/heads/develop/known_exploited_vulnerabilities.json"
 KEV_CATALOG = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
@@ -47,9 +48,21 @@ def cve_id(value: object) -> str:
 
 
 def fetch_json(url: str) -> dict:
-    request = Request(url, headers={"User-Agent": "systemkim1-public-advisory/1.0", "Accept": "application/json"})
-    with urlopen(request, timeout=25) as response:
-        raw = response.read(MAX_BYTES + 1)
+    # Only the build runner contacts upstream. Reject redirects, alternate hosts and schemes.
+    if url != KEV_SOURCE and not url.startswith(NVD_API + "?"):
+        raise ValueError("unexpected advisory source")
+    if not url.isascii() or not url.isprintable() or " " in url or "#" in url:
+        raise ValueError("invalid advisory URL")
+    response = subprocess.check_output([
+        "curl", "--disable", "--proto", "=https", "--silent", "--show-error", "--fail",
+        "--retry", "2", "--retry-delay", "8", "--max-time", "35",
+        "--max-filesize", str(MAX_BYTES), "--globoff", "--write-out", "%{http_code}",
+        "--header", "Accept: application/json", "--user-agent", "systemkim1-public-advisory/1.1",
+        "--", url,
+    ], timeout=130)
+    if not response.endswith(b"200"):
+        raise ValueError("upstream did not return HTTP 200")
+    raw = response[:-3]
     if len(raw) > MAX_BYTES:
         raise ValueError("source response too large")
     data = json.loads(raw)
@@ -63,7 +76,7 @@ def normalize_kev(data: dict, now: dt.datetime) -> dict:
     if not isinstance(rows, list) or not rows or data["count"] != len(rows):
         raise ValueError("incomplete KEV catalog")
     release = timestamp(data["dateReleased"])
-    cutoff = (now.date() - dt.timedelta(days=30)).isoformat()
+    cutoff = (now.date() - dt.timedelta(days=29)).isoformat()
     seen = set()
     recent = []
     for row in rows:
@@ -152,6 +165,8 @@ def render(data: dict | None) -> str:
     if data is None:
         return '<p>자동 공지 데이터는 공식 출처 수집이 완료된 배포에서 표시됩니다.</p>'
     kev, nvd = data["kev"], data["nvd"]
+    local_time = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00")).astimezone(
+        dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
     def link(identifier: str) -> str:
         return f'<a href="https://nvd.nist.gov/vuln/detail/{escape(identifier)}">{escape(identifier)}</a>'
     kev_rows = "".join(
@@ -163,10 +178,14 @@ def render(data: dict | None) -> str:
         f'<td>{escape(r["published_at"])}</td><td>{escape(r["modified_at"])}</td><td>{escape(r["status"])}</td></tr>'
         for r in nvd["items"])
     return f"""
-    <p><b>마지막 성공 수집 (UTC):</b> <time id="feed-fetched" datetime="{escape(data['fetched_at'])}">{escape(data['fetched_at'])}</time>
+    <p><b>마지막 수집 {local_time} KST</b> · UTC <time id="feed-fetched" datetime="{escape(data['fetched_at'])}">{escape(data['fetched_at'])}</time>
     <br><b id="feed-freshness">12시간 이상 지난 데이터는 갱신 지연 여부를 확인하세요.</b></p>
     <p>갱신은 예약 실행으로 이루어지며, 수집 오류 시 마지막 성공 페이지가 유지됩니다.
     자동 검색 결과는 실제 설치 또는 영향 여부를 확인한 결과가 아닙니다.</p>
+    <div id="filter-box" hidden>
+    <label for="query">아래 두 표에서 CVE 번호·제품·제조사 또는 검색어 찾기</label>
+    <input id="query" type="search" maxlength="100" placeholder="예시 GLPI, Webmin, CVE-2026-161211" autocomplete="off">
+    <p id="result-count" role="status"></p></div>
     <h3>CISA KEV · 실제 악용 확인 목록</h3>
     <p>공식 카탈로그 갱신 시각 (UTC): {escape(kev['released_at'])} · 전체 {kev['catalog_count']}건 ·
     최근 30일 등록 {kev['recent_count']}건 (최신 최대 30건 표시).

@@ -25,3 +25,11 @@ python -m app.bulletins --refresh
 - https://github.com/cisagov/kev-data
 - https://nvd.nist.gov/developers/vulnerabilities
 - https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+
+## 2026-12-30 대응 자료
+
+[실제 악용 사례와 조치 순서](https://systemkim1.github.io/systemkim1/security/#priority)에는 CISA가 12월 29일 등록한 Nu Html Checker, GLPI GenericObject, GLPI, CAREL boss 4건을 수동 검토한 결과를 실었다. 검토한 날짜와 자동 수집 날짜는 별개다. 사이트의 버전 비교 기능은 기존의 네 제품에만 적용한다.
+
+[자동 수집 표 검색](https://systemkim1.github.io/systemkim1/security/#automatic)은 화면에 제공한 행에서만 동작한다. 검색어를 외부로 전송하지 않는다. 검색 결과가 없더라도 설치 목록과 제조사 공지를 별도로 대조한다.
+
+빌드 시 curl이 필요하다. 지정된 KEV 미러와 NVD API만 HTTPS로 조회하며, 리디렉션·과대 응답·불완전한 자료는 배포하지 않는다. 공개 범위는 site 디렉터리로 한정한다.
