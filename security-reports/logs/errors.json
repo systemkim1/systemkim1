@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:46:14Z",
+  "generated_at": "2026-12-30T00:56:07Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2257 bytes",
+      "detail": "2262 bytes",
       "guide": ""
     },
     {
@@ -36,14 +36,14 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "4932 bytes",
+      "detail": "6756 bytes",
       "guide": ""
     },
     {
       "feature": "Semgrep SARIF",
       "file": "security-reports/sarif/semgrep.sarif",
       "status": "OK",
-      "detail": "2117285 bytes",
+      "detail": "2118020 bytes",
       "guide": ""
     },
     {
@@ -64,21 +64,21 @@
       "feature": "CISA KEV",
       "file": "security-reports/advisories/cisa_kev_latest.json",
       "status": "OK",
-      "detail": "14926 bytes",
+      "detail": "19021 bytes",
       "guide": ""
     },
     {
       "feature": "Aggregator JSON",
       "file": "security-reports/summary/all-vulnerabilities.json",
       "status": "OK",
-      "detail": "11391 bytes",
+      "detail": "12277 bytes",
       "guide": ""
     },
     {
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "143 bytes",
+      "detail": "1011 bytes",
       "guide": ""
     },
     {
@@ -106,14 +106,14 @@
       "feature": "SHA-256 Checksums",
       "file": "lockfiles/checksums.sha256",
       "status": "OK",
-      "detail": "6080 bytes",
+      "detail": "6279 bytes",
       "guide": ""
     },
     {
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "16015 bytes",
+      "detail": "16352 bytes",
       "guide": ""
     },
     {
