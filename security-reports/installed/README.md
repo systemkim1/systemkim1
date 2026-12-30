@@ -1,6 +1,6 @@
 # 설치 패키지 검사
 
-대상 커밋 `af6c5f7842bfa9891bed5ffb1ea22d3bbdedb418`
+대상 커밋 `18696cb8b256d546471acae6fc1ff8e6a1fcf852`
 
 - Python 배포 패키지 23개 중 Trivy 확인 23개
 - Conda 설치 기록 43개 (Python 배포 패키지와 일부 중복)

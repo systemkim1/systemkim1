@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2c73e-bcdf-7706-874e-07d0bbd10031",
-  "CreatedAt": "2026-12-30T13:58:27.295461101Z",
-  "ArtifactID": "sha256:da6b3d579085e02405802465aeb46553c784e785e04a8bbe2d33132f207dacbc",
+  "ReportID": "01a2c74f-04e5-740e-b0bc-3d5170b9f1a3",
+  "CreatedAt": "2026-12-30T14:16:14.309266881Z",
+  "ArtifactID": "sha256:21ca7296133c931f5e52736495172b54d921f54915c7079cc4d00331fc49596f",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "af6c5f7842bfa9891bed5ffb1ea22d3bbdedb418",
-    "CommitMsg": "Publish Korean remediation guidance for four exploited CVEs, filter advisories and restrict HTTPS feed retrieval",
+    "Commit": "18696cb8b256d546471acae6fc1ff8e6a1fcf852",
+    "CommitMsg": "Restrict CI to public standard runners, remove redundant storage, harden dashboard and check full KEV catalog",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },

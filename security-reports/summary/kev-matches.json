@@ -1,0 +1,9 @@
+{
+  "status": "no_match",
+  "commit": "18696cb8b256d546471acae6fc1ff8e6a1fcf852",
+  "catalog_version": "2026.12.29",
+  "catalog_count": 1874,
+  "unique_cves": 22,
+  "matched_count": 0,
+  "matches": []
+}

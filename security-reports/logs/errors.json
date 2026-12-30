@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:59:21Z",
+  "generated_at": "2026-12-30T14:17:01Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2297 bytes",
+      "detail": "2294 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "5034 bytes",
+      "detail": "5389 bytes",
       "guide": ""
     },
     {
@@ -78,7 +78,7 @@
       "feature": "Snapshot Diff",
       "file": "security-reports/summary/diff.json",
       "status": "OK",
-      "detail": "1011 bytes",
+      "detail": "143 bytes",
       "guide": ""
     },
     {
@@ -106,14 +106,14 @@
       "feature": "SHA-256 Checksums",
       "file": "lockfiles/checksums.sha256",
       "status": "OK",
-      "detail": "6279 bytes",
+      "detail": "6810 bytes",
       "guide": ""
     },
     {
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "16353 bytes",
+      "detail": "17222 bytes",
       "guide": ""
     },
     {
@@ -127,7 +127,7 @@
       "feature": "GitHub Actions Lockfile",
       "file": ".github/workflows/actions.lock",
       "status": "OK",
-      "detail": "3774 bytes",
+      "detail": "3697 bytes",
       "guide": ""
     }
   ]
