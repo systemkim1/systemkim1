@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   build-linux:
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

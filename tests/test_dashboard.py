@@ -13,8 +13,16 @@ def test_dashboard(tmp_path, monkeypatch):
             base = f"http://127.0.0.1:{httpd.server_port}"
             with urlopen(base + "/api/health", timeout=5) as r:
                 assert json.load(r)["status"] == "ok"
+                assert r.headers["Cache-Control"] == "no-store"
+                assert r.headers["X-Content-Type-Options"] == "nosniff"
+                assert "Python" not in r.headers["Server"]
+            with urlopen(base + "/api/kev-matches", timeout=5) as r:
+                assert json.load(r)["status"] == "unavailable"
             with urlopen(base + "/", timeout=5) as r:
-                assert r.status == 200 and b"<html" in r.read().lower()
+                body = r.read()
+                assert r.status == 200 and b"<html" in body.lower()
+                assert b"UNKNOWN" in body and b"PASS" not in body
+                assert "frame-ancestors 'none'" in r.headers["Content-Security-Policy"]
         finally:
             httpd.shutdown()
             thread.join(timeout=5)

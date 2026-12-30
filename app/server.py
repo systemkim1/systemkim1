@@ -19,18 +19,25 @@ def read_json(path: Path, default: dict) -> dict:
         return default
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        return {"error": str(exc)}
+    except (ValueError, OSError):
+        return {"error": "report_unavailable"}
+
+
+def report_count(value):
+    return value if type(value) is int and value >= 0 else "N/A"
 
 
 def render_dashboard() -> bytes:
     meta = read_json(REPORT_DIR / "summary/metadata.json", {})
-    policy = read_json(REPORT_DIR / "summary/policy.json", {"overall_passed": True, "checks": []})
-    diff = read_json(REPORT_DIR / "summary/diff.json", {"new_count": 0, "resolved_count": 0})
+    policy = read_json(REPORT_DIR / "summary/policy.json", {})
+    diff = read_json(REPORT_DIR / "summary/diff.json", {})
     adv = read_json(REPORT_DIR / "advisories/cisa_kev_latest.json", {})
+    verdict = "UNKNOWN"
+    if isinstance(policy.get("overall_passed"), bool):
+        verdict = "PASS" if policy["overall_passed"] else "WARN"
     sc = meta.get("severity_counts") or {}
     rows = "".join(
-        f"<tr><td>{html.escape(k)}</td><td style='text-align:right;font-weight:bold'>{int(sc.get(k, 0))}</td></tr>"
+        f"<tr><td>{html.escape(k)}</td><td style='text-align:right;font-weight:bold'>{report_count(sc.get(k))}</td></tr>"
         for k in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "NEGLIGIBLE", "INFO", "UNKNOWN")
     )
     body = f"""<!doctype html>
@@ -51,17 +58,18 @@ def render_dashboard() -> bytes:
   <div class="card">
     <p><strong>Repository:</strong> {html.escape(str(meta.get("repository", "N/A")))} |
        <strong>Updated:</strong> {html.escape(str(meta.get("generated_at", "N/A")))} |
-       <strong>Policy:</strong> {"PASS" if policy.get("overall_passed") else "WARN"}</p>
-    <p><strong>Diff:</strong> +{int(diff.get("new_count", 0))} new / -{int(diff.get("resolved_count", 0))} resolved |
+       <strong>Policy:</strong> {verdict}</p>
+    <p><strong>Diff:</strong> +{report_count(diff.get("new_count"))} new / -{report_count(diff.get("resolved_count"))} resolved |
        <strong>CISA KEV:</strong> {html.escape(str(adv.get("catalogVersion", "N/A")))} ({html.escape(str(adv.get("count", 0)))} total)</p>
   </div>
   <div class="card">
-    <h2>Severity Summary (Total: {int(meta.get("total_findings", 0))})</h2>
+    <h2>Severity Summary (Total: {report_count(meta.get("total_findings"))})</h2>
     <table><thead><tr><th>Severity</th><th style="text-align:right">Count</th></tr></thead><tbody>{rows}</tbody></table>
   </div>
   <div class="card">
     <h2>JSON API Endpoints</h2>
     <ul>
+      <li><a href="/api/kev-matches">CISA KEV 대조 결과</a></li>
       <li><a href="/api/health">/api/health</a></li>
       <li><a href="/api/summary">/api/summary</a></li>
       <li><a href="/api/findings">/api/findings</a></li>
@@ -78,6 +86,19 @@ def render_dashboard() -> bytes:
 
 
 class Handler(BaseHTTPRequestHandler):
+    server_version = "SecurityDashboard"
+    sys_version = ""
+    timeout = 10
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        super().end_headers()
+
     def _send_json(self, payload: dict, status: int = 200) -> None:
         raw = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
         self.send_response(status)
@@ -89,6 +110,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         routes = {
             "/api/bulletins": payload,
+            "/api/kev-matches": lambda: read_json(REPORT_DIR / "summary/kev-matches.json", {"status": "unavailable"}),
             "/api/health": lambda: {"status": "ok"},
             "/api/summary": lambda: read_json(REPORT_DIR / "summary/metadata.json", {}),
             "/api/findings": lambda: read_json(REPORT_DIR / "summary/all-vulnerabilities.json", {"findings": []}),
@@ -127,11 +149,12 @@ def dashboard_policy(event: str, args: tuple) -> None:
 def main() -> int:
     import sys
     sys.addaudithook(dashboard_policy)
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    host = os.environ.get("DASHBOARD_BIND", "127.0.0.1")
+    server = ThreadingHTTPServer((host, PORT), Handler)
     if sys.platform == "linux" or os.environ.get("DASHBOARD_SECCOMP") == "1":
         from app.runtime_guard import restrict_server
         restrict_server()
-    print(f"[OK] Security Dashboard listening on http://0.0.0.0:{PORT}")
+    print(f"[OK] Security Dashboard listening on http://{host}:{PORT}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

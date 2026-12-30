@@ -53,8 +53,10 @@ env:
 jobs:
   security-scan:
     name: Security Scan, App, Conda & Container
+    timeout-minutes: 50
     outputs:
       published: ${{ steps.publish.outputs.head }}
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
 
     steps:
@@ -71,6 +73,7 @@ jobs:
           rm -f "$RAW_DIR"/{trivy,semgrep,gitleaks}.json "$SARIF_DIR"/{trivy,semgrep,gitleaks}.sarif
           rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks,review}.json "$REPORT_DIR/installed/review.md" "$REPORT_DIR/installed/README.md"
           rm -f "$SUMMARY_DIR"/{metadata,all-vulnerabilities,policy}.json "$ADVISORY_DIR/cisa_kev_latest.json"
+          rm -f "$SUMMARY_DIR"/{kev-matches.json,KEV_MATCHES.md}
           rm -f "$SBOM_DIR"/{sbom-cyclonedx,sbom-spdx}.json
           for d in "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR" "$LOG_DIR"; do
             touch "$d/.gitkeep"
@@ -81,6 +84,7 @@ jobs:
           set -euo pipefail
           for f in scripts/*.sh conda/*.sh; do bash -n "$f"; done
           python3 -m compileall -q scripts conda
+          python3 -m unittest discover -s tests -p test_free_workflows.py
 
       - name: 4. Verify application and container sources
         run: |
@@ -108,7 +112,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with:
-          cache: true
+          cache: false
 
       - name: Audit installed Python and native Conda packages
         if: ${{ !cancelled() }}
@@ -176,7 +180,7 @@ jobs:
 
       - name: 11. Fetch CISA KEV external advisories
         if: ${{ !cancelled() }}
-        run: python "$SCRIPT_DIR/fetch_external_advisories.py" --out-dir "$ADVISORY_DIR" --recent-days 7
+        run: python "$SCRIPT_DIR/fetch_external_advisories.py" --out-dir "$ADVISORY_DIR" --recent-days 7 --index "$RUNNER_TEMP/kev-ids.json"
 
       - name: 12. Aggregate vulnerability data, diff & policy gate
         if: ${{ !cancelled() }}
@@ -201,6 +205,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" --ref="$GITHUB_REF_NAME" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             $FAIL_FLAG
+          python scripts/kev_matches.py "$RUNNER_TEMP/kev-ids.json" "$SUMMARY_DIR" "$GITHUB_SHA"
           python "$SCRIPT_DIR/compare_snapshots.py" --archive-dir "$ARCHIVE_DIR" --summary-dir "$SUMMARY_DIR"
           python "$SCRIPT_DIR/check_secrets_policy.py" --summary-dir "$SUMMARY_DIR" --max-critical 0 --max-high "$MAX_HIGH"
 
@@ -231,7 +236,7 @@ jobs:
       - name: 15. Append full summaries to GitHub Actions Step Summary
         if: ${{ !cancelled() }}
         run: |
-          for f in "$REPORT_DIR/installed/README.md" "$REPORT_DIR/installed/review.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
+          for f in "$SUMMARY_DIR/KEV_MATCHES.md" "$REPORT_DIR/installed/README.md" "$REPORT_DIR/installed/review.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
             if [ -f "$f" ]; then
               cat "$f" >> "$GITHUB_STEP_SUMMARY"
               echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -258,17 +263,6 @@ jobs:
         with:
           sarif_file: security-reports/sarif/gitleaks.sarif
           category: gitleaks
-
-      - name: 19. Upload validated reports, lockfiles and built Python package
-        if: success()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: security-suite-${{ github.run_number }}
-          path: |
-            security-reports/
-            lockfiles/
-            dist/
-          retention-days: 90
 
       - name: 20. Publish reports and lockfiles only
         id: publish
@@ -309,7 +303,7 @@ jobs:
   sync-lock:
     name: Check and sync the verified Actions lockfile
     needs: security-scan
-    if: github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.security-scan.outputs.published != ''
+    if: github.event.repository.visibility == 'public' && github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.security-scan.outputs.published != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -362,7 +356,7 @@ jobs:
   patch-mail:
     name: Record patch outcome for Gmail
     needs: [security-scan, sync-lock]
-    if: always() && github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event.repository.visibility == 'public' && always() && github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

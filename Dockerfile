@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libseccomp2 \
     && chmod 640 /usr/local/lib/python3.15/ssl.py /usr/local/lib/python3.15/http/client.py \
     && chmod 600 /usr/local/lib/python*/lib-dynload/_sqlite3*.so
 
-ENV DASHBOARD_SECCOMP=1
+ENV DASHBOARD_SECCOMP=1 DASHBOARD_BIND=0.0.0.0
 USER appuser
 RUN python -c "from app.runtime_guard import restrict_server; restrict_server()"
 EXPOSE 8080
