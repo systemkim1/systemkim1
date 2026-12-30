@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2c69a-fabf-7e5a-8f47-74aa02a46fcb",
-  "CreatedAt": "2026-12-30T10:59:35.231941381Z",
-  "ArtifactID": "sha256:d2f762e732174385ec189189fa2a0b2005774c4f55dc3e72322b30bb3e646e63",
+  "ReportID": "01a2c73e-bcdf-7706-874e-07d0bbd10031",
+  "CreatedAt": "2026-12-30T13:58:27.295461101Z",
+  "ArtifactID": "sha256:da6b3d579085e02405802465aeb46553c784e785e04a8bbe2d33132f207dacbc",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "d0b86b43683b1265e78b016d065630cbd428abc3",
-    "CommitMsg": "chore(security): record verified package builds, lockfiles and reports [skip ci]",
-    "Author": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e",
-    "Committer": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e"
+    "Commit": "af6c5f7842bfa9891bed5ffb1ea22d3bbdedb418",
+    "CommitMsg": "Publish Korean remediation guidance for four exploited CVEs, filter advisories and restrict HTTPS feed retrieval",
+    "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {

@@ -1,8 +1,22 @@
 {
-  "previous": "2026-12-30_005539",
-  "current": "2026-12-30_110001",
+  "previous": "2026-12-30_110001",
+  "current": "2026-12-30_135853",
   "new_count": 0,
-  "resolved_count": 0,
+  "resolved_count": 1,
   "new": [],
-  "resolved": []
+  "resolved": [
+    {
+      "tool": "semgrep",
+      "id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "severity": "MEDIUM",
+      "title": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read ar",
+      "target": "app/advisory_feed.py",
+      "package": "",
+      "installed_version": "",
+      "fixed_version": "",
+      "line": "51",
+      "url": "https://cwe.mitre.org/data/definitions/939.html",
+      "description": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead."
+    }
+  ]
 }
