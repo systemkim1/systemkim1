@@ -22,6 +22,7 @@ jobs:
           python -m pip install .
           python -m pip check
           node tests/versions.cjs
+          python -m unittest discover -s tests -p test_advisory_feed.py
           python -m app.bulletins
       - name: Verify installed service against public catalog
         run: |

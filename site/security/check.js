@@ -22,7 +22,15 @@ if (typeof document !== "undefined") {
   const select = document.querySelector("select");
   const input = document.querySelector("input");
   const result = document.querySelector("output");
-  const articles = [...document.querySelectorAll("article")];
+  const articles = [...document.querySelectorAll("main article")];
+  const fetched = document.querySelector("#feed-fetched");
+  const freshness = document.querySelector("#feed-freshness");
+  if (fetched && freshness) {
+    const age = Date.now() - Date.parse(fetched.dateTime);
+    freshness.textContent = Number.isFinite(age) && age >= 0 && age < 12 * 3600 * 1000
+      ? "최근 12시간 이내 성공 수집 · 원본 공지의 날짜는 별도 표시"
+      : "갱신 지연 또는 시각 확인 필요 · 공식 출처를 직접 확인하세요.";
+  }
   for (const a of articles) select.add(new Option(a.querySelector("h2").textContent, a.id));
   const messages = {
     met: "이 공지의 수정 버전 기준을 충족합니다. 다른 취약점과 적용 설정은 별도로 확인하세요.",

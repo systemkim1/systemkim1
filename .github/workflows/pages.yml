@@ -9,8 +9,12 @@ on:
       - 'app/**'
       - 'scripts/bulletin.html'
       - 'tests/versions.cjs'
+      - 'tests/test_advisory_feed.py'
       - 'pyproject.toml'
   workflow_dispatch:
+  schedule:
+    # KST 03:17, 09:17, 15:17, 21:17 (best-effort)
+    - cron: "17 */6 * * *"
 permissions:
   contents: read
 concurrency:
@@ -22,6 +26,7 @@ jobs:
   build:
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -29,7 +34,8 @@ jobs:
       - name: Validate the public files and package only the blog
         run: |
           set -eu
-          python3 -m app.bulletins
+          python3 -m app.bulletins --refresh
+          test -s site/security/latest.json
           test -s site/security/index.html
           test -s site/security/index.json
           test -s site/index.html

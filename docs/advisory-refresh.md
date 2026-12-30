@@ -1,0 +1,27 @@
+# 공개 보안 공지 자동 갱신
+
+기존 GitHub Pages의 `/security/` 페이지와 설치 버전 비교 기능을 그대로 사용한다.
+`Publish blog` 워크플로가 main 변경, 수동 실행, 6시간 간격의 예약 실행(한국 시간 03:17, 09:17, 15:17, 21:17 예정)에서 공식 자료를 수집하고 동일한 Pages 사이트를 배포한다.
+GitHub 예약 실행은 지연될 수 있으며, 공개 저장소는 60일 동안 활동이 없으면 예약 실행이 자동 비활성화될 수 있다.
+
+- CISA 공식 KEV 미러: 전체 카탈로그 검증, 최근 30일 등록 건수와 최신 최대 30건을 표시한다. 확인된 악용 목록이며 개별 시스템의 침해를 의미하지 않는다.
+- NIST NVD CVE API: 최근 90일 수정 기록에서 PaperCut, mailcow, SOGo, MongoDB Ops Manager, Webmin 키워드 검색 결과를 수집한다. 해당 검색어와 일치한 CVE이며 실제 영향 제품이나 수정 버전 판정은 아니다. 중복 제거 후 최대 50건을 표시한다.
+- 날짜: 각 출처의 공개·수정·등록 시각과 실제 마지막 성공 수집 시각을 구분한다. 12시간 이상 지난 수집 결과에는 지연 안내가 나타난다.
+- 수동 검토 공지와 기존 버전 비교 규칙은 별도 기준일을 유지한다. 자동 자료가 그 규칙을 덮어쓰거나 최신 수정 버전을 임의로 결정하지 않는다.
+- `security/latest.json`은 자동 수집 결과이고, 기존 `security/index.json`은 수동 검토 제품 공지이다.
+
+수집·스키마 검증·테스트 중 하나라도 실패하면 불완전한 배포를 하지 않는다. 현재 공개 사이트의 마지막 성공 버전은 유지된다.
+일반 GitHub-hosted Ubuntu 러너, 기존 Pages 배포 아티팩트(1일 보존), 무료 공개 데이터만 사용한다. AI API, API 키, 유료 서버, 메일 전송, 실제 제품 설치나 취약점 스캔은 없다.
+
+## 확인
+
+```sh
+python -m unittest discover -s tests -p test_advisory_feed.py
+node tests/versions.cjs
+python -m app.bulletins --refresh
+```
+
+공식 참고:
+- https://github.com/cisagov/kev-data
+- https://nvd.nist.gov/developers/vulnerabilities
+- https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule

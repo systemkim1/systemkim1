@@ -34,7 +34,8 @@ def payload():
     return {"date": DATE, "products": PRODUCTS}
 
 
-def publish():
+def publish(automatic=None):
+    from app.advisory_feed import render
     target = Path("site/security")
     layout = Path("scripts/bulletin.html").read_text(encoding="utf-8")
     articles = []
@@ -47,9 +48,20 @@ def publish():
         {f'<ul>{issues}</ul>' if issues else '<p>제조사 공지에 CVE 번호 미표기</p>'}
         <p class="action">{escape(p['action'])}</p>
         <a href="{escape(p['source'])}">공식 공지 보기 ↗</a></article>""")
-    (target / "index.html").write_text(layout.replace("@DATE@", DATE).replace("@ITEMS@", "\n".join(articles)), encoding="utf-8")
+    page = layout.replace("@DATE@", DATE).replace("@ITEMS@", "\n".join(articles)).replace("@FEED@", render(automatic))
+    (target / "index.html").write_text(page, encoding="utf-8")
+    if automatic is not None:
+        (target / "latest.json").write_text(json.dumps(automatic, ensure_ascii=False, indent=2), encoding="utf-8")
     (target / "index.json").write_text(json.dumps(payload(), ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    publish()
+    import argparse
+    parser = argparse.ArgumentParser(description="Build public security notices")
+    parser.add_argument("--refresh", action="store_true", help="collect official public feeds before publishing")
+    args = parser.parse_args()
+    if args.refresh:
+        from app.advisory_feed import collect
+        publish(collect())
+    else:
+        publish()
