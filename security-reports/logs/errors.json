@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:17:01Z",
+  "generated_at": "2026-12-31T11:20:19Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2294 bytes",
+      "detail": "2299 bytes",
       "guide": ""
     },
     {
@@ -64,7 +64,7 @@
       "feature": "CISA KEV",
       "file": "security-reports/advisories/cisa_kev_latest.json",
       "status": "OK",
-      "detail": "19021 bytes",
+      "detail": "25606 bytes",
       "guide": ""
     },
     {
