@@ -215,5 +215,33 @@
     "result": "cancelled",
     "time": "2027-01-01T13:48:31Z",
     "main": true
+  },
+  {
+    "key": "53147333959-1",
+    "kind": "other",
+    "result": "cancelled",
+    "time": "2027-01-01T13:48:40Z",
+    "main": true
+  },
+  {
+    "key": "53147249807-1",
+    "kind": "codeql",
+    "result": "success",
+    "time": "2027-01-01T13:48:41Z",
+    "main": true
+  },
+  {
+    "key": "53147244967-1",
+    "kind": "codeql",
+    "result": "success",
+    "time": "2027-01-01T13:48:44Z",
+    "main": false
+  },
+  {
+    "key": "53147355231-1",
+    "kind": "other",
+    "result": "cancelled",
+    "time": "2027-01-01T13:48:47Z",
+    "main": true
   }
 ]
