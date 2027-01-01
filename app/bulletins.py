@@ -3,14 +3,17 @@ from html import escape
 import json
 from pathlib import Path
 
-DATE = "2026-12-29"
+DATE = "2027-01-01"
 PRODUCTS = [
     dict(key="paper", name="PaperCut NG / MF", category="인쇄 관리", attacks=True,
          impact="인터넷에 공개된 서버에 대한 표적 공격이 보고됐습니다. 여러 취약점을 조합하면 원격으로 코드를 실행할 수 있습니다.",
-         issues={"CVE-2026-160619": "MF · Java 역직렬화로 인한 원격 코드 실행 (9.2)",
+         issues={"CVE-2026-160619": "MF · Java 역직렬화로 인한 원격 코드 실행 (9.2, KEV 2026-12-30)",
                  "CVE-2026-160620": "NG/MF · 유니코드 처리 오류로 인한 권한 상승 (9.2)",
                  "CVE-2026-160621": "MF · 카드 번호 변환 스크립트 제한 미흡 (7.5)",
-                 "CVE-2026-160617": "MF · 민감한 설정 노출 (7.1)"},
+                 "CVE-2026-160617": "MF · 민감한 설정 노출 (7.1)",
+                 "CVE-2026-94182": "NG/MF · Release Station XML-RPC 취약한 인증 (KEV 2026-12-30)",
+                 "CVE-2026-160618": "MF · 외부 파일명·경로 제어 (KEV 2026-12-30)",
+                 "CVE-2026-160616": "NG/MF · 외부 API 접근 제어 세분화 미흡 (KEV 2026-12-30)"},
          action="26.x는 26.0.8, 25.x는 25.0.15 이상으로 올리세요. 24.x 이하는 26.0.8 이상으로 이전하세요. 관리 화면의 외부 접근과 비정상 계정을 확인하세요.",
          source="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"),
     dict(key="mail", name="mailcow / SOGo", category="메일 서버", attacks=True,

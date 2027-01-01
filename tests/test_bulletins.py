@@ -7,7 +7,7 @@ def test_public_catalog(tmp_path, monkeypatch):
     data = payload()
     assert {p["key"] for p in data["products"]} == {"paper", "mongo", "mail", "webmin"}
     ids = [key for p in data["products"] for key in p["issues"]]
-    assert len(set(ids)) == len(ids) == 6
+    assert len(set(ids)) == len(ids) == 9
     layout = Path("scripts/bulletin.html").read_bytes()
     monkeypatch.chdir(tmp_path)
     Path("site/security").mkdir(parents=True)
