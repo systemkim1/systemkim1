@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d078-c287-725b-aad6-1abe6e8115c7",
-  "CreatedAt": "2027-01-01T08:58:24.775155758Z",
-  "ArtifactID": "sha256:92fc13f92bddc722362dfe15e41e00d84d91f528f87c5c9988a6977bf224b53c",
+  "ReportID": "01a2d102-0b7c-724c-a526-7b142a15a3e2",
+  "CreatedAt": "2027-01-01T11:28:21.884151613Z",
+  "ArtifactID": "sha256:e271fa5a86ce27c8bc2d7a329fe4677bee36d2f839f51c9960fcf74eff9cca4e",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "816c86f364241e6639cb47bac22eb501e745b7e6",
-    "CommitMsg": "docs: list public openings",
+    "Commit": "442543a322c800b34a9552d21bd10cb64dec3138",
+    "CommitMsg": "docs: add 13 verified JobKorea security and infrastructure openings and profile links [skip ci]",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
-    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {
