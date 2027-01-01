@@ -1,11 +1,12 @@
 # Workflow Batch Migration Report
 
-- **Generated (UTC)**: `2027-01-01T08:22:13Z`
-- **Scanned**: **7** | **Modified**: **0** | **Warnings**: **0**
+- **Generated (UTC)**: `2027-01-01T13:35:31Z`
+- **Scanned**: **8** | **Modified**: **0** | **Warnings**: **0**
 - **Backup Dir**: `none`
 
 | File | Status | Changes | Warnings |
 | --- | --- | ---: | ---: |
+| `.github/workflows/anti-hacking-guard.yaml` | OK | 0 | 0 |
 | `.github/workflows/bulletin-service.yml` | OK | 0 | 0 |
 | `.github/workflows/codeql.yml` | OK | 0 | 0 |
 | `.github/workflows/mail-monitor.yml` | OK | 0 | 0 |
