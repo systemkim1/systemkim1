@@ -1,0 +1,56 @@
+name: Gmail status monitor
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mail-monitor.yml', 'scripts/mail_monitor.py']
+  workflow_run:
+    workflows: ['CodeQL Advanced', 'Python application', 'Python Package using Conda', 'Publish blog', 'Security Scan, App, Conda & Container Suite (All-in-One)']
+    types: [completed]
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: gmail-outcomes
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event.repository.visibility == 'public' && github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Never check out the triggering PR or run code from artifacts.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+      - name: Collect run identifiers and status only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          ref=refs/heads/actions-notifications
+          parents=()
+          if git ls-remote --exit-code origin "$ref" > /dev/null; then
+            git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:events.json > "$tmp/events.json"
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+          else
+            test "$?" -eq 2
+            echo '[]' > "$tmp/events.json"
+          fi
+          since=$(date -u -d '2 days ago' +%FT%TZ)
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100&created=%3E%3D$since" > "$tmp/runs.json"
+          python3 -I scripts/mail_monitor.py "$tmp"
+          blob=$(git hash-object -w "$tmp/events.json")
+          tree=$(printf '100644 blob %s\tevents.json\n' "$blob" | git mktree)
+          if (( ${#parents[@]} )) && [[ "$tree" == "$(git rev-parse 'FETCH_HEAD^{tree}')" ]]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Actions outcome index [skip ci]")
+          git push origin "$commit:$ref"

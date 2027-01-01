@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": ".",
-  "documentNamespace": "http://trivy.dev/repository/.-12840f71-a1cf-433e-af3d-e4cbd9b382c9",
+  "documentNamespace": "http://trivy.dev/repository/.-8dfe0adf-0bcd-4a1f-956d-5a186e825cea",
   "creationInfo": {
     "creators": [
       "Organization: aquasecurity",
       "Tool: trivy-0.77.0"
     ],
-    "created": "2026-12-27T12:58:09Z"
+    "created": "2027-01-01T01:05:26Z"
   },
   "packages": [
     {
@@ -23,13 +23,13 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "Class: lang-pkgs"
         },
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "Type: pip"
         }
@@ -46,13 +46,13 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "Class: lang-pkgs"
         },
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "Type: conda-environment"
         }
@@ -69,13 +69,13 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "Class: lang-pkgs"
         },
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "Type: uv"
         }
@@ -102,7 +102,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: pip"
         }
@@ -110,7 +110,7 @@
     },
     {
       "name": "ca-certificates",
-      "SPDXID": "SPDXRef-Package-c577f186a4aa5e2",
+      "SPDXID": "SPDXRef-Package-f2132313e09ab34b",
       "versionInfo": "2026.11.20",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -129,7 +129,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -137,7 +137,7 @@
     },
     {
       "name": "flake8",
-      "SPDXID": "SPDXRef-Package-6fa082c85724be4c",
+      "SPDXID": "SPDXRef-Package-58bdc263c79ef971",
       "versionInfo": "7.5.0",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -156,7 +156,61 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "ld_impl_linux-64",
+      "SPDXID": "SPDXRef-Package-7f4a892586dc5122",
+      "versionInfo": "2.46.1",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/ld_impl_linux-64@2.46.1"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2027-01-01T01:05:26Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: conda-environment"
+        }
+      ]
+    },
+    {
+      "name": "libsqlite",
+      "SPDXID": "SPDXRef-Package-92f2fcbcbf66dcc2",
+      "versionInfo": "3.55.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "git+.",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: environment.yml",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:conda/libsqlite@3.55.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -164,7 +218,7 @@
     },
     {
       "name": "libzlib",
-      "SPDXID": "SPDXRef-Package-f876b140c261a53f",
+      "SPDXID": "SPDXRef-Package-a6caa92abd76cfb7",
       "versionInfo": "1.3.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -183,7 +237,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -191,7 +245,7 @@
     },
     {
       "name": "pip",
-      "SPDXID": "SPDXRef-Package-ea4b85d9052ca3ad",
+      "SPDXID": "SPDXRef-Package-5e0e412049adc238",
       "versionInfo": "26.3.1",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -210,7 +264,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -218,7 +272,7 @@
     },
     {
       "name": "pytest",
-      "SPDXID": "SPDXRef-Package-3951c73174a058af",
+      "SPDXID": "SPDXRef-Package-3093c4e421baa6bc",
       "versionInfo": "9.2.0",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -237,7 +291,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -264,7 +318,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -272,7 +326,7 @@
     },
     {
       "name": "pyyaml",
-      "SPDXID": "SPDXRef-Package-76f09c143746051b",
+      "SPDXID": "SPDXRef-Package-65e7b3bc72291cd8",
       "versionInfo": "6.0.5",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -291,7 +345,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -299,7 +353,7 @@
     },
     {
       "name": "requests",
-      "SPDXID": "SPDXRef-Package-9364a7c569ffd353",
+      "SPDXID": "SPDXRef-Package-822b0714647ecef9",
       "versionInfo": "2.34.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -318,7 +372,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -345,7 +399,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: pip"
         }
@@ -372,13 +426,13 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgID: security-dashboard-suite@1.0.0"
         },
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: uv"
         }
@@ -386,7 +440,7 @@
     },
     {
       "name": "setuptools",
-      "SPDXID": "SPDXRef-Package-147f46b23608d151",
+      "SPDXID": "SPDXRef-Package-fac88dfa2fcda0b2",
       "versionInfo": "84.2.1",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -405,7 +459,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -413,7 +467,7 @@
     },
     {
       "name": "tzdata",
-      "SPDXID": "SPDXRef-Package-5a0896d2f610fb5c",
+      "SPDXID": "SPDXRef-Package-5907d00801b38b0c",
       "versionInfo": "2026e",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -432,7 +486,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -440,7 +494,7 @@
     },
     {
       "name": "wheel",
-      "SPDXID": "SPDXRef-Package-7da7cc3d02c0537f",
+      "SPDXID": "SPDXRef-Package-3bd331ffcbd84b1f",
       "versionInfo": "0.48.0",
       "supplier": "NOASSERTION",
       "downloadLocation": "git+.",
@@ -459,7 +513,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "PkgType: conda-environment"
         }
@@ -476,7 +530,7 @@
       "annotations": [
         {
           "annotator": "Tool: trivy-0.77.0",
-          "annotationDate": "2026-12-27T12:58:09Z",
+          "annotationDate": "2027-01-01T01:05:26Z",
           "annotationType": "OTHER",
           "comment": "SchemaVersion: 2"
         }
@@ -501,7 +555,7 @@
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-147f46b23608d151",
+      "relatedSpdxElement": "SPDXRef-Package-3093c4e421baa6bc",
       "relationshipType": "CONTAINS"
     },
     {
@@ -511,47 +565,57 @@
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-3951c73174a058af",
+      "relatedSpdxElement": "SPDXRef-Package-3bd331ffcbd84b1f",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-5a0896d2f610fb5c",
+      "relatedSpdxElement": "SPDXRef-Package-58bdc263c79ef971",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-6fa082c85724be4c",
+      "relatedSpdxElement": "SPDXRef-Package-5907d00801b38b0c",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-76f09c143746051b",
+      "relatedSpdxElement": "SPDXRef-Package-5e0e412049adc238",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-7da7cc3d02c0537f",
+      "relatedSpdxElement": "SPDXRef-Package-65e7b3bc72291cd8",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-9364a7c569ffd353",
+      "relatedSpdxElement": "SPDXRef-Package-7f4a892586dc5122",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-c577f186a4aa5e2",
+      "relatedSpdxElement": "SPDXRef-Package-822b0714647ecef9",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-ea4b85d9052ca3ad",
+      "relatedSpdxElement": "SPDXRef-Package-92f2fcbcbf66dcc2",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
-      "relatedSpdxElement": "SPDXRef-Package-f876b140c261a53f",
+      "relatedSpdxElement": "SPDXRef-Package-a6caa92abd76cfb7",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-f2132313e09ab34b",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-db2ff0222c4aa66",
+      "relatedSpdxElement": "SPDXRef-Package-fac88dfa2fcda0b2",
       "relationshipType": "CONTAINS"
     },
     {

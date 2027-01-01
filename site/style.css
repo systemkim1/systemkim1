@@ -65,3 +65,4 @@ footer .wrap{flex-wrap:wrap}
 footer strong{margin-right:auto}
 @media(max-width:880px){.bar{flex-wrap:wrap;height:auto;padding:16px 0;gap:10px}nav{order:3;width:100%;justify-content:space-around;gap:10px}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:28px 4%}.hero img{width:38%}.hero p{font-size:15px}}
 @media(max-width:640px){main{padding-top:20px}.logo{font-size:17px;gap:7px}.gh{padding:6px 10px;font-size:13px}nav{font-size:14px}.hero{display:block;padding:26px 22px 10px}.hero img{display:block;width:75%;margin:12px auto 0}.hero h1{font-size:clamp(26px,7.6vw,36px)}.grid{grid-template-columns:1fr}.head{margin:32px 0 16px}.btn{padding:8px 12px;font-size:13px}.row{gap:10px}.row em{font-size:12px}.row h3{font-size:17px}.filters button{padding:6px 10px;font-size:13px}.head input{width:100%}.art{height:100px}.cardbody{padding:17px}.linkset{gap:6px}footer .wrap{gap:10px;font-size:12px}article{margin:8px auto}}
+nav{flex-wrap:wrap}

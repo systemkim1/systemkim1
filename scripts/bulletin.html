@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>서버 보안 공지 · systemkim1</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5% 64px;max-width:1120px;color:#242033;background:#fcfbf6;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#5634b1;text-underline-offset:4px}header,article div{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #cdc9c1;padding-bottom:16px}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.055em;margin:36px 0 0}h2{margin:12px 0;letter-spacing:-.04em;line-height:1.3}
+section{background:#282339;color:white;border-radius:18px;padding:24px;margin:26px 0}form{display:flex;gap:14px;align-items:end;flex-wrap:wrap}label{flex:1 1 200px}input,select,button{display:block;border:0;border-radius:8px;font:inherit;padding:10px 13px;width:100%;height:48px;margin-top:4px;background:white;color:#242033}button{width:auto;background:#dacaff;font-weight:bold;cursor:pointer}output{display:block;margin-top:14px;color:#e4dbff}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:18px}article{display:flex;flex-direction:column;padding:24px;border:1px solid #ddd9d1;border-radius:16px;background:white}article div{font-size:14px;color:#605970}strong,span{border-radius:6px;background:#eee8ff;color:#513397;padding:3px 9px}strong{background:#ffe6df;color:#9d3117}
+p,ul{margin:6px 0 16px}ul{padding-left:20px;font-size:14px}li{margin:4px 0}code{font-weight:bold}article a{margin-top:auto}.action{border-left:3px solid #8263c8;padding-left:12px}footer{margin-top:28px}small{color:#625d70}
+.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd9d1}th{background:#eee8ff}.automatic{padding:24px;margin:28px 0;border:1px solid #ddd9d1;border-radius:16px;background:white;color:#242033}.automatic h3{margin:22px 0 8px}
+#filter-box{padding:18px;background:#f0ebff;border-radius:12px}#query{border:1px solid #8174a3}#result-count{font-size:14px;margin-bottom:0}
+#priority{border-top:3px solid #5738a1;margin:26px 0;padding-top:8px}details{background:white;border:1px solid #ddd9d1;padding:14px 18px;margin:8px 0;border-radius:12px}summary{font-weight:700;cursor:pointer}summary code{color:#603bbb;margin-right:12px}details p{margin:12px 0}details[open]{border-color:#8469cf}h1{font-size:clamp(30px,6vw,48px)}
+@media(max-width:600px){.automatic{padding:14px}summary code{display:block}table{min-width:610px}}
+</style><script defer src="check.js"></script></head>
+<body><header><a href="../">← systemkim1의 잡동사니</a><small>수동 검토 공지 @DATE@ 기준</small></header>
+<h1>서버 보안 공지</h1><p>관리 중인 제품의 버전을 확인하고 제조사가 권고한 조치를 살펴보세요.</p>
+<a href="report/">저장소 점검 결과와 추이 →</a> · <a href="#automatic">자동 수집 목록 및 검색 ↓</a> · <a href="#versions">설치 버전 비교 ↓</a>
+<div id="priority">
+<h2>우선 점검할 보안 공지 4건</h2>
+<p>2026년 12월 30일 검토 · <a href="https://github.com/cisagov/kev-data/commit/3ae2a2e762fe13de836b27d75c0ad64d41dd0129">CISA 실제 악용 목록</a>에 12월 29일 등록된 사례입니다. 아래 버전은 해당 문제의 수정 기준입니다. 운영 중인 제품은 지원되는 최신 보안 버전으로 업데이트하세요.</p>
+<details open><summary><code>CVE-2026-161211</code> Nu Html Checker · 원격 코드 실행</summary>
+<p>외부 요청을 받는 검사 서비스를 확인하세요. <b>26.12.22 미만</b>이면 업데이트하고 검증 서비스의 실행 권한과 비정상 프로세스 생성 이력을 검토하세요.</p>
+<a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">제조사 공지 ↗</a></details>
+<details><summary><code>CVE-2026-52728</code> GLPI GenericObject · 코드 실행</summary>
+<p>GLPI 본체와 플러그인을 따로 확인하세요. 제조사가 명시한 영향 버전은 <b>2.14.14</b>, 수정판은 <b>2.14.15</b>입니다. 유형 수정 권한을 제한하고 승인되지 않은 파일 변경 기록을 확인하세요.</p>
+<a href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5">플러그인 공지 ↗</a></details>
+<details><summary><code>CVE-2020-15175</code> GLPI 본체 · 파일 노출</summary>
+<p><b>9.5.2 미만</b>에서 파일 보호가 해제될 수 있습니다. 업데이트와 함께 로그·세션 파일이 외부에서 접근되지 않도록 설정을 확인하고 노출이 의심되면 세션을 폐기하세요.</p>
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2020-15175">NVD 공지 ↗</a></details>
+<details><summary><code>CVE-2026-149358</code> CAREL boss · 취약한 인증 정보</summary>
+<p>boss·boss one·boss micro는 <b>서비스 팩 1.15.0</b> 이상, boss mini는 <b>1.15.0 핫픽스 20260501</b> 이상이 필요합니다. 설비 담당자와 작업 시간을 정하고 관리망 접근 제한 및 경보 설정 변경 여부를 확인하세요.</p>
+<a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory">제조사 보안 권고 PDF ↗</a></details>
+<p class="action">공통 대응 순서 · 설치 자산과 버전 확인 → 외부 접근 제한 → 로그 보존 및 백업 → 패치 → 버전과 서비스 동작 재확인. 침해가 의심되면 영향을 받은 장비를 격리하고 보안 담당자에게 알리세요.</p>
+</div>
+<section id="versions"><h2>설치 버전 확인</h2>
+<form><label>제품<select id="product"></select></label>
+<label>버전<input id="version" required maxlength="32" autocomplete="off" placeholder="예시 26.0.7"></label>
+<button>권고 버전과 비교</button></form>
+<output aria-live="polite">입력값은 이 브라우저에서만 비교합니다. 실제 설치 여부나 침해 여부는 검사하지 않습니다.</output>
+<noscript>버전 비교에는 자바스크립트가 필요합니다. 아래 공지에서 직접 확인할 수 있습니다.</noscript></section>
+<h2>수동 검토 제품 공지 (@DATE@ 기준)</h2>
+<main>@ITEMS@</main>
+<div class="automatic" id="automatic"><h2>공식 취약점 자동 수집</h2>@FEED@</div>
+<footer><a href="index.json">공지 데이터 받기 (JSON)</a><p><small>선별한 보안 공지입니다. 공격 보고 표시는 제품에 대한 보고이며 각 CVE의 악용을 뜻하지 않습니다.</small></p></footer></body></html>

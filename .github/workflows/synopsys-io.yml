@@ -9,7 +9,7 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '17 3 * * 1' # 매주 월요일 03:17 UTC (12:17 KST)
+    - cron: '17 3 * * *' # 매일 03:17 UTC (12:17 KST)
   workflow_dispatch:
     inputs:
       fail_on_critical:
@@ -33,6 +33,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  PATCH_CYCLE: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') }}
   REPORT_DIR: security-reports
   RAW_DIR: security-reports/raw
   SARIF_DIR: security-reports/sarif
@@ -52,8 +53,10 @@ env:
 jobs:
   security-scan:
     name: Security Scan, App, Conda & Container
+    timeout-minutes: 50
     outputs:
       published: ${{ steps.publish.outputs.head }}
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
 
     steps:
@@ -68,8 +71,9 @@ jobs:
           mkdir -p "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR/backups" "$LOG_DIR"
           # Never reuse a previous run's scanner inputs or SARIF on failure.
           rm -f "$RAW_DIR"/{trivy,semgrep,gitleaks}.json "$SARIF_DIR"/{trivy,semgrep,gitleaks}.sarif
-          rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks,review}.json "$REPORT_DIR/installed/review.md" "$REPORT_DIR/installed/README.md"
+          rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks,review,baseline}.json "$REPORT_DIR/installed/baseline.md" "$REPORT_DIR/installed/review.md" "$REPORT_DIR/installed/README.md"
           rm -f "$SUMMARY_DIR"/{metadata,all-vulnerabilities,policy}.json "$ADVISORY_DIR/cisa_kev_latest.json"
+          rm -f "$SUMMARY_DIR"/{kev-matches.json,KEV_MATCHES.md}
           rm -f "$SBOM_DIR"/{sbom-cyclonedx,sbom-spdx}.json
           for d in "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR" "$LOG_DIR"; do
             touch "$d/.gitkeep"
@@ -80,6 +84,7 @@ jobs:
           set -euo pipefail
           for f in scripts/*.sh conda/*.sh; do bash -n "$f"; done
           python3 -m compileall -q scripts conda
+          python3 -m unittest discover -s tests -p test_free_workflows.py
 
       - name: 4. Verify application and container sources
         run: |
@@ -92,12 +97,12 @@ jobs:
       - name: 5. Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.15.3'
+          python-version: '3.15'
 
       - name: Validate the project lock before scanning
         if: ${{ !cancelled() }}
         run: |
-          python -m pip install --disable-pip-version-check 'uv==0.13.15'
+          python -m pip install --disable-pip-version-check -r requirements-ci.txt
           check_dir="$(mktemp -d)"
           cp pyproject.toml "$LOCKFILE_DIR/uv.lock" "$check_dir/"
           uv lock --project "$check_dir" --check --offline
@@ -107,7 +112,12 @@ jobs:
         if: ${{ !cancelled() }}
         uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with:
-          cache: true
+          cache: false
+
+      - name: Audit installed Python and native Conda packages
+        if: ${{ !cancelled() }}
+        timeout-minutes: 30
+        run: bash conda/audit_linux.sh
 
       - name: Check Conda manifest secrets and configuration independently
         if: ${{ !cancelled() }}
@@ -119,31 +129,31 @@ jobs:
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/trivy-scan.log"
-          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$RAW_DIR/trivy.json" . 2>&1 | tee "$log"
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --list-all-pkgs --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format json --output "$work/trivy.json" . 2>&1 | tee "$log"
           if grep -Eiq 'failed to (parse|decode) uv lock' "$log"; then
             echo "::error::Trivy could not parse a uv lockfile"
             exit 1
           fi
-          python - <<'PY'
-          import json, os
+          python - "$work/trivy.json" <<'PY'
+          import json, sys
           from pathlib import Path
-          report = json.loads((Path(os.environ["RAW_DIR"]) / "trivy.json").read_text())
+          report = json.loads(Path(sys.argv[1]).read_text())
           for result in report.get("Results", []):
+              if result.get("Secrets"):
+                  raise SystemExit("Trivy detected credentials. Withholding raw report and blocking publication.")
               if result.get("Type") == "uv":
                   print("Trivy uv target:", result["Target"], "packages:", len(result.get("Packages", [])))
           PY
-          trivy fs --skip-files environment.yml --scanners vuln,secret,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
+          mv "$work/trivy.json" "$RAW_DIR/trivy.json"
+          trivy fs --skip-files environment.yml --scanners vuln,misconfig --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --skip-dirs "$REPORT_DIR" --format sarif --output "$SARIF_DIR/trivy.sarif" .
 
       - name: 8. Trivy SBOM Generation (CycloneDX & SPDX)
         if: ${{ !cancelled() }}
         run: |
           trivy fs --skip-dirs "$REPORT_DIR" --format cyclonedx --output "$SBOM_DIR/sbom-cyclonedx.json" .
           trivy fs --skip-dirs "$REPORT_DIR" --format spdx-json --output "$SBOM_DIR/sbom-spdx.json" .
-
-      - name: Audit installed Python and native Conda packages
-        if: ${{ !cancelled() }}
-        timeout-minutes: 15
-        run: bash conda/audit_linux.sh
 
       - name: 9. Run isolated Semgrep OSS engine
         if: ${{ !cancelled() }}
@@ -160,16 +170,17 @@ jobs:
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $work/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf "$work/gitleaks.tar.gz" -C "$work" gitleaks
           for fmt in json sarif; do
-            dest="$RAW_DIR"
-            if [ "$fmt" = sarif ]; then dest="$SARIF_DIR"; fi
+            dest="$work"
             "$work/gitleaks" detect --source . --no-banner --redact --exit-code 0 --report-format "$fmt" --report-path "$dest/gitleaks.$fmt"
             test -s "$dest/gitleaks.$fmt"
           done
-          python -c 'import json,sys; assert json.load(open(sys.argv[1])) == [], "Gitleaks reported findings"' "$RAW_DIR/gitleaks.json"
+          python -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])) == [] else 1)' "$work/gitleaks.json"
+          mv "$work/gitleaks.json" "$RAW_DIR/gitleaks.json"
+          mv "$work/gitleaks.sarif" "$SARIF_DIR/gitleaks.sarif"
 
       - name: 11. Fetch CISA KEV external advisories
         if: ${{ !cancelled() }}
-        run: python "$SCRIPT_DIR/fetch_external_advisories.py" --out-dir "$ADVISORY_DIR" --recent-days 7
+        run: python "$SCRIPT_DIR/fetch_external_advisories.py" --out-dir "$ADVISORY_DIR" --recent-days 7 --index "$RUNNER_TEMP/kev-ids.json"
 
       - name: 12. Aggregate vulnerability data, diff & policy gate
         if: ${{ !cancelled() }}
@@ -194,6 +205,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" --ref="$GITHUB_REF_NAME" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             $FAIL_FLAG
+          python scripts/kev_matches.py "$RUNNER_TEMP/kev-ids.json" "$SUMMARY_DIR" "$GITHUB_SHA"
           python "$SCRIPT_DIR/compare_snapshots.py" --archive-dir "$ARCHIVE_DIR" --summary-dir "$SUMMARY_DIR"
           python "$SCRIPT_DIR/check_secrets_policy.py" --summary-dir "$SUMMARY_DIR" --max-critical 0 --max-high "$MAX_HIGH"
 
@@ -224,7 +236,7 @@ jobs:
       - name: 15. Append full summaries to GitHub Actions Step Summary
         if: ${{ !cancelled() }}
         run: |
-          for f in "$REPORT_DIR/installed/README.md" "$REPORT_DIR/installed/review.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
+          for f in "$SUMMARY_DIR/KEV_MATCHES.md" "$REPORT_DIR/installed/README.md" "$REPORT_DIR/installed/review.md" "$SUMMARY_DIR/SECURITY_REPORT.md" "$SUMMARY_DIR/POLICY_CHECK.md" "$SUMMARY_DIR/DIFF_REPORT.md" "$ADVISORY_DIR/ADVISORY_SUMMARY.md" "$MIGRATION_DIR/MIGRATION_REPORT.md" "$LOG_DIR/ERROR_REPORT.md"; do
             if [ -f "$f" ]; then
               cat "$f" >> "$GITHUB_STEP_SUMMARY"
               echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -252,28 +264,39 @@ jobs:
           sarif_file: security-reports/sarif/gitleaks.sarif
           category: gitleaks
 
-      - name: 19. Upload full artifacts (reports + lockfiles + built Python package)
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: security-suite-${{ github.run_number }}
-          path: |
-            security-reports/
-            lockfiles/
-            dist/
-          retention-days: 90
-
       - name: 20. Publish reports and lockfiles only
         id: publish
         if: success() && steps.action_lock.outcome == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$REPORT_DIR" "$LOCKFILE_DIR"
+          if [[ "$PATCH_CYCLE" == true ]]; then
+            python conda/patch_cycle.py verify "$RUNNER_TEMP/patch-plan.json"
+            if ! git diff --quiet -- environment.yml Dockerfile; then
+              python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          folder = Path("security-reports/summary")
+          if not json.loads((folder / "policy.json").read_text())["overall_passed"]:
+              raise SystemExit("Update blocked by policy")
+          def important(doc):
+              return {(v["tool"], v["package"], v["id"]) for v in doc["findings"]
+                      if v["severity"] in ("CRITICAL", "HIGH")}
+          path = folder / "all-vulnerabilities.json"
+          old = json.loads(subprocess.check_output(["git", "show", "HEAD:" + str(path)]))
+          if important(json.loads(path.read_text())) - important(old):
+              raise SystemExit("New high-severity finding. Update withheld.")
+          PY
+              git add -- environment.yml Dockerfile
+            fi
+            cp "$RUNNER_TEMP/patch-plan.json" "$REPORT_DIR/installed/patch-plan.json"
+          fi
+          python -m scripts.profile_update
+          git add -- "$REPORT_DIR" "$LOCKFILE_DIR" README.md
           if git diff --cached --quiet; then
             echo "No main artifact changes to commit."
           else
-            git commit -m "chore(security): update lockfiles and reports [skip ci]"
+            git commit -m "chore(security): record verified package builds, lockfiles and reports [skip ci]"
             git push
           fi
           echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -281,7 +304,7 @@ jobs:
   sync-lock:
     name: Check and sync the verified Actions lockfile
     needs: security-scan
-    if: github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.security-scan.outputs.published != ''
+    if: github.event.repository.visibility == 'public' && github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.security-scan.outputs.published != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -330,3 +353,42 @@ jobs:
               }) { commit { oid } }
             }' -f repo="$GITHUB_REPOSITORY" -f head="$PUBLISHED" -f data="$(base64 -w0 lockfiles.lock)" \
             --jq '.data.createCommitOnBranch.commit.oid'
+
+  patch-mail:
+    name: Record patch outcome for Gmail
+    needs: [security-scan, sync-lock]
+    if: github.event.repository.visibility == 'public' && always() && github.repository == 'systemkim1/systemkim1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.security-scan.outputs.published || github.sha }}
+      - name: Save a bounded delivery queue without addresses or credentials
+        env:
+          SCAN_RESULT: ${{ needs.security-scan.result }}
+          LOCK_RESULT: ${{ needs.sync-lock.result }}
+          PUBLISHED: ${{ needs.security-scan.outputs.published }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/patch-notifications
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          parents=()
+          if git ls-remote --exit-code origin "$ref" > "$tmp/remote"; then
+            git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:outcomes.json > "$tmp/outcomes.json"
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+          else
+            test "$?" -eq 2
+            echo '[]' > "$tmp/outcomes.json"
+          fi
+          python3 scripts/patch_notifications.py "$tmp/outcomes.json"
+          blob=$(git hash-object -w "$tmp/outcomes.json")
+          tree=$(printf '100644 blob %s\toutcomes.json\n' "$blob" | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Patch status $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT [skip ci]")
+          git push origin "$commit:$ref"

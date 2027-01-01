@@ -19,3 +19,30 @@ for operation in (lambda: sqlite3.connect(':memory:'),
     raise AssertionError('unexpected permission')
 """
     subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def test_linux_service_isolation():
+    if sys.platform != "linux":
+        return
+    code = """
+import errno, os, socket, sys
+from app.server import dashboard_policy
+from app.runtime_guard import restrict_server
+restrict_server()
+with socket.socket() as sock:
+    assert sock.connect_ex(("127.0.0.1", 1)) == errno.EPERM
+try:
+    os.execv("/bin/false", ["false"])
+except PermissionError:
+    pass
+else:
+    raise AssertionError("unexpected execution")
+sys.addaudithook(dashboard_policy)
+try:
+    import _sqlite3
+except PermissionError:
+    pass
+else:
+    raise AssertionError("unexpected SQLite access")
+"""
+    subprocess.run([sys.executable, "-c", code], check=True)

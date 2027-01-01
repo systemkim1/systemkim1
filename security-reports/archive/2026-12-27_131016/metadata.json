@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-27T13:10:16Z",
+  "timestamp_slug": "2026-12-27_131016",
+  "repository": "systemkim1/systemkim1",
+  "sha": "1b70fd638507163cccad0789138ea66776ead0fe",
+  "ref": "main",
+  "run_url": "https://github.com/systemkim1/systemkim1/actions/runs/52113200815",
+  "raw_findings": 27,
+  "total_findings": 27,
+  "duplicates_removed": 0,
+  "severity_counts": {
+    "CRITICAL": 0,
+    "HIGH": 6,
+    "MEDIUM": 18,
+    "LOW": 2,
+    "NEGLIGIBLE": 1,
+    "INFO": 0,
+    "UNKNOWN": 0
+  },
+  "tool_counts": {
+    "grype-upstream": 23,
+    "semgrep": 4
+  }
+}

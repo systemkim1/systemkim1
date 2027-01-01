@@ -1,15 +1,15 @@
 # Workflow Batch Migration Report
 
-- **Generated (UTC)**: `2026-12-27T12:59:46Z`
-- **Scanned**: **4** | **Modified**: **0** | **Warnings**: **1**
+- **Generated (UTC)**: `2027-01-01T01:05:52Z`
+- **Scanned**: **7** | **Modified**: **0** | **Warnings**: **0**
 - **Backup Dir**: `none`
 
 | File | Status | Changes | Warnings |
 | --- | --- | ---: | ---: |
+| `.github/workflows/bulletin-service.yml` | OK | 0 | 0 |
+| `.github/workflows/codeql.yml` | OK | 0 | 0 |
+| `.github/workflows/mail-monitor.yml` | OK | 0 | 0 |
 | `.github/workflows/pages.yml` | OK | 0 | 0 |
 | `.github/workflows/python-app.yml` | OK | 0 | 0 |
 | `.github/workflows/python-package-conda.yml` | OK | 0 | 0 |
-| `.github/workflows/synopsys-io.yml` | WARN | 0 | 1 |
-
-### `.github/workflows/synopsys-io.yml`
-- **Warning**: Unreplaced template placeholder detected ({{PROJECT_NAME}} / {{PROJECT_VERSION}}).
+| `.github/workflows/synopsys-io.yml` | OK | 0 | 0 |

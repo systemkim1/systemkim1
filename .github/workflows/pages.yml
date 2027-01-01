@@ -5,15 +5,34 @@ on:
     paths:
       - 'site/**'
       - '.github/workflows/pages.yml'
+      - '.github/workflows/bulletin-service.yml'
+      - 'app/**'
+      - 'scripts/bulletin.html'
+      - 'tests/versions.cjs'
+      - 'tests/test_advisory_feed.py'
+      - 'pyproject.toml'
+  workflow_run:
+    workflows: ['Security Scan, App, Conda & Container Suite (All-in-One)']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+  schedule:
+    # KST 03:17, 09:17, 15:17, 21:17 (best-effort)
+    - cron: "17 */6 * * *"
 permissions:
   contents: read
 concurrency:
   group: blog-pages
   cancel-in-progress: false
 jobs:
+  verify:
+    if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && github.event.workflow_run.event != 'pull_request'
+    uses: ./.github/workflows/bulletin-service.yml
   build:
+    needs: verify
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -21,10 +40,20 @@ jobs:
       - name: Validate the public files and package only the blog
         run: |
           set -eu
+          python3 -m unittest discover -s tests -p test_overview.py
+          node --check site/security/report/report.js
+          python3 -m app.overview
+          test -s site/security/report/summary.json
+          python3 -m app.bulletins --refresh
+          test -s site/security/latest.json
+          test -s site/security/index.html
+          test -s site/security/index.json
           test -s site/index.html
           test -s site/books/master.pdf
           test "$(find site/books -name '*.pdf' | wc -l)" -eq 7
           test -z "$(find site -type l -print -quit)"
+          # Keep the one-day Pages bundle small and reject oversized deployments.
+          test "$(du -sb site | cut -f1)" -le 10485760
           tar --directory site --exclude='.git' --exclude='.github' --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" .
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -37,7 +66,9 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b794-71ca-749c-8da1-d83a50c26a16",
-  "CreatedAt": "2026-12-27T12:58:08.714303786Z",
-  "ArtifactID": "sha256:59a0a3bd1b885fecb2a38c46468627dfda65651d72becca7278bd6868214775c",
+  "ReportID": "01a2cec7-b81b-7a15-a597-58e5e932eae8",
+  "CreatedAt": "2027-01-01T01:05:25.019662064Z",
+  "ArtifactID": "sha256:d2112bac79cf503c2e66f9240264643e8531fbb2a5979da098a56a6d4608d2a4",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "8b218527ede8f0a6651168c591a566d4f50742ee",
-    "CommitMsg": "security: isolate dashboard runtime, separate Conda scanning and review native matches against installed evidence",
+    "Commit": "7badd3611a70586e823e8493a2350fe72094fe3e",
+    "CommitMsg": "Recheck 23 package matches against installed files, pin patched zlib and refresh the profile after validated scans",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
