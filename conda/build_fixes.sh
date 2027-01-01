@@ -13,11 +13,23 @@ export PATH=/usr/bin:/bin
 unset LD_LIBRARY_PATH PYTHONPATH
 cd "$work"
 fetch() {
-  curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 "$1" -o "$2"
-  echo "$3  $2" | sha256sum -c -
+  local out="$1" sha="$2" url
+  shift 2
+  for url in "$@"; do
+    if curl --proto '=https' --proto-redir '=https' -fsSL --connect-timeout 15 --max-time 180 --retry 2 "$url" -o "$out"; then
+      if echo "$sha  $out" | sha256sum -c -; then
+        return 0
+      fi
+    fi
+    rm -f "$out"
+    echo "warn: failed to fetch or verify $url" >&2
+  done
+  echo "error: failed to fetch $out from all configured HTTPS sources" >&2
+  return 1
 }
 if compgen -G "$prefix/conda-meta/libsqlite-3.55.0-*.json" >/dev/null; then
-  fetch https://www.sqlite.org/2026/sqlite-src-3550000.zip sql.zip 253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f
+  fetch sql.zip 253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f \
+    https://www.sqlite.org/2026/sqlite-src-3550000.zip
   echo "b98a23355a424a461fa82a7044422ea4fa23c8f88dd9df58a2bdb1e5ff5bb196  $root/fts5.patch" | sha256sum -c -
   unzip -q sql.zip
   (
@@ -32,7 +44,11 @@ if compgen -G "$prefix/conda-meta/libsqlite-3.55.0-*.json" >/dev/null; then
   )
 fi
 if compgen -G "$prefix/conda-meta/ld_impl_linux-64-2.46.1-*.json" >/dev/null; then
-  fetch https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.xz bin.tar.xz 154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff
+  fetch bin.tar.xz 154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff \
+    https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.xz \
+    https://sourceware.org/pub/binutils/releases/binutils-2.47.tar.xz \
+    https://mirrors.kernel.org/gnu/binutils/binutils-2.47.tar.xz \
+    https://ftpmirror.gnu.org/gnu/binutils/binutils-2.47.tar.xz
   tar xf bin.tar.xz
   mkdir b
   (
