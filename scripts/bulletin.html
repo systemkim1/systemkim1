@@ -20,7 +20,20 @@ p,ul{margin:6px 0 16px}ul{padding-left:20px;font-size:14px}li{margin:4px 0}code{
 <h1>서버 보안 공지</h1><p>관리 중인 제품의 버전을 확인하고 제조사가 권고한 조치를 살펴보세요.</p>
 <a href="report/">저장소 점검 결과와 추이 →</a> · <a href="#automatic">자동 수집 목록 및 검색 ↓</a> · <a href="#versions">설치 버전 비교 ↓</a>
 <div id="priority">
-<h2>우선 점검할 보안 공지 4건</h2>
+<h2>우선 점검할 보안 공지 (KEV 신규 9건 · 기존 4건)</h2>
+<p>2027년 1월 1일 검토 · <a href="https://github.com/cisagov/kev-data">CISA 실제 악용 목록</a>에 12월 30~31일 추가된 신규 9건을 우선 정리했습니다. 정확한 수정 버전은 각 제조사 공지에서 확인하고, 지원되는 최신 보안 버전으로 업데이트하세요.</p>
+<details open><summary><code>CVE-2026-160777</code> HaloPSA · 인증 우회 및 임의 SQL 실행 (CWE-288)</summary>
+<p>2026년 12월 31일 KEV 등록 · 조치 기한 <b>2027-01-03</b> (포렌식 점검 대상). 인증되지 않은 공격자가 <code>/api/Tickets</code> 엔드포인트를 통해 신뢰된 티켓 가져오기 기능에 접근해 데이터베이스 권한으로 SQL을 실행하고 관리자 API 앱 생성, 비밀번호 초기화, 티켓 삭제를 수행할 수 있습니다.</p>
+<a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">제조사 공지 ↗</a> · <a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit">침해 여부 점검 안내 ↗</a></details>
+<details open><summary><code>CVE-2026-94182</code> <code>CVE-2026-160619</code> <code>CVE-2026-160618</code> <code>CVE-2026-160616</code> PaperCut NG/MF · 인증 우회 및 코드 실행</summary>
+<p>2026년 12월 30일 KEV 등록. <b>CVE-2026-94182</b>(CWE-1390, 기한 2027-01-02, 포렌식 대상)는 Release Station XML-RPC의 취약한 인증으로 토큰을 탈취할 수 있고, <b>CVE-2026-160619</b>(기한 2027-01-02, 포렌식 대상)는 역직렬화 코드 실행입니다. <b>CVE-2026-160618</b>(CWE-73, 기한 2027-01-13)는 경로 제어, <b>CVE-2026-160616</b>(CWE-1220, 기한 2027-01-13)는 외부 API 접근 제어 미흡 문제입니다. 아래 <a href="#paper">PaperCut NG / MF 공지</a>와 버전 비교도 함께 확인하세요.</p>
+<a href="https://www.papercut.com/kb/Main/security-bulletin-dec-2026/">제조사 보안 공지 (12월) ↗</a> · <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">12월 29일 공지 ↗</a></details>
+<details><summary><code>CVE-2026-149566</code> Broadcom VMware vCenter · OS 명령 삽입 (CWE-78)</summary>
+<p>2026년 12월 30일 KEV 등록 · 조치 기한 <b>2027-01-02</b> (포렌식 점검 대상). 관리자 권한과 네트워크 접근 권한을 가진 인증된 공격자가 <code>sendmail</code> 워크플로에서 임의의 OS 명령을 실행할 수 있습니다. 관리망 접근 제한과 비정상 계정·로그를 함께 점검하세요.</p>
+<a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937">제조사 보안 권고 ↗</a></details>
+<details><summary><code>CVE-2026-13403</code> <code>CVE-2026-107105</code> <code>CVE-2026-107101</code> Trellix HX Console · SSRF 및 인증 우회 연계</summary>
+<p>2026년 12월 30일 KEV 등록 · 조치 기한 <b>2027-01-02</b>. 세 취약점을 연계해 인증 없이 임의 명령을 실행할 수 있습니다. <b>CVE-2026-13403</b>(CWE-918, 포렌식 대상)는 비인증 PDF 생성 엔드포인트의 SSRF 및 명령 실행, <b>CVE-2026-107105</b>(CWE-288)는 인증 우회 후 임의 파일 업로드, <b>CVE-2026-107101</b>(CWE-290)는 <code>Host</code> 헤더 스푸핑 인증 우회입니다.</p>
+<a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">제조사 보안 업데이트 안내 ↗</a> · <a href="https://www.trellix.com/trust/information-security/security-advisory/">Trellix 보안 권고 ↗</a></details>
 <p>2026년 12월 30일 검토 · <a href="https://github.com/cisagov/kev-data/commit/3ae2a2e762fe13de836b27d75c0ad64d41dd0129">CISA 실제 악용 목록</a>에 12월 29일 등록된 사례입니다. 아래 버전은 해당 문제의 수정 기준입니다. 운영 중인 제품은 지원되는 최신 보안 버전으로 업데이트하세요.</p>
 <details open><summary><code>CVE-2026-161211</code> Nu Html Checker · 원격 코드 실행</summary>
 <p>외부 요청을 받는 검사 서비스를 확인하세요. <b>26.12.22 미만</b>이면 업데이트하고 검증 서비스의 실행 권한과 비정상 프로세스 생성 이력을 검토하세요.</p>
