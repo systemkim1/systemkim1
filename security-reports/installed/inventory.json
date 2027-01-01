@@ -80,6 +80,12 @@
       "route": "python"
     },
     {
+      "name": "flake8",
+      "version": "7.5.0",
+      "build": "pyhd8ed1ab_0",
+      "route": "python"
+    },
+    {
       "name": "idna",
       "version": "3.22",
       "build": "pyh5ded981_0",
@@ -158,6 +164,12 @@
       "route": "upstream-cpe"
     },
     {
+      "name": "mccabe",
+      "version": "0.7.0",
+      "build": "pyhd8ed1ab_1",
+      "route": "python"
+    },
+    {
       "name": "ncurses",
       "version": "6.6",
       "build": "hdb14827_1",
@@ -185,6 +197,18 @@
       "name": "pluggy",
       "version": "1.7.0",
       "build": "pyh5ded981_0",
+      "route": "python"
+    },
+    {
+      "name": "pycodestyle",
+      "version": "2.15.0",
+      "build": "pyh5ded981_0",
+      "route": "python"
+    },
+    {
+      "name": "pyflakes",
+      "version": "4.1.0",
+      "build": "pyhd8ed1ab_0",
       "route": "python"
     },
     {

@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d176-2224-738c-aa52-a555079f8b05",
-  "CreatedAt": "2027-01-01T13:35:09.860234501Z",
-  "ArtifactID": "sha256:ec0760b0622d015b060e200521b0fecb4e27d77fec9e9045c0cbefe6746578fd",
+  "ReportID": "01a2d187-a6ac-72dd-abd7-126fed2de069",
+  "CreatedAt": "2027-01-01T13:54:17.900189414Z",
+  "ArtifactID": "sha256:f7489114e118ed202bfe02e7c54b6ae473b5c2463eeadbe7cb9d130edda740de",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "78df99598575046720fd750bcbb4fe25cf0689b9",
-    "CommitMsg": "Add read-only Anti-Hacking Guard with weekly and PR checks and synchronize Actions locks",
+    "Commit": "3e764847c4bb9e2fb412d821a6d1cb52478e2a4f",
+    "CommitMsg": "chore(conda): move flake8 to conda-forge (#5)\n\n## 변경 요약\n- `environment.yml`에서 `flake8==7.5.0`을 `pip:` 섹션에서 `conda-forge`\n`dependencies:`로 이동해 `libmamba`의 `You are using 'pip' as an additional\npackage manager` 경고를 제거합니다.\n\n### 참고\n- `Security Warning: This transaction includes executing package scripts\n(pre/post-link/unlink)...` 경고는 `conda-forge` 패키지의 링크 스크립트 실행에 대한\n`libmamba` 기본 보안 안내이므로, 설치 안정성을 위해 스크립트는 비활성화하지 않고 그대로 유지합니다.\n- `tests/test_conda_pin.py` 통과 확인 완료 (`1 passed`).",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
-    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
+    "Committer": "GitHub \u003cnoreply@github.com\u003e"
   },
   "Results": [
     {

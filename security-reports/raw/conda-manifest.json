@@ -3,9 +3,9 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d176-1e7e-7661-93b4-1e1797779b47",
-  "CreatedAt": "2027-01-01T13:35:08.926419945Z",
-  "ArtifactName": "/tmp/tmp.opefHB78OS",
+  "ReportID": "01a2d187-a3b3-752a-865e-756491d55829",
+  "CreatedAt": "2027-01-01T13:54:17.139340417Z",
+  "ArtifactName": "/tmp/tmp.SUorCzuLlF",
   "ArtifactType": "filesystem",
   "Results": [
     {
@@ -32,13 +32,13 @@
           "Name": "flake8",
           "Identifier": {
             "PURL": "pkg:conda/flake8@7.5.0",
-            "UID": "37488c048261de1b"
+            "UID": "70958a1ba973aec1"
           },
           "Version": "7.5.0",
           "Locations": [
             {
-              "StartLine": 19,
-              "EndLine": 19
+              "StartLine": 18,
+              "EndLine": 18
             }
           ],
           "AnalyzedBy": "conda-environment"

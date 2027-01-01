@@ -23,7 +23,7 @@
 통합 검사가 끝나면 아래 표를 갱신합니다. 대상은 GitHub Actions에서 구성한 Linux x86-64 프로젝트 환경입니다. 미탐지만으로 수정 완료를 판정하지 않습니다.
 
 <!-- scan:start -->
-**2027-01-01 22:35 KST** · [실행 기록](https://github.com/systemkim1/systemkim1/actions/runs/53145489991) · [검사한 소스](https://github.com/systemkim1/systemkim1/tree/78df99598575046720fd750bcbb4fe25cf0689b9)
+**2027-01-01 22:54 KST** · [실행 기록](https://github.com/systemkim1/systemkim1/actions/runs/53147281037) · [검사한 소스](https://github.com/systemkim1/systemkim1/tree/3e764847c4bb9e2fb412d821a6d1cb52478e2a4f)
 
 | 검사 범위 | 결과 |
 |---|---|
@@ -42,10 +42,10 @@ Conda 설치 기록은 Python 3.15.3, SQLite 3.55.0, ld 2.46.1, libzlib 1.3.2입
 |---|---|---|
 | Python 서버와 API | 2026-12-30 | [변경 내용 18696cb](https://github.com/systemkim1/systemkim1/commit/18696cb8b256d546471acae6fc1ff8e6a1fcf852) |
 | 홈페이지와 보안 보고서 | 2027-01-01 | [변경 내용 6fbecbb](https://github.com/systemkim1/systemkim1/commit/6fbecbbb9c4c53560a02933362822f6c8fb31cac) |
-| 설치·패치와 의존성 | 2027-01-01 | [변경 내용 6130e8e](https://github.com/systemkim1/systemkim1/commit/6130e8e585fd0426669e382db25d404deea25e30) |
+| 설치·패치와 의존성 | 2027-01-01 | [변경 내용 07c161f](https://github.com/systemkim1/systemkim1/commit/07c161f990fd53a2357bb480d993bc8f73adaa34) |
 | 검사·자동화 | 2027-01-01 | [변경 내용 78df995](https://github.com/systemkim1/systemkim1/commit/78df99598575046720fd750bcbb4fe25cf0689b9) |
 | 테스트 | 2027-01-01 | [변경 내용 6fbecbb](https://github.com/systemkim1/systemkim1/commit/6fbecbbb9c4c53560a02933362822f6c8fb31cac) |
-| 문서 | 2027-01-01 | [변경 내용 0ad9c5a](https://github.com/systemkim1/systemkim1/commit/0ad9c5af7558b1f585e35a337c4125e0e3cfb59a) |
+| 문서 | 2027-01-01 | [변경 내용 19ef300](https://github.com/systemkim1/systemkim1/commit/19ef300465f3db7558de387639f87035d29c0b5a) |
 <!-- scan:end -->
 
 ## 개발 노트

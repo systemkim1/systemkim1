@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T13:35:59Z",
+  "generated_at": "2027-01-01T13:55:06Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2273 bytes",
+      "detail": "2819 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "5590 bytes",
+      "detail": "5629 bytes",
       "guide": ""
     },
     {
@@ -99,7 +99,7 @@
       "feature": "Conda Lockfile",
       "file": "lockfiles/conda-lock.yml",
       "status": "OK",
-      "detail": "1888 bytes",
+      "detail": "2024 bytes",
       "guide": ""
     },
     {
