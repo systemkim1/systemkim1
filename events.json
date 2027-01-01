@@ -194,5 +194,12 @@
     "result": "success",
     "time": "2027-01-01T08:56:12Z",
     "main": true
+  },
+  {
+    "key": "53144421930-1",
+    "kind": "codeql",
+    "result": "success",
+    "time": "2027-01-01T13:23:12Z",
+    "main": false
   }
 ]
