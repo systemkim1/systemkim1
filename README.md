@@ -2,7 +2,7 @@
 
 **서버를 돌보고 코드를 고치며, 같은 문제가 생겼을 때 다시 펼쳐 보는 기술 블로그입니다.**
 
-[블로그 홈](https://systemkim1.github.io/systemkim1/) · [보안 대시보드](https://systemkim1.github.io/systemkim1/security/report/) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
+[블로그 홈](https://systemkim1.github.io/systemkim1/) · [보안 대시보드](https://systemkim1.github.io/systemkim1/security/report/) · [IT 취업공고 모음집](jobs/README.md) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
 
 안녕하세요, **systemkim1**입니다. 서버 운영과 백업에 관심이 많고, 반복해서 확인하는 일은 Python과 GitHub Actions로 자동화하고 있습니다.
 
@@ -12,6 +12,7 @@
 
 | 관심사 | 바로가기 |
 |---|---|
+| IT 취업 준비 | [신입·경력무관 공고](jobs/README.md#신입-지원-가능) · [경력직 공고](jobs/README.md#경력직) · [전체 목록 CSV](jobs/jobs.csv) |
 | 정보보안기사 공부 | [개념서](https://systemkim1.github.io/systemkim1/#study) · [과목별 개념신문](https://systemkim1.github.io/systemkim1/#papers) · [실기 보강편](https://systemkim1.github.io/systemkim1/#practice) |
 | 보안 공지 따라가기 | [실제 악용 사례와 대응](https://systemkim1.github.io/systemkim1/security/#priority) · [보안 공지와 버전 확인](https://systemkim1.github.io/systemkim1/security/) |
 | 설치된 패키지 확인 | [기존 23건 재검증](security-reports/installed/baseline.md) · [전체 경고와 판정](security-reports/installed/review.md) · [소스 패치 재설치](docs/source-fixes.md) |
