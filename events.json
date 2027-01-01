@@ -250,5 +250,12 @@
     "result": "success",
     "time": "2027-01-01T13:49:23Z",
     "main": false
+  },
+  {
+    "key": "53147281005-1",
+    "kind": "codeql",
+    "result": "success",
+    "time": "2027-01-01T13:49:39Z",
+    "main": true
   }
 ]
