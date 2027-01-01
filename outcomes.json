@@ -1235,5 +1235,15 @@
       "new_sample": {},
       "removed_sample": {}
     }
+  },
+  {
+    "key": "53110104565-1",
+    "source": "7645c54ccf92769f8aff3faabb5be7cd5d3ca958",
+    "published": null,
+    "scan": "failure",
+    "locks": "skipped",
+    "time": "2027-01-01T08:11:28+00:00",
+    "result": "check_failed",
+    "packages": null
   }
 ]
