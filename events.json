@@ -96,5 +96,12 @@
     "result": "success",
     "time": "2027-01-01T01:02:50Z",
     "main": true
+  },
+  {
+    "key": "53069392045-1",
+    "kind": "codeql",
+    "result": "success",
+    "time": "2027-01-01T01:30:39Z",
+    "main": true
   }
 ]
