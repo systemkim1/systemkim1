@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:abda04a4-7c0e-45c6-a85f-e0fb51bd7cde",
+  "serialNumber": "urn:uuid:0743acdf-4637-4e71-8888-1074a1c4ed17",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T11:28:22+00:00",
+    "timestamp": "2027-01-01T13:35:10+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "195d4507-bc24-4d47-8000-371fda7907db",
+      "bom-ref": "96c744cf-43de-475b-aa90-a178290d5339",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,22 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "41ab374b-afe0-460e-a44d-d18acb985ab5",
-      "type": "application",
-      "name": "lockfiles/uv.lock",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:Class",
-          "value": "lang-pkgs"
-        },
-        {
-          "name": "aquasecurity:trivy:Type",
-          "value": "uv"
-        }
-      ]
-    },
-    {
-      "bom-ref": "82107183-43b1-40e3-a1d4-865172b63e0b",
+      "bom-ref": "21a48486-5449-49d0-a821-514c96af7edf",
       "type": "application",
       "name": "environment.yml",
       "properties": [
@@ -63,7 +48,22 @@
       ]
     },
     {
-      "bom-ref": "accda28d-30c4-4b82-aa97-66f9669ff584",
+      "bom-ref": "820ce243-5063-4eb2-822a-e5ac9863a99b",
+      "type": "application",
+      "name": "lockfiles/uv.lock",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "uv"
+        }
+      ]
+    },
+    {
+      "bom-ref": "835a352e-c9b7-4b03-a378-1e9ee86e4eb4",
       "type": "application",
       "name": "app/requirements.txt",
       "properties": [
@@ -292,21 +292,7 @@
   ],
   "dependencies": [
     {
-      "ref": "195d4507-bc24-4d47-8000-371fda7907db",
-      "dependsOn": [
-        "41ab374b-afe0-460e-a44d-d18acb985ab5",
-        "82107183-43b1-40e3-a1d4-865172b63e0b",
-        "accda28d-30c4-4b82-aa97-66f9669ff584"
-      ]
-    },
-    {
-      "ref": "41ab374b-afe0-460e-a44d-d18acb985ab5",
-      "dependsOn": [
-        "pkg:pypi/security-dashboard-suite@1.0.0"
-      ]
-    },
-    {
-      "ref": "82107183-43b1-40e3-a1d4-865172b63e0b",
+      "ref": "21a48486-5449-49d0-a821-514c96af7edf",
       "dependsOn": [
         "pkg:conda/ca-certificates@2026.11.20",
         "pkg:conda/flake8@7.5.0",
@@ -324,10 +310,24 @@
       ]
     },
     {
-      "ref": "accda28d-30c4-4b82-aa97-66f9669ff584",
+      "ref": "820ce243-5063-4eb2-822a-e5ac9863a99b",
+      "dependsOn": [
+        "pkg:pypi/security-dashboard-suite@1.0.0"
+      ]
+    },
+    {
+      "ref": "835a352e-c9b7-4b03-a378-1e9ee86e4eb4",
       "dependsOn": [
         "pkg:pypi/pyyaml@6.0.5",
         "pkg:pypi/requests@2.34.2"
+      ]
+    },
+    {
+      "ref": "96c744cf-43de-475b-aa90-a178290d5339",
+      "dependsOn": [
+        "21a48486-5449-49d0-a821-514c96af7edf",
+        "820ce243-5063-4eb2-822a-e5ac9863a99b",
+        "835a352e-c9b7-4b03-a378-1e9ee86e4eb4"
       ]
     },
     {
