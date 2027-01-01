@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T11:28:48Z",
+  "generated_at": "2027-01-01T13:35:29Z",
   "file_count": 106,
   "files": [
     {
@@ -10,77 +10,77 @@
     {
       "path": "scripts/__pycache__/aggregate_security_reports.cpython-314.pyc",
       "bytes": 22762,
-      "sha256": "be86d9e8bfa0f91e617da96169408fd2e9d37b689203802534c957d186bb7817"
+      "sha256": "d413ff30247352e206aa2b12f56d56efb3a1ab98539934d04c4db9d196681609"
     },
     {
       "path": "scripts/__pycache__/aggregate_security_reports.cpython-315.pyc",
       "bytes": 23125,
-      "sha256": "68acb5d7c3950c40a31a97d9ef4104e42cb81292f4f74f4e59270fac55603647"
+      "sha256": "8a8b103df6f2562791aa831e738650c3e6d759ebe2476f92e649572c8c1325ac"
     },
     {
       "path": "scripts/__pycache__/check_secrets_policy.cpython-314.pyc",
       "bytes": 4030,
-      "sha256": "33157cdd16a5e814f0371fef5e92bf7e12a4fee33953cca4db96f0b70b2d04d0"
+      "sha256": "aa24dab8db14b0efeeb169e752c2c2f37195dd9ae2bcc3c3fe6baa3ffa78c22c"
     },
     {
       "path": "scripts/__pycache__/compare_snapshots.cpython-314.pyc",
       "bytes": 5603,
-      "sha256": "a11fba4b80af4b3558a949b305160f25f4141dcf81da9d53f3457e3609d9c9af"
+      "sha256": "cc9434423db99c5d754b972783b2db68d0f7e7549d9d574f89a2a4cf012ebe54"
     },
     {
       "path": "scripts/__pycache__/error_reporter.cpython-314.pyc",
       "bytes": 8240,
-      "sha256": "aaf5aecb4d8c10794c68bb7f05d479abe47698991ec37f924a6f70d8ebdb03f1"
+      "sha256": "e6b9d50114744a735f8e1e407cfb1a15afbb61d7b79311b6168a613783825853"
     },
     {
       "path": "scripts/__pycache__/fetch_external_advisories.cpython-314.pyc",
       "bytes": 6980,
-      "sha256": "16eb5fb691c7acd3dbf3dc95e7eefb0ac807c03c9a634ecf64f7ccedcc46e783"
+      "sha256": "0d50aa3ae4027d69d302ac19e8bac0f9bb2f29fd870f0100e068dd017f50b449"
     },
     {
       "path": "scripts/__pycache__/kev_matches.cpython-314.pyc",
       "bytes": 4101,
-      "sha256": "6356962f8259c6ae4e3802bfbedd2e4fe77ba38b0a13b9bd7c00fb8e2bc0e25f"
+      "sha256": "6a7143a4f9afdfbb2af336cdf0dee313ed23aa0b735b46b1bf2d94280b02e793"
     },
     {
       "path": "scripts/__pycache__/kev_matches.cpython-315.pyc",
       "bytes": 4148,
-      "sha256": "925b3a7eadee9a0fb2da726d9c359a62c25d58a049bbbbf0edf1a4a1dbb478de"
+      "sha256": "4938b3a0918aed65478f1e7c1e8b90ade85dc179bcd85aae2e395e75ad5cd571"
     },
     {
       "path": "scripts/__pycache__/mail_monitor.cpython-314.pyc",
       "bytes": 3266,
-      "sha256": "9e95285cba526ad868dd7349b3725bad29c03d30b19389e5469da70d0df358d2"
+      "sha256": "59efefd6f4e1907ce03002f8f070aa8669d0c993be9ccecccbb250be1beb29bb"
     },
     {
       "path": "scripts/__pycache__/mail_monitor.cpython-315.pyc",
       "bytes": 3311,
-      "sha256": "0a8c8905a9ec59578dad3f01053b8ff05552f9232337fe2e9acebc08312e9851"
+      "sha256": "78587af999566d4a50d23cc00bc5a7a949c4660ca1fcf597176536bdf8010487"
     },
     {
       "path": "scripts/__pycache__/migrate_workflows.cpython-314.pyc",
       "bytes": 7907,
-      "sha256": "596af4b9b83096bdddc86a53af30cfba3888fb25b795b52e9561bfbd313fd7f6"
+      "sha256": "ee52ac35a2664289596781792e4b4a133f042b7aacaf6ff044ec814379c06e6a"
     },
     {
       "path": "scripts/__pycache__/patch_notifications.cpython-314.pyc",
       "bytes": 7704,
-      "sha256": "8b0fdc9199adddc906e92c446abfb43bd38d58e79f193d3ccef0319bd0d40da8"
+      "sha256": "809d76f93367811cc8f204cc1e768e61061da20f4193ce246aa3bd673cb1be5c"
     },
     {
       "path": "scripts/__pycache__/patch_notifications.cpython-315.pyc",
       "bytes": 7768,
-      "sha256": "b3d6839acc181aebc0de12d377a4b23e167c709137cc8f470ba6504c206a036d"
+      "sha256": "052f87932c35d346e937b62c9394f00de4a4ba23a25c8e89d913abf457505dcb"
     },
     {
       "path": "scripts/__pycache__/profile_update.cpython-314.pyc",
       "bytes": 7805,
-      "sha256": "0e3dc1f6028ec8f3bb6ad8995f920eb66bfe091a260ed1b038405ee144223a8b"
+      "sha256": "df8fce0903f70dcf8bb0dceb352ef2923366641f9b3edd25664c51bface049ba"
     },
     {
       "path": "scripts/__pycache__/profile_update.cpython-315.pyc",
       "bytes": 7890,
-      "sha256": "303ad006e9d086c12eb2ae937ff6cc9a61029472eb16de4be33076441c3c54b1"
+      "sha256": "a5911fad86fced0185728582a9ab955f110edb7e371d8b21264b581bf5cf7b2c"
     },
     {
       "path": "scripts/aggregate_security_reports.py",
@@ -190,27 +190,27 @@
     {
       "path": "app/__pycache__/__init__.cpython-315.pyc",
       "bytes": 156,
-      "sha256": "5d46d87df2b01f789bb5f9d117f73fbf0a734128dd330447b8b01529694b46c8"
+      "sha256": "4e584a0864a704ad7b0079ce74e0907fd3c1a6b9e93a461ec2599762a668ed82"
     },
     {
       "path": "app/__pycache__/advisory_feed.cpython-315.pyc",
       "bytes": 17990,
-      "sha256": "29a8274dc60763500bfc3c859ae81cccc2d0ac919fdf795abef88db420f955aa"
+      "sha256": "bdfc5c1d83cec100080289b9c7c05f39b5044511fb62d5ae5e95001e7d4b11e2"
     },
     {
       "path": "app/__pycache__/bulletins.cpython-315.pyc",
       "bytes": 6451,
-      "sha256": "b19e36945bfc26622083163d93078e84f8fa53be9d6fe4e7066fbc161cc95841"
+      "sha256": "dc9bbc0cd95c39aca8130e00b5ebfe2e55fb599582300320dc1a01ecd2370ada"
     },
     {
       "path": "app/__pycache__/overview.cpython-315.pyc",
       "bytes": 8312,
-      "sha256": "abe93d42d6a651bfaa24c30f1fee4cf49ff01772eab36837e312fe89cfdeab39"
+      "sha256": "06ce0e91bb4b9ef98c77bcf1264af09106e4ffe0b18375254c7cb7fb7ef2d90e"
     },
     {
       "path": "app/__pycache__/runtime_guard.cpython-315.pyc",
       "bytes": 2174,
-      "sha256": "1324377e878eab04c5d85b6d4273ab4f6df95d0ec4cd6ec5412f92c7bc64acd1"
+      "sha256": "1c0292030c5509e8cc29c8a16fa20989daa8d6e36394b5558e66152be112967a"
     },
     {
       "path": "app/__pycache__/server.cpython-312.pyc",
@@ -220,7 +220,7 @@
     {
       "path": "app/__pycache__/server.cpython-315.pyc",
       "bytes": 13118,
-      "sha256": "2d05ba5537f2bdd944d893b6595b367e20d041f31c5afd9b7c0d35e0596281e2"
+      "sha256": "264c9d1951ccf6737dc0c996574d32f9fd94f2741d1fa5d4d987c50432537c32"
     },
     {
       "path": "app/advisory_feed.py",
@@ -255,52 +255,52 @@
     {
       "path": "conda/__pycache__/patch_cycle.cpython-314.pyc",
       "bytes": 6514,
-      "sha256": "8315f00d95ccac8376f4170782f00482d34b23933942bfe52516a95cadb5e91b"
+      "sha256": "56c2fa3c3e7bfb8c7a0159dd99cad5dbe0ef95398df7aa4f00d6f89f96fcac2a"
     },
     {
       "path": "conda/__pycache__/patch_cycle.cpython-315.pyc",
       "bytes": 6589,
-      "sha256": "feb45739ef4b00362f3df81db9d7d5a3f1e5ab0b561e84df07a844c03d9ff15d"
+      "sha256": "e6e4eca2c5e8998866c1061e482a2edc8a34b40c1f634c78fb2ca63b14b78dca"
     },
     {
       "path": "conda/__pycache__/python_fixes.cpython-314.pyc",
       "bytes": 4460,
-      "sha256": "332d4271faa0cb814cda143304e3f84f39d618c9dedb2f83f64c1629639bf67b"
+      "sha256": "c880a6a6010b53d54a00affe5463e762533d297e9202c634989bb0362a7731a5"
     },
     {
       "path": "conda/__pycache__/review_matches.cpython-314.pyc",
       "bytes": 11519,
-      "sha256": "8bb9ca0d5c61b7f527397588c4c1ddcc8a4fe10274f4c0a1bc09706b1203048d"
+      "sha256": "81037f0b72ea034035e89a88b5f90215ac8d067338db26fc48b8daf1d8b50be4"
     },
     {
       "path": "conda/__pycache__/review_matches.cpython-315.pyc",
       "bytes": 11616,
-      "sha256": "4a481a88fbf5fcf4d4b6939be3b34742ba5c17db5e1da933249de30e203a34af"
+      "sha256": "72617ee6cf824f244d0f929f0282ef9a657b4feac297f9aeee8af530dfe6c1ae"
     },
     {
       "path": "conda/__pycache__/scan_installed.cpython-314.pyc",
       "bytes": 11288,
-      "sha256": "73f24503d59b7a6be5c1bc57c73259d63475b00ec29e69e5a16ddde3b4081b0c"
+      "sha256": "f69c29e1d588969d6f590d2edb23a3fb75dd8c73f918baf84f5dad5aed6bc9f1"
     },
     {
       "path": "conda/__pycache__/verify_fixes.cpython-314.pyc",
       "bytes": 6998,
-      "sha256": "4a3ed9616f6737124cb9845d8f83d054f39500700ad06063060941abbcda0228"
+      "sha256": "1c13a116625ee537e05ae001d99f3b8ccb1798484e84e91b8728f2ebdc4d5e61"
     },
     {
       "path": "conda/__pycache__/verify_fixes.cpython-315.pyc",
       "bytes": 7054,
-      "sha256": "b5f91f0ede777ab4d0f52a5ea40f3b3d5d4fb2bf198fb39ddb5f4d84361cdab7"
+      "sha256": "0f7476f09cbb7580ae05eab33ec39444945327517f75c70364491ddeb6a9b7ea"
     },
     {
       "path": "conda/__pycache__/verify_prefix.cpython-314.pyc",
       "bytes": 8679,
-      "sha256": "b4607daec2960c0effbbb46cc6e538448da4be961e51a9637d78c6f954d5f8d3"
+      "sha256": "13f0422b1ba508d9f25a1f097d5737d33f5cedfca25e2cd56f0bde010dadfddb"
     },
     {
       "path": "conda/__pycache__/verify_prefix.cpython-315.pyc",
       "bytes": 8749,
-      "sha256": "cedf1ef54e3bcec46e1a9d52ead9dfe573d18d5cf535336afba80ea2d7f511e1"
+      "sha256": "042d4f74df3e588790aff3b1b1ffc86fbadb15219552af122e4df6a4a8c408cb"
     },
     {
       "path": "conda/audit_linux.sh",
@@ -349,13 +349,13 @@
     },
     {
       "path": "lockfiles/actions.lock",
-      "bytes": 3697,
-      "sha256": "dae3175800c28cf37647a1800472a05170206bc571bec4d8613a1503e55f04f3"
+      "bytes": 3816,
+      "sha256": "e44ebcce6d4827ebe8d47bc2a57d77e4f72f07f954c2f386fa181fba97250553"
     },
     {
       "path": "lockfiles/checksums.sha256",
       "bytes": 7325,
-      "sha256": "37e1ccfcdead52118de51e329fad87b82bf8ac2af2e1912ad388fe4d8b1b3829"
+      "sha256": "a63e61743e7197a626677c4b57ffd37f22ccff2ea9c128fc2c8eeeb90c98c1f0"
     },
     {
       "path": "lockfiles/conda-explicit-linux-64.txt",
@@ -365,7 +365,7 @@
     {
       "path": "lockfiles/conda-lock.yml",
       "bytes": 1888,
-      "sha256": "763a61eea3fbf780c5c21988192780496881a11f81a4d363151b938b7d7ffedd"
+      "sha256": "3019aaec4f9adc53dde68cbf8564818b075503f2a5ce4f2932dc5e66d7aa1149"
     },
     {
       "path": "lockfiles/constraints.txt",
@@ -375,7 +375,7 @@
     {
       "path": "lockfiles/manifest.json",
       "bytes": 18080,
-      "sha256": "af7371a4b2e56ea4baaa6e0c14196f3896b1cf0a70dcb36af12837a7b226c6c4"
+      "sha256": "6793e1fb705acab720fc33fee6d9af30746f626f8d708520ae0c587719e54c0c"
     },
     {
       "path": "lockfiles/python-installed.txt",
@@ -395,12 +395,12 @@
     {
       "path": "security-reports/summary/CRITICAL_HIGH_ONLY.md",
       "bytes": 1222,
-      "sha256": "9783d3bf0d0f96883ba54e81210cdafb2df8f70ab3b588ad38443fee54eb99d1"
+      "sha256": "d70ccfb11f4cef2b4a074dd01f798f1a2b4eb012102af5ded2eed876ab6afd9b"
     },
     {
       "path": "security-reports/summary/DIFF_REPORT.md",
       "bytes": 135,
-      "sha256": "ed03776a3882b3df99742b969c555b0b17511252a5f71af7ee76703818a03fbd"
+      "sha256": "0b0628f10998ca499e0e1074d4f1327826417aea353fe58223880d85061d6352"
     },
     {
       "path": "security-reports/summary/KEV_MATCHES.md",
@@ -415,7 +415,7 @@
     {
       "path": "security-reports/summary/SECURITY_REPORT.md",
       "bytes": 2778,
-      "sha256": "ea864bc53da0f1073fb5e7da218e93fb1195d371fe6669417401da9ee028b405"
+      "sha256": "4d4342833742cd133ead0d627b329db35cdbd4cbf7ee5de02b7105b9275178c1"
     },
     {
       "path": "security-reports/summary/all-vulnerabilities.csv",
@@ -425,7 +425,7 @@
     {
       "path": "security-reports/summary/all-vulnerabilities.json",
       "bytes": 11391,
-      "sha256": "35a5da5351ccb49d98ff8261cfd2f26aa7e645396aea77d039c33c43893bb099"
+      "sha256": "332599a092866b529e3006968cf5a03d674e21e0445d3bf2c844d6e2f5494e06"
     },
     {
       "path": "security-reports/summary/badge.json",
@@ -435,17 +435,17 @@
     {
       "path": "security-reports/summary/diff.json",
       "bytes": 143,
-      "sha256": "0685a316b37f59c9a0d0c11a1f35aab253ada4b730ff77291421b8c3efb2bd88"
+      "sha256": "d3c15a30fca508c5def51116ffb174c387e5b25684165d030d377f0671235a52"
     },
     {
       "path": "security-reports/summary/kev-matches.json",
       "bytes": 203,
-      "sha256": "e08c0165ed05238c3363810ee7745d536d4e717cedab8b48b2c7ba0aeb1f483a"
+      "sha256": "afce01799896a87adf949b9218cb23e4668c16a1c0e1e0d6dc5537f47a6b8d3f"
     },
     {
       "path": "security-reports/summary/metadata.json",
       "bytes": 547,
-      "sha256": "050956132a8e0c2c4ecbcf6d6ffbd32c706eb412fe3f70c01dd3b8996f7b614e"
+      "sha256": "5c70b7c5431ff8e84e42b20777698622a2a5917f5dc5687c2bc2d548faf191d3"
     },
     {
       "path": "security-reports/summary/policy.json",
@@ -455,27 +455,27 @@
     {
       "path": "security-reports/sbom/sbom-cyclonedx.json",
       "bytes": 9485,
-      "sha256": "e79b4b2a90f0c3f078d4935a520df10e70d7a4c3f9817c627202642569095384"
+      "sha256": "1988bd9ce197ed648e256530a445d80414231bc4980063119cc6e4dc67569029"
     },
     {
       "path": "security-reports/sbom/sbom-spdx.json",
       "bytes": 20051,
-      "sha256": "9e0dba5a300549a400c44cf18e6cafe0e38a1156f6246e028370cce67a633e98"
+      "sha256": "8cd3f11a0e8664559353d9fe9a41198e8f38b9e80e67f55e243109babf5913ca"
     },
     {
       "path": "security-reports/advisories/ADVISORY_SUMMARY.md",
       "bytes": 2499,
-      "sha256": "fa85a8ea0012f490abc7b7234e75c9c93e148dfcf8393e2b2d50860d04119755"
+      "sha256": "7950d2a627d92c0c1fa8004dd2213b4ea757af7934b13c2857c82ba4a4286bbe"
     },
     {
       "path": "security-reports/advisories/cisa_kev_latest.json",
       "bytes": 27512,
-      "sha256": "934ee3f626cc0946675307026095db24a4e0e255a6a77d275d6b3e3fbf9423bf"
+      "sha256": "e5d50daa9bbd2714af6b01531240581bd0b51c6dbfa4331f7c90f973a17391b1"
     },
     {
       "path": "security-reports/raw/conda-manifest.json",
       "bytes": 5289,
-      "sha256": "606ef220c1835cb1959067187942813aa178d8dd0f2b8aaadeff1f5bb3273265"
+      "sha256": "cae2c1bc79f3a4eaade12db140cfd7681f5e925d98ad1a8a77e176045516f9cc"
     },
     {
       "path": "security-reports/raw/gitleaks.json",
@@ -484,13 +484,13 @@
     },
     {
       "path": "security-reports/raw/semgrep.json",
-      "bytes": 5751,
-      "sha256": "7db6263cbc79fd57c2403091d1f648a1c79c99eb90f9ff8bacc09d1337b6c964"
+      "bytes": 5590,
+      "sha256": "12577ef02777c077b6040969799afa7f52e7647d6ba5e13c3a9fb84e73638899"
     },
     {
       "path": "security-reports/raw/trivy.json",
-      "bytes": 2280,
-      "sha256": "87d3e1073537a612264685b94883627973d5518971ec816fbb777e580b207633"
+      "bytes": 2273,
+      "sha256": "4364269580f3cd9ca7da32b7955fdc95e8c5ef68761e07b9138e9ccfb37e25fc"
     },
     {
       "path": "security-reports/sarif/gitleaks.sarif",
