@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d051-57b2-7ec4-acb8-31bbf4cc1fb6",
-  "CreatedAt": "2027-01-01T08:15:21.522968727Z",
-  "ArtifactID": "sha256:86221c7ed7f222a3dd0516e71f1a66559558505b3d3ec26150c716ca56b6d961",
+  "ReportID": "01a2d057-2d73-7afe-8346-9f809e9efade",
+  "CreatedAt": "2027-01-01T08:21:43.923721687Z",
+  "ArtifactID": "sha256:92ab8576d9421cc4cad7b59ebb385ddd9b4329ec14666b431732ab2dc2ae6f0b",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "7e9ad7bf16cb1d1afce1ce9848be49a9be0e2f88",
-    "CommitMsg": "fix(conda): binutils HTTPS mirrors and fetch timeout (#4)\n\n## 변경 요약\n- GitHub Actions에서 `ftp.gnu.org:443` 연결 타임아웃(`curl: (28)`)으로\n`binutils-2.47.tar.xz` 다운로드가 실패·지연되는 문제를 완화합니다.\n\n### 수정 내용 (`conda/build_fixes.sh`)\n- `curl`에 `--connect-timeout 15 --max-time 180 --retry 2` 추가 (기존\n`--proto '=https' --proto-redir '=https'` 유지)\n- `fetch` 함수가 여러 HTTPS URL을 순서대로 시도하고, 다운로드 성공 시 **동일한 SHA-256 검증**을 통과한\n경우에만 반환하도록 개선 (실패·해시 불일치 시 임시 파일 삭제 후 다음 미러 시도)\n- `binutils-2.47.tar.xz` 대체 미러 추가:\n  - `https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.xz`\n  - `https://sourceware.org/pub/binutils/releases/binutils-2.47.tar.xz`\n  - `https://mirrors.kernel.org/gnu/binutils/binutils-2.47.tar.xz`\n  - `https://ftpmirror.gnu.org/gnu/binutils/binutils-2.47.tar.xz`",
+    "Commit": "e02aa30e8ca3d486fe6c1f3dcb44897ff034df55",
+    "CommitMsg": "docs(security): 2026-12-30/31 CISA KEV 취약점 정보 반영 (#3)\n\n## 변경 요약",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "GitHub \u003cnoreply@github.com\u003e"
   },
