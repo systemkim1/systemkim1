@@ -11,6 +11,10 @@ on:
       - 'tests/versions.cjs'
       - 'tests/test_advisory_feed.py'
       - 'pyproject.toml'
+  workflow_run:
+    workflows: ['Security Scan, App, Conda & Container Suite (All-in-One)']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   schedule:
     # KST 03:17, 09:17, 15:17, 21:17 (best-effort)
@@ -22,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.event.repository.visibility == 'public'
+    if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && github.event.workflow_run.event != 'pull_request'
     uses: ./.github/workflows/bulletin-service.yml
   build:
     needs: verify
@@ -36,6 +40,10 @@ jobs:
       - name: Validate the public files and package only the blog
         run: |
           set -eu
+          python3 -m unittest discover -s tests -p test_overview.py
+          node --check site/security/report/report.js
+          python3 -m app.overview
+          test -s site/security/report/summary.json
           python3 -m app.bulletins --refresh
           test -s site/security/latest.json
           test -s site/security/index.html

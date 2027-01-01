@@ -33,3 +33,11 @@ python -m app.bulletins --refresh
 [자동 수집 표 검색](https://systemkim1.github.io/systemkim1/security/#automatic)은 화면에 제공한 행에서만 동작한다. 검색어를 외부로 전송하지 않는다. 검색 결과가 없더라도 설치 목록과 제조사 공지를 별도로 대조한다.
 
 빌드 시 curl이 필요하다. 지정된 KEV 미러와 NVD API만 HTTPS로 조회하며, 리디렉션·과대 응답·불완전한 자료는 배포하지 않는다. 공개 범위는 site 디렉터리로 한정한다.
+
+## 저장소 보안 점검 화면
+
+[점검 대시보드](https://systemkim1.github.io/systemkim1/security/report/)는 배포할 때 저장소에 기록된 최근 검사와 이전 최대 6회 검사를 한국 시간으로 표시한다. 외부 공지 수집 시각과 다를 수 있다. 상세 표의 검색어는 브라우저에서만 처리하며 현재 목록을 인쇄하거나 전체 공개 요약 JSON을 저장할 수 있다. 개별 경고의 근거는 검사 실행 기록과 security-reports/installed/review.md를 참고한다.
+
+기존 예약·수동·소스 변경 배포와 함께 main 통합 검사 성공 시 기본 브랜치의 게시 자료를 다시 반영한다. PR의 페이로드나 아티팩트는 읽지 않는다. 실행 URL, 커밋, 시각, 보고서 건수를 검증하고 일치하지 않으면 배포를 중단한다. 식별자를 기준으로 KEV와 대조하며 설치 상태별 판정은 별도로 유지한다. 비교 근거가 없으면 비교 불가로 표시한다.
+
+로컬 빌드는 저장소 루트에서 `python -m app.overview`를 실행한다. 생성한 summary.json은 Pages 배포용이며 커밋할 필요가 없다.

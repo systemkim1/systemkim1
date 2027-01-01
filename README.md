@@ -1,6 +1,6 @@
 # systemkim1의 잡동사니
 
-[보안 운영 원칙](SECURITY.md) · [실제 악용 취약점과 대조](security-reports/summary/KEV_MATCHES.md)
+[저장소 보안 점검 대시보드](https://systemkim1.github.io/systemkim1/security/report/) · [보안 운영 원칙](SECURITY.md) · [실제 악용 취약점과 대조](security-reports/summary/KEV_MATCHES.md)
 
 [🏠 블로그 홈](https://systemkim1.github.io/systemkim1/) · [정보보안기사 개념서](https://systemkim1.github.io/systemkim1/#study) · [과목별 개념신문](https://systemkim1.github.io/systemkim1/#papers) · [실기 보강편](https://systemkim1.github.io/systemkim1/#practice)
 
