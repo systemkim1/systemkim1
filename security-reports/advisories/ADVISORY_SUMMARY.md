@@ -1,12 +1,13 @@
 # External Advisory Summary (CISA KEV)
 
-- **Fetched (UTC)**: `2026-12-31T11:19:52Z`
-- **Catalog Version**: `2026.12.30`
-- **Total KEV Entries**: **1882**
-- **Added since `2026-12-24`**: **15**
+- **Fetched (UTC)**: `2027-01-01T00:44:57Z`
+- **Catalog Version**: `2026.12.31`
+- **Total KEV Entries**: **1883**
+- **Added since `2026-12-25`**: **16**
 
 | Date Added | Due Date | CVE | Vendor / Product | Name |
 | --- | --- | --- | --- | --- |
+| 2026-12-31 | 2027-01-03 | `CVE-2026-160777` | Halo Service Solutions / HaloPSA | Halo Service Solutions HaloPSA Authentication Bypass Using a |
 | 2026-12-30 | 2027-01-02 | `CVE-2026-94182` | PaperCut / PaperCut NG/MF | PaperCut NG/MF Weak Authentication Vulnerability |
 | 2026-12-30 | 2027-01-02 | `CVE-2026-160619` | PaperCut / MF | PaperCut MF Deserialization of Untrusted Data Vulnerability |
 | 2026-12-30 | 2027-01-13 | `CVE-2026-160618` | PaperCut / NG/MF | PaperCut MF External Control of File Name or Path Vulnerabil |

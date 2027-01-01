@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:20:19Z",
+  "generated_at": "2027-01-01T00:45:25Z",
   "total_checks": 18,
   "ok_count": 18,
   "issue_count": 0,
@@ -8,7 +8,7 @@
       "feature": "Trivy JSON",
       "file": "security-reports/raw/trivy.json",
       "status": "OK",
-      "detail": "2299 bytes",
+      "detail": "2279 bytes",
       "guide": ""
     },
     {
@@ -36,7 +36,7 @@
       "feature": "Semgrep JSON",
       "file": "security-reports/raw/semgrep.json",
       "status": "OK",
-      "detail": "5389 bytes",
+      "detail": "5358 bytes",
       "guide": ""
     },
     {
@@ -64,7 +64,7 @@
       "feature": "CISA KEV",
       "file": "security-reports/advisories/cisa_kev_latest.json",
       "status": "OK",
-      "detail": "25606 bytes",
+      "detail": "27512 bytes",
       "guide": ""
     },
     {
@@ -106,14 +106,14 @@
       "feature": "SHA-256 Checksums",
       "file": "lockfiles/checksums.sha256",
       "status": "OK",
-      "detail": "6810 bytes",
+      "detail": "6999 bytes",
       "guide": ""
     },
     {
       "feature": "Manifest JSON",
       "file": "lockfiles/manifest.json",
       "status": "OK",
-      "detail": "17222 bytes",
+      "detail": "17547 bytes",
       "guide": ""
     },
     {

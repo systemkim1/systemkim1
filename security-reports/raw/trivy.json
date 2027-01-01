@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2cbd3-967e-729e-8232-9cbd14e0ed25",
-  "CreatedAt": "2026-12-31T11:19:31.198172388Z",
-  "ArtifactID": "sha256:dfd94a0027caaa204a5f150a9aa0ebf1c3e88a332384eca7faa3f5a0417701a5",
+  "ReportID": "01a2ceb4-bfa0-78ff-9649-3215e42856d9",
+  "CreatedAt": "2027-01-01T00:44:41.760590864Z",
+  "ArtifactID": "sha256:10c96682aa2ab7cd311faede00f76b6ed3349372f8c7188f4996ea7acd71bca2",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "61af351c192a9cc9fd89a9bde81a7e1655176cac",
-    "CommitMsg": "chore(security): record verified package builds, lockfiles and reports [skip ci]",
-    "Author": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e",
-    "Committer": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e"
+    "Commit": "36c4aaf945010b83934eb5ff7e4dbe32804deedc",
+    "CommitMsg": "Publish a searchable security report with verified scan history, KEV filters and print support",
+    "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {

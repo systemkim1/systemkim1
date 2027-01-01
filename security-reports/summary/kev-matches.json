@@ -1,8 +1,8 @@
 {
   "status": "no_match",
-  "commit": "61af351c192a9cc9fd89a9bde81a7e1655176cac",
-  "catalog_version": "2026.12.30",
-  "catalog_count": 1882,
+  "commit": "36c4aaf945010b83934eb5ff7e4dbe32804deedc",
+  "catalog_version": "2026.12.31",
+  "catalog_count": 1883,
   "unique_cves": 22,
   "matched_count": 0,
   "matches": []
