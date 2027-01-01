@@ -1,9 +1,9 @@
 version: 1
-generated_at: "2027-01-01T00:44:58Z"
+generated_at: "2027-01-01T01:05:50Z"
 python_version: "3.15.3"
 metadata:
   sources:
-    environment.yml: "4a9f7a4bfe271f6128443c227b29106e1ccdc6a60ad1b488edcac988f5d42643"
+    environment.yml: "a6fb2e3fba8cde6f5c88671f3d547c1d7b5ea56a1cdd3821ea25e7a34a5b7224"
     app/requirements.txt: "a691bcaa2076aaf36ec40c804dca87706fcfec7ea3f7c31dc9629ad604914baf"
     pyproject.toml: "295fb40f6e696d4973ac9cfd587bbfee8743fa65ea705809adf88eb50f6c35a0"
   platforms:

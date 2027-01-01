@@ -72,7 +72,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85091",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "backport",
-    "reason": "conda-forge 빌드 4에서 수정 패치 반영"
+    "reason": "conda-forge 빌드 4의 수정 라이브러리 로드 경로·해시·압축 왕복 확인"
   },
   {
     "tool": "grype-upstream",
@@ -252,7 +252,7 @@
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
     "description": "Check upstream identities and Conda build backports before remediation.",
     "state": "outside-scope",
-    "reason": "검사한 Conda 환경에 mount 명령 없음"
+    "reason": "Conda 환경에 mount 및 libmount.so 없음"
   },
   {
     "tool": "grype-upstream",

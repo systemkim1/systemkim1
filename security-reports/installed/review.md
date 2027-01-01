@@ -15,7 +15,7 @@ Linux의 connect·exec 및 SQLite 차단은 대시보드 프로세스에 한정�
 | libgcc 16.2.0 | CVE-2023-4039 | MEDIUM | outside-scope | AArch64 대상 컴파일러 문제. 이 환경은 x86-64 런타임 |
 | libgomp 16.2.0 | CVE-2023-4039 | MEDIUM | outside-scope | AArch64 대상 컴파일러 문제. 이 환경은 x86-64 런타임 |
 | python 3.15.3 | CVE-2026-147483 | MEDIUM | source-fixed | CPython 3.15 공식 수정 모듈 SHA-256 확인 |
-| libzlib 1.3.2 | CVE-2026-85091 | HIGH | backport | conda-forge 빌드 4에서 수정 패치 반영 |
+| libzlib 1.3.2 | CVE-2026-85091 | HIGH | backport | conda-forge 빌드 4의 수정 라이브러리 로드 경로·해시·압축 왕복 확인 |
 | libsqlite 3.55.0 | CVE-2026-154740 | HIGH | source-fixed | SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과 |
 | libsqlite 3.55.0 | CVE-2026-154739 | HIGH | source-fixed | SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과 |
 | libuuid 2.42.4 | CVE-2026-3184 | MEDIUM | outside-scope | 검사한 Conda 환경에 login 명령 없음 |
@@ -27,7 +27,7 @@ Linux의 connect·exec 및 SQLite 차단은 대시보드 프로세스에 한정�
 | ld_impl_linux-64 2.46.1 | CVE-2026-3441 | HIGH | source-fixed | GNU ld 2.47 소스 빌드 검증. Conda 원본 메타데이터는 2.46.1 |
 | libsqlite 3.55.0 | CVE-2026-152923 | MEDIUM | source-fixed | SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과 |
 | python 3.15.3 | CVE-2026-16052 | LOW | outside-range | CVE 등록기관의 3.15 계열 영향 범위는 3.15.3 미만 |
-| libuuid 2.42.4 | CVE-2026-53613 | HIGH | outside-scope | 검사한 Conda 환경에 mount 명령 없음 |
+| libuuid 2.42.4 | CVE-2026-53613 | HIGH | outside-scope | Conda 환경에 mount 및 libmount.so 없음 |
 | python 3.15.3 | CVE-2026-103995 | LOW | outside-range | CVE 등록기관의 3.15 계열 영향 범위는 3.15.3 미만 |
 | ld_impl_linux-64 2.46.1 | CVE-2026-4647 | MEDIUM | source-fixed | GNU ld 2.47 소스 빌드 검증. Conda 원본 메타데이터는 2.46.1 |
 | python 3.15.3 | CVE-2026-115791 | MEDIUM | outside-range | CVE 등록기관의 3.15 계열 영향 범위는 3.15.3 미만 |

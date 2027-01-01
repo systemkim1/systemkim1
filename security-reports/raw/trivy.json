@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2ceb4-bfa0-78ff-9649-3215e42856d9",
-  "CreatedAt": "2027-01-01T00:44:41.760590864Z",
-  "ArtifactID": "sha256:10c96682aa2ab7cd311faede00f76b6ed3349372f8c7188f4996ea7acd71bca2",
+  "ReportID": "01a2cec7-b81b-7a15-a597-58e5e932eae8",
+  "CreatedAt": "2027-01-01T01:05:25.019662064Z",
+  "ArtifactID": "sha256:d2112bac79cf503c2e66f9240264643e8531fbb2a5979da098a56a6d4608d2a4",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "36c4aaf945010b83934eb5ff7e4dbe32804deedc",
-    "CommitMsg": "Publish a searchable security report with verified scan history, KEV filters and print support",
+    "Commit": "7badd3611a70586e823e8493a2350fe72094fe3e",
+    "CommitMsg": "Recheck 23 package matches against installed files, pin patched zlib and refresh the profile after validated scans",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
