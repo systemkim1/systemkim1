@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d078-c287-725b-aad6-1abe6e8115c7",
-  "CreatedAt": "2027-01-01T08:58:24.775155758Z",
-  "ArtifactID": "sha256:92fc13f92bddc722362dfe15e41e00d84d91f528f87c5c9988a6977bf224b53c",
+  "ReportID": "01a2d102-0b7c-724c-a526-7b142a15a3e2",
+  "CreatedAt": "2027-01-01T11:28:21.884151613Z",
+  "ArtifactID": "sha256:e271fa5a86ce27c8bc2d7a329fe4677bee36d2f839f51c9960fcf74eff9cca4e",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "816c86f364241e6639cb47bac22eb501e745b7e6",
-    "CommitMsg": "docs(jobs): 잡코리아 IT인프라 채용 공고 정리 (2027-01-01) (#6)\n\n## 변경 내용\n- `docs/jobs-it-infra-20270101.md` 업데이트:\n- 잡코리아 로그인 기반 **`AI추천 (새로운 추천공고)` · `딱! 맞는 원픽 공고`**에서 선별한 서울·경기 정규직 맞춤\n공고 **12건** 및 적합 사유, 마감 임박 공고 목록을 추가했습니다.\n  - 기존 일반 검색(`IT인프라`, 서울·경기, 정규직, 총 993건) 공고 **10건**을 하단 섹션에 유지했습니다.\n- 기존 자동화/테스트가 참조하는 `README.md`, `app/bulletins.py`,\n`scripts/bulletin.html` 등은 수정하지 않았습니다.\n\n## 개인정보 보호 참고\n- 공개 저장소인 점을 고려해 이력서의 세부 정보(성명·연락처·학교명·부서명·희망연봉·상세 재직기간 등)는 포함하지 않았습니다.",
+    "Commit": "442543a322c800b34a9552d21bd10cb64dec3138",
+    "CommitMsg": "docs: add 13 verified JobKorea security and infrastructure openings and profile links [skip ci]",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
-    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {

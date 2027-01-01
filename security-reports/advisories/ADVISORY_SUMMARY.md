@@ -1,6 +1,6 @@
 # External Advisory Summary (CISA KEV)
 
-- **Fetched (UTC)**: `2027-01-01T08:58:43Z`
+- **Fetched (UTC)**: `2027-01-01T11:28:47Z`
 - **Catalog Version**: `2026.12.31`
 - **Total KEV Entries**: **1883**
 - **Added since `2026-12-25`**: **16**

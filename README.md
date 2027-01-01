@@ -23,7 +23,7 @@
 통합 검사가 끝나면 아래 표를 갱신합니다. 대상은 GitHub Actions에서 구성한 Linux x86-64 프로젝트 환경입니다. 미탐지만으로 수정 완료를 판정하지 않습니다.
 
 <!-- scan:start -->
-**2027-01-01 17:58 KST** · [실행 기록](https://github.com/systemkim1/systemkim1/actions/runs/53115904076) · [검사한 소스](https://github.com/systemkim1/systemkim1/tree/816c86f364241e6639cb47bac22eb501e745b7e6)
+**2027-01-01 20:28 KST** · [실행 기록](https://github.com/systemkim1/systemkim1/actions/runs/53131629796) · [검사한 소스](https://github.com/systemkim1/systemkim1/tree/442543a322c800b34a9552d21bd10cb64dec3138)
 
 | 검사 범위 | 결과 |
 |---|---|
