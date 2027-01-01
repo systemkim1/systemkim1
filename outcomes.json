@@ -1615,5 +1615,15 @@
       "new_sample": {},
       "removed_sample": {}
     }
+  },
+  {
+    "key": "53147249682-1",
+    "source": "e5faefccdc6d79329449c3a58a84eda52458edbd",
+    "published": null,
+    "scan": "failure",
+    "locks": "skipped",
+    "time": "2027-01-01T13:51:25+00:00",
+    "result": "check_failed",
+    "packages": null
   }
 ]
