@@ -29,14 +29,20 @@ def classify(issue, records, checks):
         if n in PY_OPEN:
             return "open", "3.15.4 미만 영향. Linux 서버 프로세스의 connect 차단. 수정 빌드 필요"
     if name == "libzlib" and n == "85091" and ver == "1.3.2" and row["build"] == "hc0fcb76_4":
-        return "backport", "conda-forge 빌드 4에서 수정 패치 반영"
+        if proof.get("libzlib") == "46f68fad1dce0f9b962acab3c40124d3d5c70693b2b0a520efe2bbad97d30f2e":
+            return "backport", "conda-forge 빌드 4의 수정 라이브러리 로드 경로·해시·압축 왕복 확인"
+        return "review", "libzlib 실행 파일 증거 미확인"
     if name == "libsqlite" and ver == checks.get("sqlite") == "3.55.0" and n in SQLITE and checks.get("fts5"):
         if proof.get("fts5"):
             return "source-fixed", "SQLite 3.55.0에 FTS5 수정 4개 적용, 실제 로드 및 무결성 검사 통과"
         return "open", "FTS5 활성. 서버의 SQLite 사용 제한. 라이브러리 패치 필요"
     tool = None
     if name == "libuuid" and ver == "2.42.4":
-        tool = {"3184": "login", "53613": "mount"}.get(n)
+        if n == "53613":
+            if all(checks["tools"].get(t) is False for t in ("mount", "libmount")):
+                return "outside-scope", "Conda 환경에 mount 및 libmount.so 없음"
+            return unknown
+        tool = {"3184": "login"}.get(n)
     if name == "ld_impl_linux-64" and ver == "2.46.1":
         if n in {"6844", "6845"}:
             tool = "readelf"
@@ -79,4 +85,40 @@ def review(out: Path, issues, packages):
                      f"[{name} 배포 빌드](https://anaconda.org/conda-forge/{name}/files)")
     (out / "review.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out / "review.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
+    tracked = reassess(records, checks, issues)
+    (out / "baseline.json").write_text(json.dumps(tracked, ensure_ascii=False, indent=2) + "\n")
+    table = ["# 기존 경고의 설치 환경 재검증", "",
+             "Linux x86-64 전용 Conda 환경에서 설치 근거와 스캐너 탐지 여부를 따로 기록합니다.",
+             "미탐지는 수정의 근거로 사용하지 않습니다. 버전이나 근거가 달라지면 재검토합니다.", "",
+             "[검사 근거](component-checks.json) · [판정 기준](../../docs/source-fixes.md) · [신규 포함 전체 결과](review.md)", "",
+             "| 패키지 | 설치 버전 | 등록 정보 | 이번 탐지 | 판정 | 근거 |", "|---|---|---|---|---|---|"]
+    for r in tracked:
+        detected = "탐지" if r["detected"] else "미탐지"
+        table.append(("| {package} | {installed_version} | [{id}](https://www.cve.org/CVERecord?id={id}) | "
+                      + detected + " | {state} | {reason} |").format(**r))
+    (out / "baseline.md").write_text("\n".join(table) + "\n", encoding="utf-8")
     return counts
+
+
+# Frozen package/CVE pairs. Always reassess, even when a scanner drops a match.
+BASELINE = {
+    "python": {"2026-" + n for n in PY_FIXED | PY_OPEN},
+    "libsqlite": {"2026-" + n for n in SQLITE},
+    "libgcc": {"2023-4039"}, "libgomp": {"2023-4039"},
+    "libuuid": {"2026-3184", "2026-53613"},
+    "libzlib": {"2026-85091"},
+    "ld_impl_linux-64": {"2026-" + n for n in ("3441", "3442", "4647", "6844", "6845")},
+}
+
+
+def reassess(records, checks, issues):
+    seen = {(i["package"], i["id"], i["installed_version"]) for i in issues if i["tool"] == "grype-upstream"}
+    rows = []
+    for name, ids in BASELINE.items():
+        version = records.get(name, {}).get("version")
+        for suffix in sorted(ids):
+            cve = "CVE-" + suffix
+            row = dict(tool="grype-upstream", package=name, id=cve, installed_version=version)
+            state, reason = classify(row, records, checks)
+            rows.append(dict(**row, detected=(name, cve, version) in seen, state=state, reason=reason))
+    return rows

@@ -58,6 +58,7 @@ def verify(py, packages, output):
     for name in tools:
         tools[name] |= any(p.is_file() and (p.name == name or p.name.endswith("-" + name))
                            for p in prefix.rglob("*" + name))
+    tools["libmount"] = any(p.is_file() for p in prefix.rglob("libmount.so*"))
     bfd = sorted(str(p.relative_to(prefix)) for p in prefix.rglob("libbfd*") if p.is_file())
     linker = next(iter(sorted((prefix / "bin").glob("*-ld"))), prefix / "bin/ld")
     formats = subprocess.check_output([str(linker), "-V"], text=True, stderr=subprocess.STDOUT) if linker.is_file() else None

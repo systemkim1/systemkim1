@@ -1,16 +1,29 @@
 # systemkim1의 잡동사니
 
-[저장소 보안 점검 대시보드](https://systemkim1.github.io/systemkim1/security/report/) · [보안 운영 원칙](SECURITY.md) · [실제 악용 취약점과 대조](security-reports/summary/KEV_MATCHES.md)
+**서버를 돌보고 코드를 고치며, 같은 문제가 생겼을 때 다시 펼쳐 보는 기술 블로그입니다.**
 
-[🏠 블로그 홈](https://systemkim1.github.io/systemkim1/) · [정보보안기사 개념서](https://systemkim1.github.io/systemkim1/#study) · [과목별 개념신문](https://systemkim1.github.io/systemkim1/#papers) · [실기 보강편](https://systemkim1.github.io/systemkim1/#practice)
+[블로그 홈](https://systemkim1.github.io/systemkim1/) · [보안 대시보드](https://systemkim1.github.io/systemkim1/security/report/) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
 
-**서버를 돌보고, 코드를 고치고, 같은 문제를 다시 만났을 때 펼쳐 보는 기술 블로그**
+안녕하세요, **systemkim1**입니다. 서버 운영과 백업에 관심이 많고, 반복해서 확인하는 일은 Python과 GitHub Actions로 자동화하고 있습니다.
 
-[실제 악용 사례 4건과 대응 절차](https://systemkim1.github.io/systemkim1/security/#priority) · [보안 공지와 버전 확인](https://systemkim1.github.io/systemkim1/security/) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [보안 점검 기록](#보안-점검-기록) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
+‘잡동사니’라는 이름을 붙인 건 사소해 보이는 기록이 나중에 가장 쓸모 있을 때가 많아서입니다. 한 줄짜리 오류 메시지에서 시작해 원인과 수정 방법, 다시 같은 문제가 생기지 않는지 확인한 과정까지 기록합니다.
 
-안녕하세요, **systemkim1**입니다. 서버 운영과 백업에 관심이 많고, 반복해서 확인하는 일은 Python과 GitHub Actions로 하나씩 자동화하고 있습니다.
+## 어디부터 읽을까요?
 
-‘잡동사니’라는 이름을 붙인 건 사소해 보이는 기록이 나중에 가장 쓸모 있을 때가 많아서입니다. 한 줄짜리 오류 메시지, 설정 하나를 바꾼 이유, 수정한 코드가 제대로 동작하는지 확인한 방법을 이곳에 모읍니다.
+| 관심사 | 바로가기 |
+|---|---|
+| 정보보안기사 공부 | [개념서](https://systemkim1.github.io/systemkim1/#study) · [과목별 개념신문](https://systemkim1.github.io/systemkim1/#papers) · [실기 보강편](https://systemkim1.github.io/systemkim1/#practice) |
+| 보안 공지 따라가기 | [실제 악용 사례와 대응](https://systemkim1.github.io/systemkim1/security/#priority) · [보안 공지와 버전 확인](https://systemkim1.github.io/systemkim1/security/) |
+| 설치된 패키지 확인 | [기존 23건 재검증](security-reports/installed/baseline.md) · [전체 경고와 판정](security-reports/installed/review.md) · [소스 패치 재설치](docs/source-fixes.md) |
+| 운영과 신고 | [보안 운영 원칙](SECURITY.md) · [실제 악용 목록 대조](security-reports/summary/KEV_MATCHES.md) · [보안 점검 기록](#보안-점검-기록) |
+
+## 최근 점검과 개발 현황
+
+통합 검사가 끝나면 아래 표를 갱신합니다. 대상은 GitHub Actions에서 구성한 Linux x86-64 프로젝트 환경입니다. 미탐지만으로 수정 완료를 판정하지 않습니다.
+
+<!-- scan:start -->
+[최근 검사 보고서](security-reports/summary/SECURITY_REPORT.md) · [변경 이력](https://github.com/systemkim1/systemkim1/commits/main/)
+<!-- scan:end -->
 
 ## 개발 노트
 
@@ -31,7 +44,7 @@ pytest가 실행할 테스트를 하나도 찾지 못했습니다. 그래서 [�
 
 ### 02 · Python은 설치됐는데 Conda 작업만 실패한 이유
 
-Conda 작업은 패키지를 설치하기도 전에 멈췄습니다. 워크플로가 `Python 2.9`를 요청하고 있었기 때문입니다. 프로젝트의 [환경 설정 파일](https://github.com/systemkim1/systemkim1/blob/main/environment.yml)에는 이미 Python 3.12가 지정돼 있었습니다.
+Conda 작업은 패키지를 설치하기도 전에 멈췄습니다. 워크플로가 `Python 2.9`를 요청하고 있었기 때문입니다. 프로젝트의 [환경 설정 파일](https://github.com/systemkim1/systemkim1/blob/main/environment.yml)에는 당시 Python 3.12가 지정돼 있었습니다.
 
 Conda 작업이 이 파일을 읽어 환경을 만들도록 바꿨습니다. Python 3.15 작업과 Conda 작업은 같은 테스트를 실행하므로, 한쪽에서만 문제가 생기면 환경 차이부터 살펴볼 수 있습니다.
 
@@ -45,6 +58,12 @@ Conda 작업이 이 파일을 읽어 환경을 만들도록 바꿨습니다. Pyt
 
 이 일을 겪고 나서 자동화의 마지막 단계에는 **결과물이 필요한 위치에 실제로 저장됐는지** 확인하는 절차를 넣었습니다.
 
+### 04 · 패치를 적용해도 경고가 남는 이유
+
+패키지 목록에는 원래 버전이 남아 있어도 실행 중인 프로그램이 불러온 파일은 달라질 수 있습니다. 그래서 원본 경고를 보존하고 Python 모듈의 해시, SQLite의 로드 경로와 검색 결과, 링커의 실제 버전, zlib의 압축·복원 결과를 따로 확인합니다.
+
+[설치 근거 보기](security-reports/installed/component-checks.json) · [판정 코드](conda/review_matches.py) · [소개 자동 갱신 코드](scripts/profile_update.py)
+
 ## 프로젝트 둘러보기
 
 이 저장소에서는 **보안 점검 결과를 모아 보여 주는 Python 대시보드**를 만들고 있습니다. 화면에 표시된 숫자가 어디에서 왔는지 궁금하다면 아래 순서로 따라가 보세요.
@@ -55,6 +74,7 @@ Conda 작업이 이 파일을 읽어 환경을 만들도록 바꿨습니다. Pyt
 | 2. 집계 | 도구마다 형식이 다른 결과를 어떻게 합칠까? | [보고서 집계 스크립트](https://github.com/systemkim1/systemkim1/blob/main/scripts/aggregate_security_reports.py) |
 | 3. 비교 | 이전 점검에서 사라진 항목과 새로 생긴 항목은 무엇일까? | [점검 결과 비교 코드](https://github.com/systemkim1/systemkim1/blob/main/scripts/compare_snapshots.py) |
 | 4. 표시 | 같은 결과를 웹 화면과 JSON API로 어떻게 제공할까? | [Python 서버](https://github.com/systemkim1/systemkim1/blob/main/app/server.py) |
+| 5. 공개 | 검사한 커밋과 실행 번호를 대조하고 공개할 정보만 추립니다. | [대시보드 생성 코드](app/overview.py) |
 
 ## 보안 점검 기록
 

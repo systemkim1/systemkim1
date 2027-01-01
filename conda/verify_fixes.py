@@ -7,15 +7,31 @@ import sqlite3
 import ssl
 import subprocess
 import sys
+import zlib
+
+
+def check_zlib(prefix, mappings):
+    # conda-forge/linux-64 libzlib-1.3.2-hc0fcb76_4, info/paths.json
+    library = (prefix / "lib/libz.so.1").resolve(strict=True)
+    if not library.is_relative_to(prefix) or not any(
+            line.endswith(" " + str(library)) for line in mappings):
+        raise RuntimeError("Expected the project zlib mapping")
+    digest = hashlib.sha256(library.read_bytes()).hexdigest()
+    if (digest != "46f68fad1dce0f9b962acab3c40124d3d5c70693b2b0a520efe2bbad97d30f2e"
+            or zlib.ZLIB_RUNTIME_VERSION != "1.3.2"
+            or zlib.decompress(zlib.compress(b"dashboard")) != b"dashboard"):
+        raise RuntimeError("Unverified libzlib backport")
+    return digest
 
 
 def verify():
     prefix = Path(sys.prefix).resolve()
-    evidence = {}
+    evidence = {"libzlib": check_zlib(prefix, Path("/proc/self/maps").read_text().splitlines())}
     if sys.version_info[:3] == (3, 15, 3):
         for mod, digest in ((ssl, "d456e596ad10944fcc15b9b38cb0df89cf714af5ebfbcdd4f3a07aba5ba1e0d5"),
                             (http.client, "3fb24aa27018252f986a06f1269b8c8d237d502f6607299efb86d48b136382d5")):
-            if hashlib.sha256(Path(mod.__file__).read_bytes()).hexdigest() != digest:
+            if (not Path(mod.__file__).resolve().is_relative_to(prefix)
+                    or hashlib.sha256(Path(mod.__file__).read_bytes()).hexdigest() != digest):
                 raise RuntimeError(f"Unexpected module {mod.__name__}")
             evidence[mod.__name__] = digest
     if sqlite3.sqlite_version == "3.55.0":
@@ -38,7 +54,7 @@ def verify():
         if not files or any(hashlib.sha256(p.read_bytes()).hexdigest() != digest for p in files):
             raise RuntimeError("Unverified GNU linker")
         banner = subprocess.check_output([str(files[0]), "--version"], text=True).splitlines()[0]
-        if "2.47" not in banner:
+        if banner.split()[-1].split(".")[:2] != ["2", "47"]:
             raise RuntimeError("Wrong GNU linker")
         evidence.update(linker=banner, ld=digest)
     return evidence

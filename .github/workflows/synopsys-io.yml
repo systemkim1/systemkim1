@@ -71,7 +71,7 @@ jobs:
           mkdir -p "$SCRIPT_DIR" "$APP_DIR" "$CONDA_DIR" "$LOCKFILE_DIR" "$RAW_DIR" "$SARIF_DIR" "$SUMMARY_DIR" "$LATEST_DIR" "$ARCHIVE_DIR" "$SBOM_DIR" "$ADVISORY_DIR" "$MIGRATION_DIR/backups" "$LOG_DIR"
           # Never reuse a previous run's scanner inputs or SARIF on failure.
           rm -f "$RAW_DIR"/{trivy,semgrep,gitleaks}.json "$SARIF_DIR"/{trivy,semgrep,gitleaks}.sarif
-          rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks,review}.json "$REPORT_DIR/installed/review.md" "$REPORT_DIR/installed/README.md"
+          rm -f "$REPORT_DIR/installed/"{findings,inventory,summary,component-checks,review,baseline}.json "$REPORT_DIR/installed/baseline.md" "$REPORT_DIR/installed/review.md" "$REPORT_DIR/installed/README.md"
           rm -f "$SUMMARY_DIR"/{metadata,all-vulnerabilities,policy}.json "$ADVISORY_DIR/cisa_kev_latest.json"
           rm -f "$SUMMARY_DIR"/{kev-matches.json,KEV_MATCHES.md}
           rm -f "$SBOM_DIR"/{sbom-cyclonedx,sbom-spdx}.json
@@ -291,7 +291,8 @@ jobs:
             fi
             cp "$RUNNER_TEMP/patch-plan.json" "$REPORT_DIR/installed/patch-plan.json"
           fi
-          git add -- "$REPORT_DIR" "$LOCKFILE_DIR"
+          python -m scripts.profile_update
+          git add -- "$REPORT_DIR" "$LOCKFILE_DIR" README.md
           if git diff --cached --quiet; then
             echo "No main artifact changes to commit."
           else

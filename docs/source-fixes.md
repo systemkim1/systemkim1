@@ -11,3 +11,11 @@ Linux x86-64 전용 프로젝트 환경에서만 사용한다. Bash, GCC, make, 
 원본 Conda 메타데이터를 유지한다. 따라서 Grype의 버전 탐지 건수에는 소스 수정이 반영되지 않는다. 환경을 재설치하거나 업데이트하면 빌드와 검증을 다시 실행해야 한다. 다른 버전으로 변경되면 기존 수정 판정을 자동 승계하지 않는다.
 
 메일의 counts는 검사한 10건 중 소스 수정 확인 수와 추가 확인 수이다. Gmail 발송 성공·실패 수는 실제 발송 결과를 기준으로 별도 확인한다.
+
+## 기존 23건을 다시 확인하는 방법
+
+[재검증 표](../security-reports/installed/baseline.md)는 패키지와 CVE를 한 쌍으로 추적한다. 원본 탐지 유무와 설치 판정을 분리한다. 등록 범위와 수정 커밋은 [CVE 등록 기록](https://github.com/CVEProject/cvelistV5)과 [패치별 링크](patch-cycle.md)를 참고한다. 이전 빌드의 판정을 새 버전에 자동 승계하지 않는다.
+
+- libzlib은 [conda-forge 배포 파일](https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda)의 CVE-2026-85091 패치와 info/paths.json을 기준으로 삼는다. 프로젝트의 libz.so.1이 실제로 매핑되어 있는지 확인하고 SHA-256과 실행 버전, 압축·복원 결과를 검사한다.
+- util-linux의 mount 관련 경고는 프로젝트 내 mount 명령과 libmount.so 계열 파일이 모두 없을 때만 적용 대상에서 제외한다. 호스트의 시스템 도구는 별도 점검 대상이다.
+- 통합 검사에서 README의 scan 표시 사이만 다시 쓴다. 소스 커밋과 실행 번호가 일치해야 한다. 기능별 표에는 검사한 커밋에서 해당 경로를 마지막으로 변경한 커밋을 연결한다. 자동 생성된 보고서와 잠금 파일 변경은 기능 변경에 포함하지 않는다.

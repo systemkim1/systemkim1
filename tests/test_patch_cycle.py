@@ -17,7 +17,7 @@ def test_current_build_and_rebuild():
     assert select(SOURCE, IMAGE, rows) == (SOURCE, IMAGE)
     rows["libsqlite"].update(build="trial_9999", build_number=9999)
     assert "trial_9999" in select(SOURCE, IMAGE, rows)[0]
-    assert "libzlib=1.3.2=*_4" in relax(SOURCE)
+    assert "libzlib=1.3.2=hc0fcb76_4" in relax(SOURCE)
 
 
 def test_python_patch_changes_both_pins():

@@ -14,6 +14,6 @@ dependencies:
   - pytest==9.2.0
   - ca-certificates==2026.11.20
   - tzdata==2026e
-  - libzlib=1.3.2=*_4
+  - libzlib=1.3.2=hc0fcb76_4
   - pip:
       - flake8==7.5.0
