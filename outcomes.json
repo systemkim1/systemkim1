@@ -1625,5 +1625,79 @@
     "time": "2027-01-01T13:51:25+00:00",
     "result": "check_failed",
     "packages": null
+  },
+  {
+    "key": "53147281037-1",
+    "source": "3e764847c4bb9e2fb412d821a6d1cb52478e2a4f",
+    "published": "7f9c94977e736c603d723df1d26ca3bad1ed73de",
+    "scan": "success",
+    "locks": "success",
+    "time": "2027-01-01T13:55:46+00:00",
+    "result": "unchanged",
+    "packages": {
+      "python": {
+        "before": [
+          "3.15.3",
+          "hbb36913_101_cp315"
+        ],
+        "after": [
+          "3.15.3",
+          "hbb36913_101_cp315"
+        ],
+        "states": {
+          "CVE-2026-147483": "source-fixed",
+          "CVE-2026-19552": "source-fixed"
+        }
+      },
+      "libsqlite": {
+        "before": [
+          "3.55.0",
+          "h0737f62_100"
+        ],
+        "after": [
+          "3.55.0",
+          "h0737f62_100"
+        ],
+        "states": {
+          "CVE-2026-154740": "source-fixed",
+          "CVE-2026-154739": "source-fixed",
+          "CVE-2026-154742": "source-fixed",
+          "CVE-2026-154741": "source-fixed",
+          "CVE-2026-152923": "source-fixed"
+        }
+      },
+      "ld_impl_linux-64": {
+        "before": [
+          "2.46.1",
+          "bootstrap_ha15bf96_3"
+        ],
+        "after": [
+          "2.46.1",
+          "bootstrap_ha15bf96_3"
+        ],
+        "states": {
+          "CVE-2026-3441": "source-fixed",
+          "CVE-2026-3442": "source-fixed",
+          "CVE-2026-4647": "source-fixed"
+        }
+      }
+    },
+    "counts": {
+      "tracked": 10,
+      "source_fixed": 10,
+      "needs_confirmation": 0,
+      "by_package": {
+        "python": 2,
+        "libsqlite": 5,
+        "ld_impl_linux-64": 3
+      }
+    },
+    "changes": {
+      "baseline": false,
+      "new": 0,
+      "no_longer_detected": 0,
+      "new_sample": {},
+      "removed_sample": {}
+    }
   }
 ]
