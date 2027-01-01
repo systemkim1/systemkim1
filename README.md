@@ -2,7 +2,7 @@
 
 **서버를 돌보고 코드를 고치며, 같은 문제가 생겼을 때 다시 펼쳐 보는 기술 블로그입니다.**
 
-[블로그 홈](https://systemkim1.github.io/systemkim1/) · [보안 대시보드](https://systemkim1.github.io/systemkim1/security/report/) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
+[블로그 홈](https://systemkim1.github.io/systemkim1/) · [보안 대시보드](https://systemkim1.github.io/systemkim1/security/report/) · [IT 취업공고 모음집](jobs/README.md) · [개발 노트](#개발-노트) · [프로젝트 둘러보기](#프로젝트-둘러보기) · [전체 저장소](https://github.com/systemkim1?tab=repositories)
 
 안녕하세요, **systemkim1**입니다. 서버 운영과 백업에 관심이 많고, 반복해서 확인하는 일은 Python과 GitHub Actions로 자동화하고 있습니다.
 
@@ -12,6 +12,7 @@
 
 | 관심사 | 바로가기 |
 |---|---|
+| IT 취업 준비 | [신입·경력무관 공고](jobs/README.md#신입-지원-가능) · [경력직 공고](jobs/README.md#경력직) · [전체 목록 CSV](jobs/jobs.csv) |
 | 정보보안기사 공부 | [개념서](https://systemkim1.github.io/systemkim1/#study) · [과목별 개념신문](https://systemkim1.github.io/systemkim1/#papers) · [실기 보강편](https://systemkim1.github.io/systemkim1/#practice) |
 | 보안 공지 따라가기 | [실제 악용 사례와 대응](https://systemkim1.github.io/systemkim1/security/#priority) · [보안 공지와 버전 확인](https://systemkim1.github.io/systemkim1/security/) |
 | 설치된 패키지 확인 | [기존 23건 재검증](security-reports/installed/baseline.md) · [전체 경고와 판정](security-reports/installed/review.md) · [소스 패치 재설치](docs/source-fixes.md) |
@@ -22,7 +23,7 @@
 통합 검사가 끝나면 아래 표를 갱신합니다. 대상은 GitHub Actions에서 구성한 Linux x86-64 프로젝트 환경입니다. 미탐지만으로 수정 완료를 판정하지 않습니다.
 
 <!-- scan:start -->
-**2027-01-01 17:22 KST** · [실행 기록](https://github.com/systemkim1/systemkim1/actions/runs/53112076254) · [검사한 소스](https://github.com/systemkim1/systemkim1/tree/e02aa30e8ca3d486fe6c1f3dcb44897ff034df55)
+**2027-01-01 22:35 KST** · [실행 기록](https://github.com/systemkim1/systemkim1/actions/runs/53145489991) · [검사한 소스](https://github.com/systemkim1/systemkim1/tree/78df99598575046720fd750bcbb4fe25cf0689b9)
 
 | 검사 범위 | 결과 |
 |---|---|
@@ -42,9 +43,9 @@ Conda 설치 기록은 Python 3.15.3, SQLite 3.55.0, ld 2.46.1, libzlib 1.3.2입
 | Python 서버와 API | 2026-12-30 | [변경 내용 18696cb](https://github.com/systemkim1/systemkim1/commit/18696cb8b256d546471acae6fc1ff8e6a1fcf852) |
 | 홈페이지와 보안 보고서 | 2027-01-01 | [변경 내용 6fbecbb](https://github.com/systemkim1/systemkim1/commit/6fbecbbb9c4c53560a02933362822f6c8fb31cac) |
 | 설치·패치와 의존성 | 2027-01-01 | [변경 내용 6130e8e](https://github.com/systemkim1/systemkim1/commit/6130e8e585fd0426669e382db25d404deea25e30) |
-| 검사·자동화 | 2027-01-01 | [변경 내용 6fbecbb](https://github.com/systemkim1/systemkim1/commit/6fbecbbb9c4c53560a02933362822f6c8fb31cac) |
+| 검사·자동화 | 2027-01-01 | [변경 내용 78df995](https://github.com/systemkim1/systemkim1/commit/78df99598575046720fd750bcbb4fe25cf0689b9) |
 | 테스트 | 2027-01-01 | [변경 내용 6fbecbb](https://github.com/systemkim1/systemkim1/commit/6fbecbbb9c4c53560a02933362822f6c8fb31cac) |
-| 문서 | 2027-01-01 | [변경 내용 7badd36](https://github.com/systemkim1/systemkim1/commit/7badd3611a70586e823e8493a2350fe72094fe3e) |
+| 문서 | 2027-01-01 | [변경 내용 0ad9c5a](https://github.com/systemkim1/systemkim1/commit/0ad9c5af7558b1f585e35a337c4125e0e3cfb59a) |
 <!-- scan:end -->
 
 ## 개발 노트

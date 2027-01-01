@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d057-2d73-7afe-8346-9f809e9efade",
-  "CreatedAt": "2027-01-01T08:21:43.923721687Z",
-  "ArtifactID": "sha256:92ab8576d9421cc4cad7b59ebb385ddd9b4329ec14666b431732ab2dc2ae6f0b",
+  "ReportID": "01a2d176-2224-738c-aa52-a555079f8b05",
+  "CreatedAt": "2027-01-01T13:35:09.860234501Z",
+  "ArtifactID": "sha256:ec0760b0622d015b060e200521b0fecb4e27d77fec9e9045c0cbefe6746578fd",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "e02aa30e8ca3d486fe6c1f3dcb44897ff034df55",
-    "CommitMsg": "docs(security): 2026-12-30/31 CISA KEV 취약점 정보 반영 (#3)\n\n## 변경 요약",
+    "Commit": "78df99598575046720fd750bcbb4fe25cf0689b9",
+    "CommitMsg": "Add read-only Anti-Hacking Guard with weekly and PR checks and synchronize Actions locks",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
-    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+    "Committer": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e"
   },
   "Results": [
     {
