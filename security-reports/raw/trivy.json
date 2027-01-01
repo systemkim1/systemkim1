@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d057-2d73-7afe-8346-9f809e9efade",
-  "CreatedAt": "2027-01-01T08:21:43.923721687Z",
-  "ArtifactID": "sha256:92ab8576d9421cc4cad7b59ebb385ddd9b4329ec14666b431732ab2dc2ae6f0b",
+  "ReportID": "01a2d078-c287-725b-aad6-1abe6e8115c7",
+  "CreatedAt": "2027-01-01T08:58:24.775155758Z",
+  "ArtifactID": "sha256:92fc13f92bddc722362dfe15e41e00d84d91f528f87c5c9988a6977bf224b53c",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "e02aa30e8ca3d486fe6c1f3dcb44897ff034df55",
-    "CommitMsg": "docs(security): 2026-12-30/31 CISA KEV 취약점 정보 반영 (#3)\n\n## 변경 요약",
+    "Commit": "816c86f364241e6639cb47bac22eb501e745b7e6",
+    "CommitMsg": "docs: list public openings",
     "Author": "systemkim1 \u003c105134592+systemkim1@users.noreply.github.com\u003e",
     "Committer": "GitHub \u003cnoreply@github.com\u003e"
   },
