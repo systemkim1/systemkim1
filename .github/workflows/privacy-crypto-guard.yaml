@@ -1,0 +1,58 @@
+name: 개인정보 및 암호화 보안 점검
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 19 * * *' # 매일 한국 시각 04:23
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy-crypto:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: AES-256-GCM 암호화·복호화 및 위변조 거부 검증
+        shell: bash
+        run: |
+          node <<'JS'
+          const { randomBytes, createCipheriv, createDecipheriv } = require('node:crypto');
+          const assert = require('node:assert/strict');
+          const key = randomBytes(32);
+          const iv = randomBytes(12);
+          const sample = randomBytes(64);
+          const cipher = createCipheriv('aes-256-gcm', key, iv);
+          const encrypted = Buffer.concat([cipher.update(sample), cipher.final()]);
+          const tag = cipher.getAuthTag();
+
+          function decrypt(secret, data, authTag) {
+            const decipher = createDecipheriv('aes-256-gcm', secret, iv, { authTagLength: 16 });
+            decipher.setAuthTag(authTag);
+            return Buffer.concat([decipher.update(data), decipher.final()]);
+          }
+
+          function changed(data) {
+            const copy = Buffer.from(data);
+            copy[0] ^= 1;
+            return copy;
+          }
+
+          assert.ok(decrypt(key, encrypted, tag).equals(sample));
+          assert.throws(() => decrypt(key, changed(encrypted), tag));
+          assert.throws(() => decrypt(key, encrypted, changed(tag)));
+          assert.throws(() => decrypt(randomBytes(32), encrypted, tag));
+          console.log('AES-GCM self-test passed');
+          JS
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: 개인정보·인증정보 노출 및 보안 설정 점검
+        run: python3 -I scripts/privacy_guard.py
