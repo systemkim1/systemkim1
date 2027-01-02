@@ -5,7 +5,7 @@
     "http.client": "3fb24aa27018252f986a06f1269b8c8d237d502f6607299efb86d48b136382d5",
     "fts5": "4012bb9d3f767347229606f470b56dd1d252019bbd3cac3bd416197ae4b26ec3",
     "linker": "GNU ld (GNU Binutils) 2.47.20260726",
-    "ld": "0eff72d7c326b38803c7ad29f27f1f01aab740157f6714bb0691a3c606d98169"
+    "ld": "99d4f210561840f3da836ca4ccba18d7268a2a6c502c8a83ed87f20845ef6800"
   },
   "architecture": "x86_64",
   "python": "3.15.3",

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T13:54:38Z",
-  "workflows_scanned": 8,
+  "generated_at": "2027-01-02T08:12:41Z",
+  "workflows_scanned": 9,
   "workflows_modified": 0,
   "workflows_with_warnings": 0,
   "backup_dir": null,
@@ -35,6 +35,13 @@
     },
     {
       "file": ".github/workflows/pages.yml",
+      "modified": false,
+      "dry_run": true,
+      "changes": [],
+      "warnings": []
+    },
+    {
+      "file": ".github/workflows/privacy-crypto-guard.yaml",
       "modified": false,
       "dry_run": true,
       "changes": [],

@@ -1,15 +1,15 @@
 # Per-Feature Health & Error Diagnostics
 
-- **Generated (UTC)**: `2027-01-01T13:55:06Z`
+- **Generated (UTC)**: `2027-01-02T08:13:07Z`
 - **OK**: **18** / 18 | **Issues**: **0**
 
 | Feature | Status | Detail | Guide |
 | --- | --- | --- | --- |
-| Trivy JSON | `OK` | 2819 bytes | - |
+| Trivy JSON | `OK` | 2191 bytes | - |
 | Trivy SARIF | `OK` | 623 bytes | - |
 | SBOM CycloneDX | `OK` | 9485 bytes | - |
 | SBOM SPDX | `OK` | 20051 bytes | - |
-| Semgrep JSON | `OK` | 5629 bytes | - |
+| Semgrep JSON | `OK` | 5804 bytes | - |
 | Semgrep SARIF | `OK` | 2117285 bytes | - |
 | Gitleaks JSON | `OK` | 3 bytes | - |
 | Gitleaks SARIF | `OK` | 48983 bytes | - |
@@ -19,7 +19,7 @@
 | Policy Gate | `OK` | 313 bytes | - |
 | Python Lockfile | `OK` | 24 bytes | - |
 | Conda Lockfile | `OK` | 2024 bytes | - |
-| SHA-256 Checksums | `OK` | 7325 bytes | - |
-| Manifest JSON | `OK` | 18080 bytes | - |
-| Workflow Migration | `OK` | 1413 bytes | - |
-| GitHub Actions Lockfile | `OK` | 3816 bytes | - |
+| SHA-256 Checksums | `OK` | 7648 bytes | - |
+| Manifest JSON | `OK` | 18607 bytes | - |
+| Workflow Migration | `OK` | 1577 bytes | - |
+| GitHub Actions Lockfile | `OK` | 3937 bytes | - |
