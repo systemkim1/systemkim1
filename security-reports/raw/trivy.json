@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d574-cbcd-72a5-86dc-ee695a21530b",
-  "CreatedAt": "2027-01-02T08:12:11.085174785Z",
-  "ArtifactID": "sha256:bb72ec9762e00dc3c78e1d720268541abad8732e076fdaea26c7c1c15caf1300",
+  "ReportID": "01a2d5fb-03d3-7c45-b9f0-37d49b9915b3",
+  "CreatedAt": "2027-01-02T10:38:47.251805482Z",
+  "ArtifactID": "sha256:b0c001dced4533aae09a074cace2997bc85e50b53e06d2e3a3f28d422fb1a508",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/systemkim1/systemkim1",
     "Branch": "main",
-    "Commit": "182d4be47ff7f5668945c846fe0c4f76f3720b42",
-    "CommitMsg": "Add read-only privacy, cryptography and workflow security checks",
-    "Author": "Codex \u003ccodex@example.invalid\u003e",
-    "Committer": "Codex \u003ccodex@example.invalid\u003e"
+    "Commit": "ce939c36c6ff1b45d7ae23f2919e3b6e5194e3c8",
+    "CommitMsg": "chore(security): record verified package builds, lockfiles and reports [skip ci]",
+    "Author": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e",
+    "Committer": "github-actions[bot] \u003c41898282+github-actions[bot]@users.noreply.github.com\u003e"
   },
   "Results": [
     {

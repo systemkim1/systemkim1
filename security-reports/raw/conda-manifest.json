@@ -3,9 +3,9 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2d574-c7c0-74cc-a75b-8162b8229cd3",
-  "CreatedAt": "2027-01-02T08:12:10.048316074Z",
-  "ArtifactName": "/tmp/tmp.SSikmYQtU7",
+  "ReportID": "01a2d5fb-00dd-7e93-8083-e4ba3f468367",
+  "CreatedAt": "2027-01-02T10:38:46.493956792Z",
+  "ArtifactName": "/tmp/tmp.Ul3OZkvlbV",
   "ArtifactType": "filesystem",
   "Results": [
     {
