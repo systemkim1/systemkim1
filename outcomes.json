@@ -1709,5 +1709,15 @@
     "time": "2027-01-02T08:03:55+00:00",
     "result": "check_failed",
     "packages": null
+  },
+  {
+    "key": "53269523281-1",
+    "source": "ee0702c6e08e84aaebe5d57770b223c302e78661",
+    "published": null,
+    "scan": "failure",
+    "locks": "skipped",
+    "time": "2027-01-02T08:08:36+00:00",
+    "result": "check_failed",
+    "packages": null
   }
 ]
