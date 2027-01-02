@@ -285,5 +285,12 @@
     "result": "success",
     "time": "2027-01-02T08:02:30Z",
     "main": true
+  },
+  {
+    "key": "53269342949-1",
+    "kind": "suite",
+    "result": "failure",
+    "time": "2027-01-02T08:03:58Z",
+    "main": true
   }
 ]
